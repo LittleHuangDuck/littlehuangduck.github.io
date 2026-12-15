@@ -4,6 +4,8 @@
 
 **在线访问：** <https://littlehuangduck.github.io/>
 
+![小煌鸭个人主页预览](preview.png)
+
 ## 特点
 
 - 纯 HTML / CSS / JS，无框架、无构建步骤、无外部依赖
@@ -29,6 +31,7 @@ python -m http.server 8000
 | `styles.css` | 视觉系统与响应式样式 |
 | `app.js` | 终端动画、滚动显现、GitHub 实时数据 |
 | `favicon.svg` | 小鸭子图标 |
+| `preview.png` | 线上页面预览截图 |
 
 ## 部署
 
