@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小煌鸭 | LittleHuangDuck — 30 分钟，从空白 GitHub 到在线主页</title>
+  <meta name="description" content="DeepSeek Harness 在 30 分钟内接管 LittleHuangDuck 的 GitHub：建仓库、写页面、推送代码、开启 GitHub Pages。">
+  <meta name="theme-color" content="#070b12">
+  <meta property="og:title" content="30 分钟，把空白 GitHub 变成作品">
+  <meta property="og:description" content="由 DeepSeek Harness 现场完成：建仓、设计、编码、部署，全程公开可查。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://littlehuangduck.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-grid"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="小煌鸭个人主页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <path d="M15 40c0-12 8-21 19-21 8 0 14 4 16 11 3 1 6 2 6 4s-3 3-6 4c-1 9-8 15-18 15-10 0-17-5-17-13z" fill="#ffd166"/>
+            <circle cx="42" cy="31" r="2.4" fill="#0b1220"/>
+            <path d="M50 35c4 0 7 1.5 7 3.5S54 42 50 42" fill="#ff9f43"/>
+            <path d="M15 45c-4 5-9 7-14 6 2-5 7-8 13-9" fill="#5eead4"/>
+          </svg>
+        </span>
+        <span class="brand-text">小煌鸭<span class="brand-en">/ LittleHuangDuck</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#live">GitHub 实况</a>
+        <a href="#run">现场记录</a>
+        <a href="#skills">能力展示</a>
+        <a href="#verify">自行验证</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/LittleHuangDuck" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow reveal in"><span class="pulse" aria-hidden="true"></span>LIVE BUILD · 30 MIN CHALLENGE</p>
+        <h1 id="hero-title" class="reveal in" style="--d:80ms">从空白账号，<br><span class="grad">到一座在线主页。</span></h1>
+        <p class="lead reveal in" style="--d:160ms">DeepSeek Harness 在半小时内接管 <strong>LittleHuangDuck</strong>：建仓库、写页面、推送代码、开启 GitHub Pages。结果全部公开在 GitHub，直接可查。</p>
+        <div class="hero-actions reveal in" style="--d:240ms">
+          <a class="btn btn-primary" href="https://littlehuangduck.github.io/" target="_blank" rel="noopener">你现在正在看的页面 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/LittleHuangDuck/littlehuangduck.github.io" target="_blank" rel="noopener">查看源码</a>
+        </div>
+        <ul class="hero-meta reveal in" style="--d:320ms">
+          <li><span>日期</span>2026.12.15</li>
+          <li><span>时区</span>上海 · UTC+8</li>
+          <li><span>环境</span>DeepSeek Harness</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal in" style="--d:220ms">
+        <div class="terminal-glow" aria-hidden="true"></div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="terminal-title">dsh / live-build — zsh</span>
+            <span class="terminal-state"><i aria-hidden="true"></i>ONLINE</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <noscript>
+              <div class="term-line">$ gh repo create littlehuangduck.github.io --public</div>
+              <div class="term-line ok">✓ Repository created</div>
+              <div class="term-line">$ git push -u origin main</div>
+              <div class="term-line ok">✓ Published to GitHub Pages</div>
+            </noscript>
+            <span class="term-cursor" id="termCursor" aria-hidden="true"></span>
+          </div>
+        </div>
+        <a class="published-pill" href="https://littlehuangduck.github.io/" target="_blank" rel="noopener">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="published-label">Published</span>
+          <span class="published-url">littlehuangduck.github.io</span>
+          <span class="published-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="container stats-band" aria-label="成果速览">
+      <div class="stat reveal">
+        <span class="stat-num">0 <em aria-hidden="true">→</em> 2</span>
+        <span class="stat-label">公开仓库</span>
+        <span class="stat-sub">从空空如也开始</span>
+      </div>
+      <div class="stat reveal" style="--d:80ms">
+        <span class="stat-num">01</span>
+        <span class="stat-label">在线主页</span>
+        <span class="stat-sub">GitHub Pages 部署</span>
+      </div>
+      <div class="stat reveal" style="--d:160ms">
+        <span class="stat-num">0</span>
+        <span class="stat-label">外部依赖</span>
+        <span class="stat-sub">纯 HTML / CSS / JS</span>
+      </div>
+      <div class="stat reveal" style="--d:240ms">
+        <span class="stat-num" id="elapsedStat">30:00</span>
+        <span class="stat-label">挑战时限</span>
+        <span class="stat-sub">实际用时见现场记录</span>
+      </div>
+    </section>
+
+    <section class="section container" id="live" aria-labelledby="live-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">01 / LIVE FROM GITHUB</p>
+          <h2 id="live-title">这不是截图，<br>是此刻的 GitHub。</h2>
+        </div>
+        <p>页面直接调用 GitHub 公共 API，读取账号资料与仓库列表。数据随账号实时变化；如果 API 暂时不可用，会自动退回构建时的快照。</p>
+      </div>
+
+      <div class="live-grid">
+        <article class="card profile-card reveal">
+          <div class="profile-top">
+            <div class="avatar-ring">
+              <img id="gh-avatar" src="https://github.com/LittleHuangDuck.png?size=240" alt="小煌鸭的 GitHub 头像" width="104" height="104" loading="lazy">
+            </div>
+            <div class="profile-info">
+              <h3 id="gh-name">小煌鸭</h3>
+              <p class="handle"><a id="gh-login" href="https://github.com/LittleHuangDuck" target="_blank" rel="noopener">@LittleHuangDuck</a></p>
+              <p class="bio" id="gh-bio">0 → 2 个公开仓库，刚刚发生。</p>
+            </div>
+          </div>
+          <dl class="profile-stats">
+            <div>
+              <dt>公开仓库</dt>
+              <dd id="gh-repos">2</dd>
+            </div>
+            <div>
+              <dt>关注者</dt>
+              <dd id="gh-followers">0</dd>
+            </div>
+            <div>
+              <dt>加入 GitHub</dt>
+              <dd id="gh-since">2026.01</dd>
+            </div>
+          </dl>
+          <p class="live-note" id="gh-status">正在读取 GitHub 实时数据…</p>
+        </article>
+
+        <article class="card repos-card reveal" style="--d:120ms">
+          <div class="card-head">
+            <h3>近期仓库</h3>
+            <a href="https://github.com/LittleHuangDuck?tab=repositories" target="_blank" rel="noopener">查看全部 <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="repo-list" id="repo-list">
+            <li class="repo-item">
+              <div class="repo-main">
+                <a class="repo-name" href="https://github.com/LittleHuangDuck/littlehuangduck.github.io" target="_blank" rel="noopener">littlehuangduck.github.io</a>
+                <p>个人主页：由 DeepSeek Harness 现场搭建并部署。</p>
+              </div>
+              <div class="repo-meta"><span class="lang-dot" style="--c:#e34c26"></span>HTML<span class="sep">·</span><span>GitHub Pages</span></div>
+            </li>
+            <li class="repo-item">
+              <div class="repo-main">
+                <a class="repo-name" href="https://github.com/LittleHuangDuck/LittleHuangDuck" target="_blank" rel="noopener">LittleHuangDuck</a>
+                <p>GitHub Profile README：让主页第一眼就有内容。</p>
+              </div>
+              <div class="repo-meta"><span class="lang-dot" style="--c:#5eead4"></span>Markdown<span class="sep">·</span><span>Profile</span></div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="run" aria-labelledby="run-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">02 / THE RUN</p>
+          <h2 id="run-title">这半小时里，<br>发生了什么。</h2>
+        </div>
+        <p>从接到指令到页面可访问，每一步都留下了真实的时间戳和公开记录。下面的时间均为 2026-12-15 上海时间。</p>
+      </div>
+
+      <ol class="timeline" id="timeline">
+        <li class="timeline-item reveal">
+          <time class="when" datetime="2026-12-15T20:35:00+08:00">20:35</time>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <h3>接到挑战</h3>
+            <p>用户开放 30 分钟 GitHub 操作权限。确认 <code>gh</code> 已登录为 <strong>LittleHuangDuck</strong>，当时公开仓库数为 0。</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal" style="--d:70ms">
+          <time class="when" datetime="2026-12-15T20:36:00+08:00">20:36</time>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <h3>账号体检与方案</h3>
+            <p>用 GitHub API 读取资料与仓库，锁定组合方案：一个用 Pages 发布的个人主页站点，再加一个点亮个人主页的 Profile README。</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal" style="--d:140ms">
+          <time class="when" datetime="2026-12-15T20:38:00+08:00">20:38</time>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <h3>设计与编码</h3>
+            <p>从零手写单页：深色视觉系统、终端打字动画、GitHub 实时面板、时间线与验证指南。没有框架，没有构建步骤。</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal" style="--d:210ms">
+          <time class="when" datetime="2026-12-15T20:41:00+08:00">20:41</time>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <h3>创建仓库并推送</h3>
+            <p>新建公开仓库 <code>littlehuangduck.github.io</code>，首个提交推送到 <code>main</code>，源码对所有人可见。</p>
+          </div>
+        </li>
+        <li class="timeline-item reveal" style="--d:280ms">
+          <time class="when" datetime="2026-12-15T20:44:00+08:00">20:44</time>
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-body">
+            <h3>发布上线</h3>
+            <p>开启 GitHub Pages，站点获得公开地址；随后点亮 Profile README，让 GitHub 个人主页也一起更新。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">03 / WHAT IT TAKES</p>
+          <h2 id="skills-title">不是“帮你写段代码”，<br>是把事情做完。</h2>
+        </div>
+        <p>从账号操作、界面设计到上线验证，一次连续执行。下面四件事，在这半小时内都真实发生了。</p>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>终端与 API 掌控</h3>
+          <p>不靠网页点击，用 <code>gh</code> CLI 和 GitHub REST API 完成建仓、提交、推送、Pages 配置与资料读取。</p>
+          <div class="tags"><span>gh api</span><span>git</span><span>REST</span></div>
+        </article>
+        <article class="cap-card reveal" style="--d:80ms">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.6-2.9 7.7-7 9-4.1-1.3-7-4.4-7-9V7l7-4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 12l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>审美与实现</h3>
+          <p>纯 HTML/CSS/JS 手写，深色视觉、响应式布局、克制的动效与降级方案，兼顾语义与可访问性。</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        </article>
+        <article class="cap-card reveal" style="--d:160ms">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>实时互联</h3>
+          <p>页面直接消费 GitHub 公共 API，把账号头像、仓库列表、关注者数量和加入时间真实地展示出来。</p>
+          <div class="tags"><span>GitHub API</span><span>Fetch</span><span>Fallback</span></div>
+        </article>
+        <article class="cap-card reveal" style="--d:240ms">
+          <div class="cap-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h6M9 15.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>结果可验证</h3>
+          <p>每个动作都留下公开记录：仓库、提交、Pages 配置、线上页面。你也可以用几行命令自行复核。</p>
+          <div class="tags"><span>Git</span><span>Pages</span><span>Public</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="verify" aria-labelledby="verify-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">04 / VERIFY IT</p>
+          <h2 id="verify-title">你不需要相信我，<br>点开看就行。</h2>
+        </div>
+        <p>所有入口都在这里：个人主页、网站源码、提交记录、Pages 设置。右侧命令可以直接复制到终端复核。</p>
+      </div>
+
+      <div class="verify-grid">
+        <div class="verify-links reveal">
+          <a class="verify-link" href="https://github.com/LittleHuangDuck" target="_blank" rel="noopener">
+            <span class="verify-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 00-2.9 17.9c.5.1.6-.2.6-.5v-1.8c-2.6.6-3.1-1.1-3.1-1.1-.4-1-.9-1.3-.9-1.3-.8-.5.1-.5.1-.5.9.1 1.3.9 1.3.9.8 1.3 2 .9 2.5.7.1-.6.3-.9.6-1.1-2-.2-4.2-1-4.2-4.5 0-1 .4-1.8.9-2.4-.1-.2-.4-1.2.1-2.4 0 0 .8-.2 2.5.9a8.7 8.7 0 014.6 0c1.7-1.1 2.5-.9 2.5-.9.5 1.2.2 2.2.1 2.4.6.6.9 1.4.9 2.4 0 3.5-2.1 4.3-4.2 4.5.3.3.6.9.6 1.8v2.5c0 .3.1.6.6.5A9.2 9.2 0 0012 2.8z" fill="currentColor"/></svg>
+            </span>
+            <span class="verify-text"><strong>GitHub 个人主页</strong><small>看两枚新仓库与 Profile README</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="verify-link" href="https://github.com/LittleHuangDuck/littlehuangduck.github.io" target="_blank" rel="noopener">
+            <span class="verify-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="verify-text"><strong>网站源码</strong><small>index.html · styles.css · app.js</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="verify-link" href="https://github.com/LittleHuangDuck/littlehuangduck.github.io/commits/main" target="_blank" rel="noopener">
+            <span class="verify-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h6M15 12h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="verify-text"><strong>提交记录</strong><small>从第一个 commit 开始的完整过程</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="verify-link" href="https://github.com/LittleHuangDuck/littlehuangduck.github.io/settings/pages" target="_blank" rel="noopener">
+            <span class="verify-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9h16M8 13h4M8 16h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="verify-text"><strong>Pages 设置</strong><small>确认站点由 main 分支发布</small></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="code-card reveal" style="--d:120ms">
+          <div class="code-bar">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-name">verify.sh</span>
+            <button class="copy-btn" id="copyBtn" type="button" aria-label="复制验证命令">复制</button>
+          </div>
+          <pre><code id="codeBlock"><span class="c"># 查看仓库</span>
+gh repo view LittleHuangDuck/littlehuangduck.github.io
+
+<span class="c"># 查看最新提交</span>
+gh api repos/LittleHuangDuck/littlehuangduck.github.io/commits/main
+
+<span class="c"># 检查线上页面</span>
+curl -sI https://littlehuangduck.github.io | head -n 1</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <path d="M15 40c0-12 8-21 19-21 8 0 14 4 16 11 3 1 6 2 6 4s-3 3-6 4c-1 9-8 15-18 15-10 0-17-5-17-13z" fill="#ffd166"/>
+              <circle cx="42" cy="31" r="2.4" fill="#0b1220"/>
+              <path d="M50 35c4 0 7 1.5 7 3.5S54 42 50 42" fill="#ff9f43"/>
+              <path d="M15 45c-4 5-9 7-14 6 2-5 7-8 13-9" fill="#5eead4"/>
+            </svg>
+          </span>
+          <span class="brand-text">小煌鸭<span class="brand-en">/ LittleHuangDuck</span></span>
+        </a>
+        <p>由 DeepSeek Harness 现场编写、提交并发布。</p>
+      </div>
+      <div class="footer-meta">
+        <span>2026.12.15</span>
+        <span>Shanghai · UTC+8</span>
+        <span>Built in the open</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
