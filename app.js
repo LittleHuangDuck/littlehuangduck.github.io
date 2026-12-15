@@ -100,12 +100,12 @@
     { cls: "ok", text: "✓ Created repository LittleHuangDuck/littlehuangduck.github.io" },
     { cls: "gap", text: "" },
     { cls: "cmd", text: 'git add . && git commit -m "feat: first light"' },
-    { cls: "dim", text: "[main] feat: first light · 4 files changed" },
+    { cls: "dim", text: "[main] feat: first light · 7 files changed" },
     { cls: "cmd", text: "git push -u origin main" },
     { cls: "ok", text: "✓ Branch 'main' set up to track 'origin/main'" },
     { cls: "gap", text: "" },
-    { cls: "cmd", text: "gh api repos/LittleHuangDuck/littlehuangduck.github.io/pages -X POST -f source.branch=main -f source.path=/" },
-    { cls: "ok", text: "✓ GitHub Pages enabled" },
+    { cls: "cmd", text: "gh api repos/LittleHuangDuck/littlehuangduck.github.io/pages" },
+    { cls: "ok", text: "✓ GitHub Pages enabled · source: main /" },
     { cls: "warn", text: "HTTP/2 200  ·  littlehuangduck.github.io" },
     { cls: "dim", text: "0 → 2 repositories. Still within 30 minutes." }
   ];
