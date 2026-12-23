@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="作品集" description="小煌鸭做过的一些小项目和小工具。">
+  <div class="container">
+    <PageHead
+      eyebrow="Projects"
+      title="作品集"
+      description="做过的一些小东西：有已经上线的，也有还在路上的。持续更新中。"
+    />
+
+    {
+      projects.length > 0 ? (
+        <div class="project-grid">
+          {projects.map((project, index) => (
+            <ProjectCard project={project} tone={index} />
+          ))}
+        </div>
+      ) : (
+        <div class="project-placeholder">
+          <span class="big-emoji">🧪</span>
+          <strong>作品正在孵化中</strong>
+          <p>先去博客看看，有新的作品会第一时间放上来。</p>
+        </div>
+      )
+    }
+
+    <p style="margin-top:1.6rem;color:var(--text-soft);font-size:0.9rem;">
+      想看看更多源码？欢迎到
+      <a href={SITE.github} target="_blank" rel="noopener">GitHub 上的 LittleHuangDuck</a>
+      逛逛。
+    </p>
+  </div>
+</BaseLayout>

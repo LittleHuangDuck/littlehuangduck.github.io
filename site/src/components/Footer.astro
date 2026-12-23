@@ -1,0 +1,51 @@
+---
+import { SITE } from '../config';
+import DuckLogo from './DuckLogo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="小煌鸭 · 首页">
+        <span class="brand-mark"><DuckLogo /></span>
+        <span class="brand-text">
+          小煌鸭
+          <span class="brand-en">LittleHuangDuck</span>
+        </span>
+      </a>
+      <p class="footer-desc">
+        {SITE.tagline} 这里是小煌鸭的小站，记录博客、作品和一点点日常。
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>逛逛</h3>
+      <ul>
+        <li><a href="/">首页</a></li>
+        <li><a href="/blog/">博客</a></li>
+        <li><a href="/projects/">作品集</a></li>
+        <li><a href="/about/">关于我</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>找到我</h3>
+      <ul>
+        <li><a href="/guestbook/">留言板</a></li>
+        <li><a href="/links/">友链</a></li>
+        <li><a href="/rss.xml">RSS 订阅</a></li>
+        <li><a href={SITE.github} target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} 小煌鸭 · LittleHuangDuck</span>
+    <span>
+      Built with Astro<span class="dot">·</span>{SITE.domain}<span class="dot">·</span>Made
+      with 🦆
+    </span>
+  </div>
+</footer>

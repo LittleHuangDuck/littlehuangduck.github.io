@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { friends } from '../data/projects';
+
+const template = `name: 你的名字
+url: https://example.com
+avatar: https://example.com/avatar.png
+description: 一句话介绍`;
+---
+
+<BaseLayout title="友链" description="小煌鸭的朋友们，以及友链申请说明。">
+  <div class="container">
+    <PageHead
+      eyebrow="Links"
+      title="友链"
+      description="这里会放上一些朋友的网站。想交换友链的话，欢迎来留言板找我。"
+    />
+
+    {
+      friends.length > 0 ? (
+        <div class="friend-grid">
+          {friends.map((friend) => (
+            <a class="friend-card card" href={friend.url} target="_blank" rel="noopener">
+              <span class="friend-avatar" aria-hidden="true">{friend.emoji}</span>
+              <span>
+                <strong>{friend.name}</strong>
+                <small>{friend.description}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-card">
+          <span class="big-emoji">🤝</span>
+          <strong>友链位还空着 🦆</strong>
+          <span>我的小站刚开张，正在慢慢认识新朋友。</span>
+          <span>
+            想交换友链的话，去 <a href="/guestbook/">留言板</a> 留言，或者在 GitHub 上找到我。
+          </span>
+        </div>
+      )
+    }
+
+    <section class="links-template card">
+      <h3>📋 友链信息模板</h3>
+      <p style="color:var(--text-soft);font-size:0.88rem;margin-top:0.35rem;">
+        想交换友链的话，可以按这个格式把你的信息发给我，我会加到 <code>src/data/projects.ts</code> 的 friends 里。
+      </p>
+      <pre>{template}</pre>
+    </section>
+  </div>
+</BaseLayout>

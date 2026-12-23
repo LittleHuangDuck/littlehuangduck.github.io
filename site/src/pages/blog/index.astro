@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import { countBy, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const categories = countBy(posts.map((post) => post.data.category));
+---
+
+<BaseLayout title="博客" description="小煌鸭的博客：建站记录、技术笔记和生活随笔。">
+  <div class="container">
+    <PageHead eyebrow="Blog" title="博客" description="记录建站过程、技术笔记和一些生活碎碎念。按分类筛选，或者直接搜索关键词。" />
+
+    <div class="blog-toolbar" data-blog-filter>
+      <div class="filter-chips" role="group" aria-label="按分类筛选">
+        <button class="filter-chip is-active" type="button" data-filter-chip="all" aria-pressed="true">
+          全部 <span>{posts.length}</span>
+        </button>
+        {
+          categories.map((category) => (
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter-chip={category.name}
+              aria-pressed="false"
+            >
+              {category.name} <span>{category.count}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="filter-search">
+        <svg
+          class="search-inline-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.2-3.2"></path>
+        </svg>
+        <input
+          type="search"
+          placeholder="搜索标题、摘要或标签…"
+          data-filter-input
+          aria-label="筛选文章"
+        />
+      </div>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <>
+          <div class="post-grid">
+            {posts.map((post, index) => (
+              <PostCard post={post} tone={index} />
+            ))}
+          </div>
+          <div class="empty-state card" data-filter-empty hidden>
+            <span class="big-emoji">🔍</span>
+            <p>没有找到符合条件的文章，换个分类或关键词试试吧。</p>
+          </div>
+        </>
+      ) : (
+        <div class="empty-state card">
+          <span class="big-emoji">🦆</span>
+          <p>还没有文章，先去写一篇吧～</p>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

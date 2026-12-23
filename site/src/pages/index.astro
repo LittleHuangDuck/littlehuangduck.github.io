@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import HeroDuck from '../components/HeroDuck.astro';
+import DuckLogo from '../components/DuckLogo.astro';
+import { SITE, TYPEWRITER_PHRASES } from '../config';
+import { getPublishedPosts } from '../lib/posts';
+import { projects } from '../data/projects';
+
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, 6);
+const latestProjects = projects.slice(0, 3);
+const firstPhrase = TYPEWRITER_PHRASES[0] ?? SITE.tagline;
+---
+
+<BaseLayout>
+  <section class="hero container">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">
+        <span class="dot"></span>
+        LittleHuangDuck · 欢迎来到我的小站
+      </span>
+      <h1 class="hero-title">
+        你好，我是<br />
+        <span class="grad">小煌鸭</span> 🦆
+      </h1>
+      <p class="hero-tagline" aria-live="polite">
+        <span class="type-prefix" aria-hidden="true">✦</span>
+        <span data-typewriter data-phrases={JSON.stringify(TYPEWRITER_PHRASES)}>{firstPhrase}</span>
+        <span class="type-cursor" aria-hidden="true"></span>
+      </p>
+      <p class="hero-desc">{SITE.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/blog/">逛逛博客 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/projects/">看看作品</a>
+      </div>
+      <ul class="hero-meta">
+        <li>📍 {SITE.domain}</li>
+        <li>🧩 用 Astro 搭建</li>
+        <li>🌙 支持深浅色</li>
+        <li>🦆 热爱折腾</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <span class="sparkle sparkle-s1">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path></svg>
+      </span>
+      <span class="sparkle sparkle-s2">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path></svg>
+      </span>
+      <span class="sparkle sparkle-s3">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"></path></svg>
+      </span>
+      <div class="hero-blob"></div>
+      <div class="hero-duck"><HeroDuck /></div>
+      <span class="sticker sticker-a">💻 代码 / 咖啡</span>
+      <span class="sticker sticker-b">✨ 今天也要开心</span>
+      <span class="sticker sticker-c">🦆 小煌鸭本鸭</span>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="latest-posts-title">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Writing</span>
+        <h2 class="section-title" id="latest-posts-title">最新文章</h2>
+        <p class="section-desc">记录建站过程、技术笔记和一些生活碎碎念。</p>
+      </div>
+      <a class="section-link" href="/blog/">查看全部 →</a>
+    </div>
+    {
+      latestPosts.length > 0 ? (
+        <div class="post-grid">
+          {latestPosts.map((post, index) => (
+            <PostCard post={post} tone={index} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state card">
+          <span class="big-emoji">🦆</span>
+          <p>还没有文章，先去写一篇吧～</p>
+        </div>
+      )
+    }
+  </section>
+
+  <section class="section container" aria-labelledby="latest-projects-title">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Projects</span>
+        <h2 class="section-title" id="latest-projects-title">作品集</h2>
+        <p class="section-desc">做过的一些小东西，持续更新中。</p>
+      </div>
+      <a class="section-link" href="/projects/">全部作品 →</a>
+    </div>
+    <div class="project-grid">
+      {latestProjects.map((project, index) => <ProjectCard project={project} tone={index} />)}
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="about-strip card">
+      <div class="about-strip-avatar"><DuckLogo /></div>
+      <div>
+        <h3>关于小煌鸭</h3>
+        <p>一只喜欢折腾网站、偶尔写点代码的小黄鸭。欢迎随时来留言板找我聊天。</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/about/">关于我 →</a>
+    </div>
+  </section>
+</BaseLayout>

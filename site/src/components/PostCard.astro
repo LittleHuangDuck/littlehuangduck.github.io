@@ -1,0 +1,48 @@
+---
+import type { Post } from '../lib/posts';
+import { categoryEmoji, formatDate, isoDate, readingTime } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  tone?: number;
+}
+
+const { post, tone = 0 } = Astro.props;
+const { title, description, pubDate, category, tags } = post.data;
+const url = `/blog/${post.id}/`;
+---
+
+<article
+  class="post-card card"
+  data-tone={tone % 4}
+  data-post-item
+  data-category={category}
+  data-filter-text={`${title} ${description} ${category} ${tags.join(' ')}`}
+>
+  <a class="post-cover" href={url} aria-hidden="true" tabindex="-1">
+    <span class="post-cover-emoji">{categoryEmoji(category)}</span>
+  </a>
+  <div class="post-card-body">
+    <div class="post-meta">
+      <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>{category}</span>
+    </div>
+    <h3 class="post-title"><a href={url}>{title}</a></h3>
+    <p class="post-desc">{description}</p>
+    <div class="post-foot">
+      <ul class="tag-list">
+        {
+          tags.slice(0, 3).map((tag) => (
+            <li>
+              <a class="tag" href={`/tags/${encodeURIComponent(tag)}/`}>
+                #{tag}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <span class="read-time">阅读 {readingTime(post.body)} 分钟</span>
+    </div>
+  </div>
+</article>

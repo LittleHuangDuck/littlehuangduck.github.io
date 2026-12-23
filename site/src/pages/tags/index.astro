@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { countBy, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const tags = countBy(posts.flatMap((post) => post.data.tags));
+---
+
+<BaseLayout title="标签" description="按标签浏览小煌鸭的文章。">
+  <div class="container">
+    <PageHead eyebrow="Tags" title="标签" description="按标签找文章，或者就随便点点看。" />
+
+    {
+      tags.length > 0 ? (
+        <ul class="cloud">
+          {tags.map((tag) => (
+            <li>
+              <a href={`/tags/${encodeURIComponent(tag.name)}/`}>
+                #{tag.name}
+                <span class="count">{tag.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-state card">
+          <span class="big-emoji">🏷️</span>
+          <p>还没有标签。</p>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

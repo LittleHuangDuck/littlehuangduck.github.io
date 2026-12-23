@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { countBy, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const categories = countBy(posts.map((post) => post.data.category));
+---
+
+<BaseLayout title="分类" description="按分类浏览小煌鸭的文章。">
+  <div class="container">
+    <PageHead eyebrow="Categories" title="分类" description="按分类找文章。" />
+
+    {
+      categories.length > 0 ? (
+        <ul class="cloud">
+          {categories.map((category) => (
+            <li>
+              <a href={`/categories/${encodeURIComponent(category.name)}/`}>
+                {category.name}
+                <span class="count">{category.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="empty-state card">
+          <span class="big-emoji">📂</span>
+          <p>还没有分类。</p>
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

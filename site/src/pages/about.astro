@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import DuckLogo from '../components/DuckLogo.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="关于我" description="关于小煌鸭：一只喜欢折腾网站的小黄鸭。">
+  <div class="container">
+    <PageHead eyebrow="About" title="关于我" description="你好，这里是小煌鸭的自留地。" />
+
+    <section class="card about-hero">
+      <div class="about-avatar" aria-hidden="true"><DuckLogo /></div>
+      <div>
+        <h2>嗨，我是<span class="grad">小煌鸭</span> 🦆</h2>
+        <p>
+          一只喜欢折腾网站、偶尔写点代码的小黄鸭。建这个站，是想有个属于自己的角落，记下做过的事、学过的东西，还有生活里那些小小的开心。
+        </p>
+      </div>
+    </section>
+
+    <div class="about-grid">
+      <section class="card about-card">
+        <h3>📌 关于这个站</h3>
+        <p>
+          这个站用 Astro 搭建，部署在 GitHub Pages 上；写作用 Markdown，评论靠 giscus，代码放在 GitHub 里。
+        </p>
+        <p>希望它简单、耐看，也一直有更新。</p>
+        <ul class="facts">
+          <li>🌐 域名：<code>{SITE.domain}</code></li>
+          <li>🧩 框架：<code>Astro</code> + <code>Markdown</code></li>
+          <li>
+            🐙 仓库：
+            <a href={SITE.repo} target="_blank" rel="noopener">littlehuangduck.github.io</a>
+          </li>
+          <li>🐤 吉祥物：一只小黄鸭</li>
+        </ul>
+      </section>
+
+      <section class="card about-card">
+        <h3>🧭 这里有什么</h3>
+        <p>
+          在「博客」里，我会记录建站过程、技术笔记和生活随笔；在「作品集」里，会放一些做过的小项目。
+        </p>
+        <p>如果你想聊天、提建议，或者只是想打个招呼，欢迎去留言板留言。</p>
+        <ul class="timeline">
+          <li>
+            <time datetime="2026-12-15">2026 年 12 月 15 日</time>
+            <strong>开始搭这个小站</strong><br />从 GitHub Pages 上的第一个页面开始折腾。
+          </li>
+          <li>
+            <time datetime="2026-12-23">2026 年 12 月 23 日</time>
+            <strong>新的个人主页上线</strong><br />用 Astro 把首页、博客和作品集重新做了一遍。
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="social-list">
+      <a class="btn btn-ghost btn-sm" href={SITE.github} target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="btn btn-ghost btn-sm" href="/guestbook/">💬 留言板</a>
+      <a class="btn btn-ghost btn-sm" href="/rss.xml">📡 RSS 订阅</a>
+      <a class="btn btn-ghost btn-sm" href="/blog/">📝 博客</a>
+    </div>
+  </div>
+</BaseLayout>

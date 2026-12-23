@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Giscus from '../components/Giscus.astro';
+---
+
+<BaseLayout title="留言板" description="给小煌鸭留言，说点什么吧。">
+  <div class="container">
+    <PageHead
+      eyebrow="Guestbook"
+      title="留言板"
+      description="路过的朋友，留句话再走吧～"
+    />
+
+    <div class="guestbook-tip">
+      💬 使用 GitHub 账号登录后即可留言。第一次留言时，可能需要在弹出的窗口里授权 giscus 应用。
+    </div>
+
+    <Giscus title="留言板" />
+  </div>
+</BaseLayout>

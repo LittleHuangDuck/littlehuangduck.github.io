@@ -1,0 +1,46 @@
+---
+import { GISCUS } from '../config';
+import DuckLogo from './DuckLogo.astro';
+
+interface Props {
+  title?: string;
+  mapping?: string;
+  term?: string;
+}
+
+const { title = '评论', mapping = GISCUS.mapping, term } = Astro.props;
+const ready = Boolean(GISCUS.repo && GISCUS.repoId && GISCUS.category && GISCUS.categoryId);
+---
+
+<section class="comments" aria-label={title}>
+  <h2 class="comments-head">
+    <span class="duck-dot"><DuckLogo /></span>
+    {title}
+  </h2>
+
+  {
+    ready ? (
+      <div
+        class="giscus"
+        data-giscus
+        data-repo={GISCUS.repo}
+        data-repo-id={GISCUS.repoId}
+        data-category={GISCUS.category}
+        data-category-id={GISCUS.categoryId}
+        data-mapping={mapping}
+        data-term={term}
+        data-strict={GISCUS.strict}
+        data-reactions-enabled={GISCUS.reactionsEnabled}
+        data-input-position={GISCUS.inputPosition}
+        data-lang={GISCUS.lang}
+        data-theme={GISCUS.theme}
+      />
+    ) : (
+      <div class="giscus-placeholder">
+        <strong>评论区还在装修中 🦆</strong>
+        <br />
+        等小煌鸭在 GitHub 仓库里开启 Discussions 并授权 giscus 应用后，评论区就会出现在这里啦。
+      </div>
+    )
+  }
+</section>

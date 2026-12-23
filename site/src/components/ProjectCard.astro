@@ -1,0 +1,54 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  tone?: number;
+}
+
+const { project, tone = 0 } = Astro.props;
+---
+
+<article class="project-card card" data-tone={tone % 3}>
+  <div class="project-cover" aria-hidden="true">
+    <span class="project-cover-emoji">{project.emoji}</span>
+  </div>
+  <div class="project-body">
+    <div class="project-head">
+      <h3 class="project-title">{project.title}</h3>
+      <span class="status-pill">{project.status}</span>
+    </div>
+    <p class="project-desc">{project.description}</p>
+    <ul class="tag-list">
+      {
+        project.tags.map((tag) => (
+          <li>
+            <span class="tag">{tag}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="project-footer">
+      <div class="project-links">
+        {
+          project.href && (
+            <a
+              href={project.href}
+              target={project.href.startsWith('http') ? '_blank' : undefined}
+              rel={project.href.startsWith('http') ? 'noopener' : undefined}
+            >
+              查看项目 →
+            </a>
+          )
+        }
+        {
+          project.repo && (
+            <a href={project.repo} target="_blank" rel="noopener">
+              源码 ↗
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</article>
