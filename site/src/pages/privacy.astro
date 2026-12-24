@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../config';
+
+const updated = '2026 年 12 月 24 日';
+const sections = [
+  { id: 'scope', no: '01', title: '适用范围' },
+  { id: 'collect', no: '02', title: '本站主动收集哪些信息' },
+  { id: 'local', no: '03', title: '保存在你浏览器里的内容' },
+  { id: 'hosting', no: '04', title: '网站托管与访问日志' },
+  { id: 'comments', no: '05', title: '评论与留言（giscus）' },
+  { id: 'links', no: '06', title: '第三方链接' },
+  { id: 'share', no: '07', title: '信息共享、出售与营销' },
+  { id: 'rights', no: '08', title: '你的选择与权利' },
+  { id: 'minors', no: '09', title: '未成年人保护' },
+  { id: 'cross-border', no: '10', title: '信息存储与跨境传输' },
+  { id: 'changes', no: '11', title: '政策更新' },
+  { id: 'contact', no: '12', title: '联系我们' },
+];
+---
+
+<BaseLayout
+  title="隐私政策"
+  description="小煌鸭的小站隐私政策：本站不设置账号、不使用 Cookie 与流量统计；主题和特效偏好只保存在你的浏览器；网站托管在 GitHub Pages；giscus 评论与留言功能当前尚未启用。"
+>
+  <div class="container privacy-page">
+    <PageHead
+      eyebrow="Privacy"
+      title="隐私政策"
+      description="你的数据，留在你的浏览器里多一点，去到别人手里少一点。"
+    />
+
+    <div class="privacy-meta">
+      <span>最后更新：{updated}</span>
+      <span>生效日期：{updated}</span>
+      <span>版本：v1.0</span>
+    </div>
+
+    <section class="card privacy-summary" aria-labelledby="privacy-summary-title">
+      <h2 id="privacy-summary-title">🔒 先看结论</h2>
+      <ul>
+        <li><strong>全部免费公开。</strong>本站所有文章、教程和资源都可以直接阅读，没有付费墙、会员订阅、打赏或隐藏收费。</li>
+        <li><strong>没有账号、没有表单、没有第三方统计或广告脚本。</strong>浏览本站不需要注册，也不需要填写姓名、邮箱或手机号。</li>
+        <li><strong>本站自己不使用 Cookie。</strong>深浅色主题、鼠标粒子特效开关和“看过首次隐私提示”的记录只保存在你的浏览器本地（localStorage），不会上传到服务器。</li>
+        <li><strong>搜索完全在本地完成。</strong>搜索词不会发给本站或任何第三方，匹配用的是页面加载下来的静态索引。</li>
+        <li><strong>本站托管在 GitHub Pages。</strong>访问请求由 GitHub 处理，可能产生访问日志；评论和留言功能目前尚未启用，启用后会使用 GitHub 与 giscus。</li>
+      </ul>
+    </section>
+
+    <nav class="privacy-toc" aria-label="隐私政策目录">
+      {sections.map((s) => (
+        <a href={`#${s.id}`}><span>{s.no}</span>{s.title}</a>
+      ))}
+    </nav>
+
+    <article class="card privacy-body">
+      <section id="scope">
+        <h2><span class="sec-no">01</span>适用范围</h2>
+        <p>
+          本隐私政策适用于 <strong>{SITE.domain}</strong>（含 <code>www.{SITE.domain}</code>），也就是这个由小煌鸭个人建设和维护的静态个人小站。
+          在本政策中，“本站”“我”均指小煌鸭的小站及其维护者小煌鸭。
+        </p>
+        <p>
+          本政策<strong>不适用</strong>于从本站点出去后访问的第三方网站或服务（包括 GitHub、giscus 以及友链指向的网站）。它们如何处理你的信息，请查看各自的隐私政策。
+        </p>
+      </section>
+
+      <section id="collect">
+        <h2><span class="sec-no">02</span>本站主动收集哪些信息</h2>
+        <p>本站是一个部署在 GitHub Pages 上的纯静态网站，自身不提供服务器端程序，也没有数据库。因此：</p>
+        <ul>
+          <li>本站<strong>没有</strong>注册、登录、付费、订阅邮件或收集表单（留言板使用的是 GitHub 评论系统，见第 05 节）。</li>
+          <li>本站<strong>没有任何付费资源</strong>：不设付费墙、会员订阅、打赏入口或需要付费才能查看的内容，所有文章和教程均免费公开阅读。</li>
+          <li>本站<strong>没有</strong>接入任何第三方访问统计、广告联盟、用户画像或跟踪像素脚本。</li>
+          <li>本站<strong>不会</strong>要求你提供真实姓名、手机号、身份证号等个人身份信息，也不会主动记录你的位置、通讯录或设备标识。</li>
+          <li>站内搜索功能在浏览器内完成：页面只从本站下载一份静态索引文件，输入的关键词不会发送到服务器。</li>
+        </ul>
+        <p>如果你通过 GitHub Issue 或其他公开渠道联系我，你在那里主动提供的信息会由 GitHub 平台处理，并仅用于回复和解决你的问题。</p>
+      </section>
+
+      <section id="local">
+        <h2><span class="sec-no">03</span>保存在你浏览器里的内容</h2>
+        <p>为了记住你自己的显示偏好和提示状态，本站只会在你的浏览器本地保存下面几项，它们都不会上传到服务器：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>本地存储键名</th><th>用途</th><th>保存位置与时长</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>theme</code></td>
+                <td>记住你选择的浅色或深色主题</td>
+                <td>仅当前浏览器，直到你清除站点数据</td>
+              </tr>
+              <tr>
+                <td><code>effects</code></td>
+                <td>记住鼠标粒子特效是开启还是关闭</td>
+                <td>仅当前浏览器，直到你清除站点数据</td>
+              </tr>
+              <tr>
+                <td><code>privacy-ack</code></td>
+                <td>记住你已经看过首次访问时的隐私提示，避免每次打开页面都重复弹出</td>
+                <td>仅当前浏览器，直到你清除站点数据</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>本站自身不设置 Cookie。</strong>上述偏好只使用浏览器 localStorage，你可以随时在浏览器设置中清除本站的网站数据，或使用无痕/隐私模式访问。清除后，你再次访问时需要重新选择主题和特效，并会再次看到首次访问的隐私提示。
+        </p>
+      </section>
+
+      <section id="hosting">
+        <h2><span class="sec-no">04</span>网站托管与访问日志</h2>
+        <p>
+          本站托管在 <strong>GitHub Pages</strong>（由 GitHub, Inc. 提供）。当你打开本站页面、图片或 RSS 时，浏览器会向 GitHub 的服务器发出请求。GitHub 可能按照其自身的隐私声明处理访问请求信息，例如 IP 地址、浏览器类型、访问时间、请求的页面地址等，用于提供内容、保障安全和防止滥用。
+        </p>
+        <p>
+          这些日志由 GitHub 处理，本站站长无法通过本站查看原始访问日志。关于 GitHub 如何处理这些信息，请查看
+          <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub 隐私声明</a>。
+        </p>
+      </section>
+
+      <section id="comments">
+        <h2><span class="sec-no">05</span>评论与留言（giscus）</h2>
+        <p>
+          <strong>截至本政策更新之日，本站的评论区和留言板尚未启用</strong>，页面上只显示“评论区还在装修中”的提示，不会加载评论脚本，也不会要求你登录任何账号。
+        </p>
+        <p>如果以后启用基于 giscus 的评论和留言功能，请注意：</p>
+        <ul>
+          <li>giscus 会从 <code>giscus.app</code> 加载评论组件，并使用 GitHub 账号登录授权。</li>
+          <li>你的评论内容、GitHub 用户名和头像会保存在本站 GitHub 仓库的 Discussions 中，默认是公开可见的。</li>
+          <li>giscus 和 GitHub 可能会使用它们自己的 Cookie、本地存储或日志，具体规则由它们各自的隐私政策说明，本站无法控制。</li>
+          <li>评论和留言是自愿参与的功能。不登录、不留言不会影响你浏览本站；你可以在 GitHub 上删除自己发布的内容，或联系我协助处理。</li>
+        </ul>
+      </section>
+
+      <section id="links">
+        <h2><span class="sec-no">06</span>第三方链接</h2>
+        <p>
+          本站的“友链”、项目源码链接、GitHub 链接以及文章中引用的外部网址，都会带你前往第三方网站。第三方网站的信息处理行为不受本政策约束，建议你在访问前阅读它们的隐私政策。
+        </p>
+      </section>
+
+      <section id="share">
+        <h2><span class="sec-no">07</span>信息共享、出售与营销</h2>
+        <ul>
+          <li>本站<strong>不会出售、出租或交易</strong>任何与你有关的信息。</li>
+          <li>本站<strong>不会将</strong>你的信息用于广告画像、精准营销或与本站无关的商业推广。</li>
+          <li>除实现第 03–05 节所述的必要功能（托管、未来的评论服务）或法律法规要求外，本站不会主动向第三方提供你的个人信息。</li>
+        </ul>
+      </section>
+
+      <section id="rights">
+        <h2><span class="sec-no">08</span>你的选择与权利</h2>
+        <ul>
+          <li><strong>清除本地偏好：</strong>在浏览器中清除本站网站数据，即可删除 <code>theme</code>、<code>effects</code> 与 <code>privacy-ack</code> 这几项本地记录。</li>
+          <li><strong>拒绝或限制 Cookie / 脚本：</strong>本站自身不使用 Cookie；你也可以在浏览器里禁用第三方脚本，这不会影响正文阅读，但可能影响未来的评论区显示。</li>
+          <li><strong>评论与留言：</strong>（启用后）你可以在 GitHub Discussions 中查看、修改或删除自己的评论，也可以选择不参与。</li>
+          <li><strong>查询、更正或删除：</strong>如果你认为本站或我持有你的个人信息，或想行使查询、复制、更正、删除等权利，可以通过第 12 节的方式联系我。由于本站自身几乎不保存个人信息，多数情况下你只需要清除浏览器数据即可；如果涉及 GitHub 平台日志，需要向 GitHub 提出请求。</li>
+        </ul>
+      </section>
+
+      <section id="minors">
+        <h2><span class="sec-no">09</span>未成年人保护</h2>
+        <p>
+          本站面向一般读者，不以未满 14 周岁的未成年人为特定对象，也不会主动收集未成年人的个人信息。如果你未满 14 周岁，请在监护人的陪同和同意下使用本站；如果监护人发现我们误收集了未成年人的信息，可以通过第 12 节联系删除。
+        </p>
+      </section>
+
+      <section id="cross-border">
+        <h2><span class="sec-no">10</span>信息存储与跨境传输</h2>
+        <p>
+          本站的页面、图片由 GitHub Pages 提供，服务器可能位于中国大陆以外的地区，因此访问本站时，请求信息可能被传输到境外由 GitHub 处理。你在浏览器本地保存的主题和特效偏好只停留在你的设备上，不会被本站读取或上传。若你未来使用基于 GitHub 的评论功能，评论数据将由 GitHub 存储和处理，可能涉及跨境传输；请在你同意的前提下使用该功能。
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2><span class="sec-no">11</span>政策更新</h2>
+        <p>
+          本政策可能随着网站功能的变化而更新。更新后的政策会在本页发布，并修改顶部的“最后更新”日期；如果变更会实质影响你的权益，我会尽量在首页或本页显著位置提示。若你不同意更新后的政策，请停止使用相关功能；继续使用不会放弃你依法享有的权利。
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2><span class="sec-no">12</span>联系我们</h2>
+        <p>
+          本站没有公开电子邮箱，如果你对本政策有疑问，或希望行使与个人信息相关的权利，可以通过以下方式联系小煌鸭：
+        </p>
+        <ul>
+          <li>到 GitHub 仓库 <a href={`${SITE.repo}/issues`} target="_blank" rel="noopener">littlehuangduck.github.io</a> 提交 Issue；</li>
+          <li>或者通过小煌鸭的 GitHub 主页 <a href={SITE.github} target="_blank" rel="noopener">@LittleHuangDuck</a> 联系。</li>
+        </ul>
+        <p>我会在收到后尽快查看并回复。</p>
+      </section>
+    </article>
+
+    <div class="privacy-actions">
+      <a class="btn btn-ghost btn-sm" href="/about/">关于我</a>
+      <a class="btn btn-ghost btn-sm" href="/">返回首页</a>
+      <a class="btn btn-ghost btn-sm" href={SITE.repo} target="_blank" rel="noopener">源码仓库 ↗</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .privacy-page {
+    padding-bottom: 4rem;
+  }
+  .privacy-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.2rem;
+    margin: -0.4rem 0 1.5rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .privacy-summary {
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1.2rem;
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .privacy-summary:hover,
+  .privacy-body:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border);
+  }
+  .privacy-summary h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.2rem;
+  }
+  .privacy-summary ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.55rem;
+    color: var(--text-soft);
+    line-height: 1.85;
+  }
+  .privacy-summary strong {
+    color: var(--text);
+  }
+  .privacy-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.2rem;
+  }
+  .privacy-toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+  .privacy-toc a span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .privacy-toc a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .privacy-body {
+    padding: 0.4rem 1.9rem 1.9rem;
+    color: var(--text-soft);
+    line-height: 1.95;
+  }
+  .privacy-body section {
+    scroll-margin-top: 6rem;
+  }
+  .privacy-body h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.7rem 0 0.6rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    color: var(--text);
+    font-size: 1.22rem;
+  }
+  .privacy-body .sec-no {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.45rem;
+    border-radius: 0.7rem;
+    background: var(--primary);
+    color: #3b2a1a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+  }
+  .privacy-body p {
+    margin: 0.55rem 0;
+  }
+  .privacy-body ul {
+    margin: 0.5rem 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .privacy-body li::marker {
+    color: var(--accent);
+  }
+  .privacy-body strong {
+    color: var(--text);
+  }
+  .privacy-body a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .privacy-body code {
+    padding: 0.08rem 0.4rem;
+    border-radius: 0.35rem;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88em;
+  }
+  .table-wrap {
+    margin: 0.8rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .privacy-body table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .privacy-body th,
+  .privacy-body td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .privacy-body tr:last-child td {
+    border-bottom: none;
+  }
+  .privacy-body th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .privacy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.3rem;
+  }
+  @media (max-width: 640px) {
+    .privacy-body {
+      padding: 0.2rem 1.05rem 1.3rem;
+    }
+    .privacy-summary {
+      padding: 1.2rem 1.1rem;
+    }
+    .privacy-body h2 {
+      font-size: 1.12rem;
+    }
+  }
+</style>

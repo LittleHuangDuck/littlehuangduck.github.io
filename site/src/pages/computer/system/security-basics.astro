@@ -1,0 +1,203 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'traps', label: '先认识 4 个常见坑' },
+  { id: 'popups', label: '处理弹窗和捆绑软件' },
+  { id: 'defender', label: '用安全中心查毒' },
+  { id: 'privacy', label: '隐私与广告推荐' },
+  { id: 'download', label: '下载软件的安全习惯' },
+  { id: 'verify', label: '确认电脑状态' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：先防骗，再清理可疑软件',
+  meta: '约 10 分钟 · 不装第三方“管家”',
+  steps: [
+    {
+      href: '#popups',
+      title: '别点弹窗里的“立即清理”',
+      desc: '直接关闭窗口；弹个不停就去任务管理器结束可疑程序，再卸载它',
+    },
+    {
+      href: '#defender',
+      title: '用 Windows 安全中心快速扫描',
+      desc: '设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护 → 快速扫描',
+    },
+    {
+      href: '#privacy',
+      title: '关掉广告推荐和追踪',
+      desc: '设置 → 隐私和安全性，按需关闭位置、诊断和“建议和优惠”',
+    },
+  ],
+  warn: {
+    label: '🚫 三件不要做',
+    html: '不要下载 <span class="quick-danger">“一键优化”“免费加速”“破解软件”</span>；不要按陌生来电/短信的指示开远程共享；重要文件先备份再折腾系统。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="security-basics" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    电脑突然满屏弹窗、浏览器主页被改、桌面多了不认识的金山银山图标？大多数时候不是“中了高级病毒”，
+    而是下载软件时被捆绑安装了广告程序。这篇教你看懂常见的坑，用 Windows 自带的工具清理和防护，不用买任何东西。
+  </p>
+  <p>
+    这篇教程在<strong>一台 Windows 11 专业版 26H2 的电脑</strong>上演示，配真实设置与安全中心截图。大约 10 分钟，
+    操作前不需要关闭杀毒软件，也不需要重启。
+  </p>
+
+  <h2 id="traps"><span class="sec-no">01</span>先认识 4 个最常见的坑</h2>
+  <p>新手最容易在下面这些地方中招，遇到了不用慌，按后面的步骤处理：</p>
+  <ul>
+    <li><strong>搜索下载到“高速下载器”</strong>：在搜索网站里点错「高速下载」「安全下载」，下载到的其实是广告安装包。</li>
+    <li><strong>安装时一路点“下一步”</strong>：安装界面的小字默认勾选了“推荐软件”“设置主页为……”，一路下一步就全装上了。</li>
+    <li><strong>弹窗广告冒充系统提示</strong>：网页或软件弹出“你的电脑有 12 个体检问题，立即清理”，点「确定」反而下载了东西。</li>
+    <li><strong>钓鱼链接和假客服</strong>：短信、QQ 里说你“账号异常/快递理赔”，让你点链接输入密码或共享屏幕。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 一条总原则</p>
+    <p>只在<strong>软件官网、Microsoft Store</strong> 或可信应用商店下载软件；安装时看到“推荐安装”“极速安装”“同意并安装”等大按钮，先找找角落里的<strong>“自定义安装”</strong>和<strong>“取消勾选”</strong>。</p>
+  </div>
+
+  <h2 id="popups"><span class="sec-no">02</span>处理弹窗广告和捆绑软件</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>找到并卸载突然冒出来的广告程序，让弹窗停止。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>先不要点弹窗里的任何按钮</strong>，尤其是「立即清理」「一键修复」「是」。点弹窗右上角的 <span class="ui">×</span>，或者按 <code>Alt</code> + <code>F4</code> 关掉当前窗口。</li>
+    <li>如果弹窗关不掉，按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 打开 <span class="ui">任务管理器</span>，在「进程」里看「名称」一列。最上面占用异常、名字陌生又正在运行的程序，可以先右键 → <span class="ui">结束任务</span>。不确定名字就先别结束。</li>
+    <li>打开 <span class="ui">设置</span> → <span class="ui">应用</span> → <span class="ui">安装的应用</span>，按「安装日期」排序，把最近两天装上的、你不认识的“XX 助手、XX 浏览器、XX 壁纸、XX 清理”找出来。</li>
+    <li>点右侧 <span class="ui">…</span> → <span class="ui">卸载</span>，按提示完成。卸载时同样看清有没有“推荐保留”之类的小勾。</li>
+    <li>如果浏览器主页被改，打开浏览器设置 → 「启动时」或「外观」，改回<strong>打开新标签页</strong>或你想要的页面即可。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📌 卸载时注意</p>
+    <p>不要为了清弹窗去下载「弹窗拦截大师」「强力卸载工具」。用 Windows 自带的应用列表卸载就够了；如果某个程序提示“太重要不能卸载”，先记下它的名字和来源，别继续点。</p>
+  </div>
+
+  <h2 id="defender"><span class="sec-no">03</span>用 Windows 安全中心检查可疑程序</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>打开 Windows 安全中心，确认病毒防护开着，并完成一次快速扫描。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开设置，点左侧 <span class="ui">隐私和安全性</span>。</li>
+    <li>在「安全性」里点 <span class="ui">Windows 安全中心</span>（图标是盾牌），Windows 会打开一个新的安全中心窗口。</li>
+    <li>如果看到「安全性概览」页，确认几个卡片都是<strong>绿色对勾</strong>和「无需执行任何操作」。特别看 <span class="ui">病毒和威胁防护</span> 和 <span class="ui">防火墙和网络保护</span>。</li>
+    <li>点左侧 <span class="ui">病毒和威胁防护</span>，找到 <span class="ui">快速扫描</span> 按钮并点击。它会检查系统常见位置和正在运行的程序，通常 1～3 分钟。</li>
+    <li>扫描结束后看结果：显示「当前没有威胁」就说明没发现问题；如果显示「发现威胁」，安全中心会给处理按钮，一般点 <span class="ui">清理</span> 或 <span class="ui">删除</span> 即可。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/privacy-settings.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/privacy-settings.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的隐私和安全性页面：核心隐私设置（位置、摄像头、麦克风）、安全性（Windows 安全中心、设备加密、通行密钥）和你的信息（查找我的设备、建议和优惠、自定义词典、帐户信息）。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>设置 → 隐私和安全性。点「Windows 安全中心」打开查毒界面；下面的「位置、摄像头、麦克风」可分别控制权限。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <figure class="tut-figure">
+    <a href="/images/computer/security-center.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/security-center.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 安全中心的安全性概览页面：病毒和威胁防护、帐户保护、防火墙和网络保护、应用和浏览器控制、设备安全性、设备性能和运行状况、家庭选项、保护历史记录均显示绿色对勾或无需执行任何操作。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>Windows 安全中心首页。绿色对勾表示状态正常；如果某一项有黄色或红色提示，点进去按提示处理。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <figure class="tut-figure">
+    <a href="/images/computer/security-virus.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/security-virus.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 安全中心的病毒和威胁防护页面：当前没有威胁，上次快速扫描显示发现 0 个威胁，下面是快速扫描、扫描选项、保护的更新和勒索软件防护。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 3</span>
+      <span>病毒和威胁防护页面。点蓝色「快速扫描」开始检查；平时保持「安全智能」自动更新就好。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 不要关闭这些防护</p>
+    <p>不要听信“关闭杀毒软件安装更快”“关闭实时保护才能激活”之类的说法。如果某个程序要求你关掉 Windows 安全防护，先怀疑它本身是否可信。</p>
+  </div>
+
+  <h2 id="privacy"><span class="sec-no">04</span>按需关掉广告推荐和隐私追踪</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把“开始菜单推荐、设置建议、个性化广告”这类不必要的信息关掉。</span></p>
+  <ol class="tutorial-steps">
+    <li>仍在 <span class="ui">设置</span> → <span class="ui">隐私和安全性</span>，点 <span class="ui">建议和优惠</span>，关掉「显示建议内容」等开关。</li>
+    <li>在左侧点 <span class="ui">个性化</span> → <span class="ui">开始</span>，关掉「显示有关提示、提醒和建议的推荐」。开始菜单就会清爽很多。</li>
+    <li>回到 <span class="ui">隐私和安全性</span> → <span class="ui">诊断和反馈</span>，把「诊断数据」改成 <span class="ui">必需</span>，关掉「改进墨迹书写和键入」。</li>
+    <li>点 <span class="ui">搜索</span> 页面，找到「显示搜索要点」并关掉，搜索框里就不会出现广告式资讯。</li>
+    <li>如果平时不用定位，去 <span class="ui">位置</span> 把位置服务关掉；需要地图、天气时再打开。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📌 这些开关不是“关闭系统安全”</p>
+    <p>「建议和优惠」「搜索要点」只是推荐和广告内容，关掉不影响系统更新和安全防护；不要因此去动「Windows 更新」「防火墙」「病毒和威胁防护」。</p>
+  </div>
+
+  <h2 id="download"><span class="sec-no">05</span>下载软件的 4 条安全习惯</h2>
+  <ul>
+    <li><strong>先搜官网，不点“高速下载”</strong>：搜索引擎结果里带「广告」「推广」的小字要避开；认准官网域名，或者优先用 Microsoft Store。</li>
+    <li><strong>安装时选“自定义安装”</strong>：把捆绑勾选项一个个取消，安装路径里带“推荐”“附赠”的程序看清楚再决定。</li>
+    <li><strong>不运行陌生人发来的 exe、bat、cmd 文件</strong>：包括自称“客服”“老师”“同学”发来的压缩包；不解压、不双击。</li>
+    <li><strong>不共享屏幕、不报验证码</strong>：任何自称客服、公安、银行的人让你开屏幕共享或念短信验证码，直接挂断。</li>
+  </ul>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚫 别做这些事</p>
+    <ul>
+      <li>不要为了“激活”去下载来路不明的破解补丁、注册机；</li>
+      <li>不要手动删除 <code>C:\Windows</code>、<code>C:\Program Files</code> 里的文件来“清毒”；</li>
+      <li>不要安装多个杀毒软件互相“打架”，Windows 自带的 Microsoft Defender 足够日常使用。</li>
+    </ul>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">06</span>确认电脑已经安全、清爽</h2>
+  <ol class="tutorial-steps">
+    <li>重启一次电脑，观察是否还会弹出广告窗口；</li>
+    <li>打开 <span class="ui">Windows 安全中心</span>，确认「病毒和威胁防护」显示当前没有威胁；</li>
+    <li>打开「安装的应用」，确认刚卸载的广告程序已经不在了；</li>
+    <li>打开浏览器，确认主页和搜索引擎是你要的，没有奇怪的附加工具栏；</li>
+    <li>把重要资料（照片、作业、文档）复制一份到 U 盘或网盘，免得下次折腾时丢数据。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>Windows 安全中心打不开，或者一直转圈怎么办？</summary>
+      <p>先重启电脑再试。如果仍然打不开，打开开始菜单搜索「Windows 安全中心」；还是不行的话，可以用 <code>Win</code> + <code>R</code> 输入 <code>windowsdefender://</code> 回车打开。不要从第三方网站下载“安全中心修复工具”。</p>
+    </details>
+    <details>
+      <summary>快速扫描没发现问题，但电脑还是卡、还是弹广告，是什么原因？</summary>
+      <p>杀毒扫描主要查恶意程序，并不等于清理垃圾或关闭广告。卡顿可以看「任务管理器」里 CPU、内存占用高的程序；弹窗广告多半来自某个捆绑软件，按第 02 节从「安装的应用」里找出来卸载。</p>
+    </details>
+    <details>
+      <summary>卸载某个广告软件时，它弹出“确定要放弃清理机会吗？”</summary>
+      <p>这种一般是诱导挽留。仔细找真正的 <strong>「仍要卸载」「确认卸载」</strong> 按钮，不要点大号的「保留」或「暂不卸载」，然后继续卸载。</p>
+    </details>
+    <details>
+      <summary>我已经在一个假网站上输入了密码，怎么办？</summary>
+      <p>立刻在真正的官网（手动输入网址或从收藏夹进入）修改该账号密码，并开启两步验证；如果同一个密码也在别处用过，把那里也改掉。不要再用那个链接登录。</p>
+    </details>
+    <details>
+      <summary>关了“建议和优惠”和“搜索要点”，会不会影响系统安全？</summary>
+      <p>不会。这些是推荐内容，关掉只是减少广告和打扰；Windows 更新、防火墙和病毒防护保持开启即可。</p>
+    </details>
+    <details>
+      <summary>电脑自带的是 Microsoft Defender，还需要再装 360、金山毒霸之类的吗？</summary>
+      <p>日常使用一般不需要再加装多家杀毒软件，同时运行反而可能互相拦截、拖慢电脑。如果确实要装其他安全软件，也只从官网下载，并避免让两家防护同时开启。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>弹窗别点「立即清理」，先关窗口、结束可疑程序，再到「安装的应用」卸载它；</li>
+    <li>查毒：设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护 → 快速扫描；</li>
+    <li>关广告推荐：设置里的「建议和优惠」「开始 → 显示推荐」「搜索要点」；</li>
+    <li>下载只认官网 / Microsoft Store，安装时选自定义、取消捆绑勾选；</li>
+    <li>陌生人让你共享屏幕、念验证码、运行文件，一律拒绝；</li>
+    <li>日常保持 Windows 更新和 Defender 开启，不必额外购买“安全助手”。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>配图来自撰写时的真实 Windows 11 设置和 Windows 安全中心界面，演示机账号信息已打码；扫描时间、威胁数量等数字会因电脑不同而不同。你的界面文字可能因版本略有差异，可直接在设置顶部搜索「安全」「隐私」「搜索」。另一篇入门教程把这一套简化为更容易照着核对的形式：<a href="/computer/cheatsheet/">新手速查表</a>。</p>
+  </div>
+</TutorialLayout>

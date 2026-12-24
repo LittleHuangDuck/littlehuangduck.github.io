@@ -1,0 +1,178 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'shortcuts', label: '先记住 3 个快捷键' },
+  { id: 'snip', label: 'Win+Shift+S 局部截图' },
+  { id: 'tool', label: '截图工具窗口怎么用' },
+  { id: 'save', label: '全屏截图与保存位置' },
+  { id: 'gamebar', label: 'Game Bar 录屏和设置' },
+  { id: 'verify', label: '确认截图和录像保存成功' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：截图、录屏用系统自带的就行',
+  meta: '约 9 分钟 · 不用装录屏软件',
+  steps: [
+    {
+      href: '#snip',
+      title: '截一块区域：Win + Shift + S',
+      desc: '屏幕变暗后拖出要截的范围，截图会进入「截图工具」并提示保存',
+    },
+    {
+      href: '#gamebar',
+      title: '录屏：Win + G 打开 Game Bar',
+      desc: '点「捕获」里的录制按钮，或按 Win + Alt + R 开始/停止录制',
+    },
+    {
+      href: '#save',
+      title: '截图默认保存到这里',
+      desc: '此电脑 → 图片 → 屏幕截图；录像在 此电脑 → 视频 → 捕获',
+    },
+  ],
+  warn: {
+    label: '⚠️ 注意隐私',
+    html: '截图和录屏前，先关掉聊天窗口、通知弹窗和账号页面；分享文件前粗看一下顶部任务栏和右下角通知区，别把密码、验证码、同学联系方式截进去。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="screenshot-record" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    想把报错发给老师、把作业步骤存下来，或者录一段操作给朋友看？Windows 11 自带的「截图工具」和「Game Bar」已经够用，
+    不用安装来路不明的录屏软件。这篇把最常用的截图、全屏保存、区域录屏和 Game Bar 设置一次讲清。
+  </p>
+  <p>
+    教程在<strong>一台 Windows 11 专业版 26H2 的电脑</strong>上演示，配真实截图工具和 Game Bar 设置界面。大约 9 分钟。
+    快捷键里的 <code>Win</code> 是键盘左下角带窗户图标的键。
+  </p>
+
+  <h2 id="shortcuts"><span class="sec-no">01</span>先记住 3 个快捷键</h2>
+  <ul>
+    <li><code>Win</code> + <code>Shift</code> + <code>S</code>：最常用，截取屏幕上任意一块区域。</li>
+    <li><code>Win</code> + <code>PrtScn</code>：把整个屏幕直接保存成图片文件。</li>
+    <li><code>Win</code> + <code>G</code>：打开 Game Bar，可录屏、看性能；进入 Game Bar 后按 <code>Win</code> + <code>Alt</code> + <code>R</code> 开始/停止录制。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 不同键盘怎么办</p>
+    <p>笔记本可能把 <code>PrtScn</code> 和别的功能合并，需要同时按 <code>Fn</code>；如果快捷键没反应，直接打开开始菜单搜索「截图工具」也一样能截。</p>
+  </div>
+
+  <h2 id="snip"><span class="sec-no">02</span>Win+Shift+S：截取一块区域</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>成功截出一小块画面，并找到刚截的图。</span></p>
+  <ol class="tutorial-steps">
+    <li>同时按住 <code>Win</code> + <code>Shift</code> + <code>S</code>，屏幕会变暗，顶部出现截图工具栏。</li>
+    <li>在工具栏选择截图方式：<strong>矩形</strong>（拖一个框）、<strong>任意形状</strong>、<strong>窗口</strong> 或 <strong>全屏</strong>。</li>
+    <li>按下鼠标左键拖动，框住要截的内容，松开就完成。截完屏幕右下角通常会弹出通知，点它进入「截图工具」编辑。</li>
+    <li>在截图工具里可以涂画、裁剪、加文字，满意后点右上角 <span class="ui">保存</span>（存成文件）或 <span class="ui">复制</span>（直接粘到聊天窗口）。</li>
+    <li>如果没及时点通知，打开开始菜单 → 搜索 <span class="ui">截图工具</span>，最近的截图上边或图库里能找到。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 小技巧</p>
+    <p>截图后按 <code>Ctrl</code> + <code>C</code> 可以复制到剪贴板，直接粘贴到微信/QQ/文档里；按 <code>Win</code> + <code>V</code> 还能看到剪贴板历史（需在设置中开启）。</p>
+  </div>
+
+  <h2 id="tool"><span class="sec-no">03</span>「截图工具」窗口怎么用</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>认识截图工具窗口，知道它既能截图也能录屏。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> 键打开开始菜单，输入 <span class="ui">截图工具</span> 并回车，看到窗口左上角的 <span class="ui">+ 新建</span> 按钮。</li>
+    <li>「新建」按钮右边的几个图标分别是：截图模式（矩形/任意/窗口/全屏）、录像模式、延时截图（点开可设定 3 秒/5 秒后自动截）。</li>
+    <li>点「新建」开始截图；如果选择录像模式，再点「新建」，拖动框出要录的范围，点开始即可录制，适合记录一两个窗口的操作。</li>
+    <li>截图工具顶部右侧的 <code>…</code> 菜单里还有「设置」，可以把最近截图保存位置等选项按自己的习惯调整。</li>
+    <li>录屏时保持窗口别切走太多，录制结束点停止，文件会保存到默认的「视频」文件夹或弹出保存位置。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/snipping-tool.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/snipping-tool.png" width="1400" height="506" loading="lazy" decoding="async" alt="Windows 11 截图工具窗口：左上角是新建按钮，右侧有截图模式、录像、延时等图标，页面中央提示按 Win+Shift+S 开始截图。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>截图工具窗口。点「+ 新建」即可开始截图，也可切换成录像模式；不知道快捷动作时看中间提示。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="save"><span class="sec-no">04</span>全屏截图直接保存，以及文件去哪找</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>PrtScn</code>（部分键盘要加 <code>Fn</code>），屏幕会闪一下，整张屏幕会直接保存为图片，同时可粘贴到剪贴板。</li>
+    <li>打开文件资源管理器（<code>Win</code> + <code>E</code>），左侧点 <span class="ui">图片</span> → 进入 <span class="ui">屏幕截图</span> 文件夹，按名称排序，最新的文件在最上面。</li>
+    <li>通过截图工具保存的文件，如果没有手动改路径，一般在「图片 → 屏幕截图」里；录屏文件在 <span class="ui">视频</span> → <span class="ui">捕获</span> 文件夹里。</li>
+    <li>想发给别人：在文件上右键 → <span class="ui">打开方式</span> → 照片查看，确认内容无误再发；如果是文字类的长图，可以右键 → <span class="ui">显示更多选项</span> 找到「复制文件地址」。</li>
+  </ol>
+
+  <h2 id="gamebar"><span class="sec-no">05</span>Game Bar 录屏与设置（不止能录游戏）</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>打开 Game Bar，能开始和停止录屏，并知道在哪里改快捷键。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>G</code>，屏幕顶部/右下角会浮出 Game Bar 工具栏（首次打开会问是否允许）。</li>
+    <li>点 <span class="ui">捕获</span> 小组件里的录制按钮开始录屏，再点一次停止；之后右下角会弹出“捕获已保存”的提示，点它就能打开视频所在的文件夹。</li>
+    <li>也可以直接按 <code>Win</code> + <code>Alt</code> + <code>R</code> 开始录制，再按一次停止。录屏至少需要有一个窗口（浏览器、游戏、桌面程序都可以）。</li>
+    <li>要调整设置，打开 <span class="ui">设置 → 游戏 → Game Bar</span>，可以控制「允许控制器打开 Game Bar」「在应用中使用导航按钮」等开关；快捷键可在「设置 → 游戏 → 捕获」或 Game Bar 的快捷键里改。</li>
+    <li>录屏文件保存到 <span class="ui">此电脑 → 视频 → 捕获</span>；注意录屏会占空间，录完及时整理。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/gamebar.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/gamebar.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的游戏 Game Bar 页面：允许控制器打开 Game Bar 开关为开，在应用中使用导航按钮为开，所有快捷方式入口提示按 Win+G，相关设置中有显示卡，帮助里有录制游戏剪辑等链接。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>设置 → 游戏 → Game Bar。保持开关开启才能用 Win+G；要改快捷键，按提示按 Win+G 到 Game Bar 设置里调整。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 录屏前先看一眼</p>
+    <p>录屏会把屏幕上的一切都录进去：通知弹窗、聊天内容、浏览器标签页。开始前关掉无关窗口和通知；不要录制包含密码、验证码、支付页面的画面。</p>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">06</span>确认截图/录像已经保存成功</h2>
+  <ol class="tutorial-steps">
+    <li>截图完成后，右下角应出现“已复制到剪贴板/已保存”的提示；打开「图片 → 屏幕截图」能看到最新文件。</li>
+    <li>用截图工具的，检查窗口左上角标题是否没有星号（或保存按钮变为不可点），说明已经保存。</li>
+    <li>录屏结束，打开「视频 → 捕获」文件夹，能播放刚才的视频、时长正确就成功。</li>
+    <li>尝试把图片/视频拖到聊天软件或邮件附件里，确认能正常发送。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>按 Win+Shift+S 没反应怎么办？</summary>
+      <p>先确认键盘的 Win 键和 Shift 键正常；在开始菜单里手动打开「截图工具」再用。如果 Game Bar 按 Win+G 也没反应，去「设置 → 游戏 → Game Bar」确认开关是开的，或重启一次电脑。</p>
+    </details>
+    <details>
+      <summary>截图工具的截图找不到了？</summary>
+      <p>打开截图工具窗口，里面会列出最近的截图；没手动保存的截图可能只在剪贴板里，按 Ctrl+V 粘到聊天或画图软件即可。以后截完记得点「保存」。</p>
+    </details>
+    <details>
+      <summary>为什么 Game Bar 录制按钮是灰色的？</summary>
+      <p>可能当前停在桌面空白处或全屏独占游戏，或者没有可捕获的窗口。先切到浏览器/游戏/其他窗口再按 Win+G，并确保显卡驱动已安装；部分 DRM 视频不允许录制。</p>
+    </details>
+    <details>
+      <summary>录出来没有系统声音或麦克风声音？</summary>
+      <p>在 Game Bar 的设置里检查是否允许录制音频、选对输入设备；再检查「设置 → 系统 → 声音」里音量合成器有没有把某个应用静音。想录自己讲解，要确认麦克风权限已开。</p>
+    </details>
+    <details>
+      <summary>想截右键菜单，一按快捷键菜单就消失了怎么办？</summary>
+      <p>看截图工具工具栏里的「延时」选项，设置 3 秒/5 秒延迟：先点新建触发倒计时，再打开右键菜单，时间到了自动截图。</p>
+    </details>
+    <details>
+      <summary>截图、录屏文件太大，能压缩吗？</summary>
+      <p>长录屏可以剪掉前后不用的部分再删原文件；图片能截图后缩小尺寸或另存为 JPG。删除前确认重要内容已经备份，文件删除会先进入回收站。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>截区域：<code>Win</code> + <code>Shift</code> + <code>S</code>；全屏直接保存：<code>Win</code> + <code>PrtScn</code>；</li>
+    <li>截图工具里可编辑、裁剪、保存或复制，也有延时截图和录像模式；</li>
+    <li>截图文件通常在「此电脑 → 图片 → 屏幕截图」，录像在「视频 → 捕获」；</li>
+    <li>录屏：按 <code>Win</code> + <code>G</code> 打开 Game Bar，点录制或按 <code>Win</code> + <code>Alt</code> + <code>R</code>；</li>
+    <li>Game Bar 开关和快捷键在「设置 → 游戏 → Game Bar / 捕获」里；</li>
+    <li>分享前检查画面，别把通知、聊天和密码露出去。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>配图来自演示机真实的截图工具与 Windows 11 设置界面；快捷键和窗口样式可能因版本略有差异。找不到入口时可在开始菜单或设置顶部搜索「截图工具」「Game Bar」。</p>
+  </div>
+</TutorialLayout>

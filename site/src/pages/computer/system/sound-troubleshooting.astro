@@ -1,0 +1,184 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'check', label: '先查 4 个最常见原因' },
+  { id: 'open', label: '打开「声音」设置' },
+  { id: 'mixer', label: '用音量合成器单独调' },
+  { id: 'mic', label: '麦克风没声音' },
+  { id: 'advanced', label: '还有问题怎么继续查' },
+  { id: 'verify', label: '确认恢复声音' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：电脑没声音的排查顺序',
+  meta: '约 9 分钟 · 先别急着重装系统',
+  steps: [
+    {
+      href: '#open',
+      title: '先看输出设备选对没',
+      desc: '设置 → 系统 → 声音，顶部「播放声音的位置」要是你正在用的扬声器或耳机',
+    },
+    {
+      href: '#mixer',
+      title: '检查音量和每个应用的音量',
+      desc: '不只是总音量，单个软件（浏览器、QQ、游戏）也可能被静音或调到 0',
+    },
+    {
+      href: '#mic',
+      title: '麦克风也按同样思路查',
+      desc: '麦克风阵列没被选中、被静音，或应用没有麦克风权限，都会录不到声音',
+    },
+  ],
+  warn: {
+    label: '⚠️ 先别做',
+    html: '不要下载「声音修复大师」之类的工具；也不要随便卸载声卡驱动——<span class="quick-danger">重装驱动之前</span>先做完下面的基础检查，大多数时候问题只是选错了设备。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="sound-troubleshooting" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    看视频没声音、QQ 语音听不到对方、麦克风说了话却没反应？大多数“没声音”不是硬件坏了，
+    而是输出设备选错了、某个应用被单独静音，或者麦克风权限没开。这篇带你按从简单到复杂的顺序排查，
+    全部用 Windows 11 自带的设置，不用安装额外工具。
+  </p>
+  <p>
+    教程在<strong>一台 Windows 11 专业版 26H2 的电脑</strong>上演示，每一步配真实声音设置截图。大约 9 分钟。
+    演示机的声音数值（如音量 31、麦克风 81）只是示例，你的数值不同完全正常。
+  </p>
+
+  <h2 id="check"><span class="sec-no">01</span>先查 4 个最常见的原因</h2>
+  <p>在动设置之前，先花一分钟做这几个简单检查：</p>
+  <ul>
+    <li><strong>硬件音量</strong>：笔记本键盘的静音键、耳机线控/蓝牙耳机上的音量键、音箱的旋钮有没有被调到最小或静音。线控耳机插头是否插紧，音箱是否通电。</li>
+    <li><strong>系统静音</strong>：看屏幕右下角任务栏扬声器图标，如果图标带小 <code>×</code>，点一下它再取消静音。</li>
+    <li><strong>输出设备选错</strong>：插着耳机时电脑可能还在往扬声器输出，或者反过来；插上 HDMI 显示器后也可能被当成音箱。</li>
+    <li><strong>某个应用单独静音</strong>：只有浏览器没声音、其他程序有声音，多半是音量合成器里这个应用的滑块被拉低了。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 判断“是电脑问题还是软件问题”</p>
+    <p>如果系统提示音（比如调节音量时的“叮”声）能听到，只有某个视频/游戏没声音，问题就在那个软件里；如果系统提示音、音乐、视频全都没声音，再往下检查系统和设备。</p>
+  </div>
+
+  <h2 id="open"><span class="sec-no">02</span>打开「声音」设置，选对输出和输入设备</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>确认系统正在使用正确的扬声器/耳机和麦克风，并把音量调回正常。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开 <span class="ui">设置</span>，点左侧 <span class="ui">系统</span> → <span class="ui">声音</span>。</li>
+    <li>在「输出」下的 <span class="ui">选择播放声音的位置</span> 里，确认选中的是 <span class="ui">扬声器</span>、<span class="ui">耳机</span> 或你的蓝牙设备。选错了就点开列表重新选。</li>
+    <li>看输出 <span class="ui">音量</span> 滑块，把它调到中间偏上，不要是 0；也不要误开「单声道音频」除非你确实需要合并左右声道。</li>
+    <li>在「输入」下的 <span class="ui">选择用于讲话或录制的设备</span> 里，确认选的是你正在用的麦克风（如「麦克风阵列」或外接耳麦）。</li>
+    <li>把输入 <span class="ui">音量</span> 滑块调高一些（例如 80 左右），对着麦克风说话，看声音设置或录音机里有没有电平跳动。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/sound.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/sound.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的系统声音页面：输出位置选择扬声器 Realtek Audio，音量 31，单声道音频关闭；输入选择麦克风阵列，音量 81；底部有排查常见声音问题的输出设备和输入设备入口。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>设置 → 系统 → 声音。上半部分管播放（输出），下半部分管录音（输入），两侧各有音量滑块。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📌 听不到“系统提示音”怎么办？</p>
+    <p>先把输出音量拉高到 50 以上，点一下音量滑块，Windows 通常会发出一声提示音。仍然没声音，再继续看第 04 节的高级排查。</p>
+  </div>
+
+  <h2 id="mixer"><span class="sec-no">03</span>用音量合成器单独调整应用和设备的音量</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>判断是不是某一个应用被静音，学会单独调高它。</span></p>
+  <ol class="tutorial-steps">
+    <li>在 <span class="ui">设置 → 系统 → 声音</span> 页面往下滚，找到 <span class="ui">音量合成器</span> 入口并点进去；也可以右键任务栏小喇叭 → <span class="ui">音量合成器</span>（老界面）。</li>
+    <li>最上面是 <span class="ui">系统</span> 的 <span class="ui">音量</span> 总滑块，下面是 <span class="ui">输出设备</span> 和 <span class="ui">输入设备</span> 选择框。</li>
+    <li>在 <span class="ui">应用</span> 列表里找到正在出声的那个程序（如浏览器、QQ、游戏、系统声音），看它右侧的音量是不是 100，音量图标有没有带斜杠（静音）。</li>
+    <li>把被调低的滑块拉回 100 左右；如果右侧喇叭图标带斜杠，点一下取消静音。</li>
+    <li>如果列表里没有你想调的程序，先让它播放一次声音（比如打开一个视频），音量合成器里就会出现它。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/volume-mixer.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/volume-mixer.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的音量合成器页面：系统音量 31、输出设备扬声器 Realtek Audio、输入设备麦克风阵列；应用列表含系统声音和 QQ，应用音量各为 100；底部有重置按钮。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>音量合成器：总音量在「系统」，每个应用有单独的音量滑块。某个应用没声音时，先看它是不是被单独调低或静音。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="mic"><span class="sec-no">04</span>麦克风没声音，按这 4 步查</h2>
+  <ul>
+    <li><strong>先看设备选对没</strong>：回到「声音」的输入部分，确认不是选了不存在的“立体声混音”或没插的耳麦；笔记本内置麦克风通常叫「麦克风阵列」。</li>
+    <li><strong>看隐私权限</strong>：打开 <span class="ui">设置 → 隐私和安全性 → 麦克风</span>，确认「麦克风访问权限」开着，并把你用的应用（浏览器、QQ、录音机、会议软件）的权限打开。</li>
+    <li><strong>检查应用自己的设置</strong>：视频会议软件里通常有「音频设置」或「设备」菜单，确认输入设备选对、没被软件静音，并可以点「测试麦克风」。</li>
+    <li><strong>用录音机验证</strong>：打开开始菜单 → 搜索并打开「录音机」，录几秒再播放。如果录音机里有声音，说明硬件和系统都正常，问题在刚才那个软件的设置里。</li>
+  </ul>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 麦克风音量别拉满</p>
+    <p>把麦克风音量直接调到 100 容易产生破音和啸叫。一般 70～85 就够用；打开「降低背景噪音」类开关时也以实际试听为准。</p>
+  </div>
+
+  <h2 id="advanced"><span class="sec-no">05</span>还有问题：继续用系统自带工具排查</h2>
+  <ol class="tutorial-steps">
+    <li>在 <span class="ui">设置 → 系统 → 声音</span> 页面最下面的「高级」里，点 <span class="ui">输出设备</span> 或 <span class="ui">输入设备</span>（排查常见声音问题）。Windows 会引导你回答“是否听到提示音”等问题，并尝试自动修复。</li>
+    <li>蓝牙耳机没声音：确认耳机在「设置 → 蓝牙和其他设备」里显示<strong>已连接</strong>，并在「声音」的输出列表里选择它；有的蓝牙耳机需要切换到「立体声」音频模式。</li>
+    <li>仍然没声音：重启一次电脑。重启能解决大部分临时的音频服务卡住问题。</li>
+    <li>以上都无效时，再打开「设备管理器」（右键开始菜单 → 设备管理器）查看「声音、视频和游戏控制器」下有没有黄色感叹号；有的话，右键相应设备 → <span class="ui">更新驱动程序</span>，或去电脑品牌官网下载对应型号的声卡驱动。</li>
+    <li>不要随便从第三方“驱动大师”下载驱动；笔记本优先用品牌官方驱动页，台式机优先用主板网站。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">🎧 外接音箱/耳机还是没声？</p>
+    <p>换一个插孔或换一台设备试试，能播放就说明扬声器本身没坏。若只有这一个设备不响，再看它自己的电源、旋钮和线材，别急着重装系统。</p>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">06</span>确认声音恢复正常</h2>
+  <ol class="tutorial-steps">
+    <li>点一下音量滑块，听是否有提示音；</li>
+    <li>播放一段在线视频或本地音乐，浏览器和系统都应有声；</li>
+    <li>用录音机录一段话并回放，确认麦克风可用；</li>
+    <li>打开你实际要用的软件（QQ、会议软件等），在它的设置里再看一眼输入/输出设备是否选对。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>右下角小喇叭图标不见了，怎么打开音量？</summary>
+      <p>按 <code>Win</code> + <code>A</code> 打开快速设置面板，可以看到音量滑块；也可以打开「设置 → 系统 → 声音」直接调。若是任务栏图标被隐藏，点任务栏右侧的 <code>^</code> 箭头查看。</p>
+    </details>
+    <details>
+      <summary>网页视频没声音，但电脑提示音正常？</summary>
+      <p>先看浏览器标签页上有没有小喇叭静音图标；再打开音量合成器看浏览器是否被单独静音或调低；最后检查网页里的播放器是否静音。</p>
+    </details>
+    <details>
+      <summary>插上耳机电脑还是外放，怎么办？</summary>
+      <p>打开「声音」的输出列表，手动选择你的耳机；有些机箱前面板耳机孔需要在 Realtek 音频控制台里开启“插孔检测”或切换设备，插后面板孔往往能直接用。</p>
+    </details>
+    <details>
+      <summary>麦克风有电流声或录进去的声音很小？</summary>
+      <p>把麦克风靠近嘴边、避开风扇出风口，调高「输入」音量到合适位置；蓝牙耳机麦音质差时可以改用电脑内置麦克风。会议软件里的降噪开/关各试一次。</p>
+    </details>
+    <details>
+      <summary>更新驱动后反而没声音了，能退回去吗？</summary>
+      <p>可以。在设备管理器里右键声卡设备 → 属性 → 驱动程序 → 回退驱动程序（如果按钮可用）；没有的话，去品牌官网重新安装之前版本的驱动，或者用系统还原点还原。</p>
+    </details>
+    <details>
+      <summary>显示器自带音箱没声音？</summary>
+      <p>HDMI/DP 线可能把显示器当成了音频输出设备。在「声音 → 输出」列表里选择显示器/HDMI 对应的设备即可；有的显示器需要进入自身菜单调高音量。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>没声音先查：线/蓝牙有没有连好、系统是否静音、输出设备是否选对；</li>
+    <li>只有某个应用没声音：去「音量合成器」看它是不是被调低或静音；</li>
+    <li>麦克风没声音：选对输入设备、检查设置 → 隐私和安全性 → 麦克风权限、用录音机验证；</li>
+    <li>还不行：用「声音」页面底部的输出/输入设备排查，再重启电脑；</li>
+    <li>最后才考虑设备管理器的驱动问题，驱动从品牌官网下载；</li>
+    <li>不要装第三方的“声音修复大师”，多数问题靠设置就能解决。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>配图来自演示机真实 Windows 11 设置界面，账号信息已打码；音量数字和设备名称会因电脑不同而不同。你的界面若略有差异，请在设置顶部搜索「声音」「音量合成器」「麦克风」。</p>
+  </div>
+</TutorialLayout>

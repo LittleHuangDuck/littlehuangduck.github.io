@@ -39,11 +39,14 @@ export const NAV: NavItem[] = [
   {
     href: '/computer/',
     label: '电脑',
-    children: PC_CATEGORIES.map((item) => ({
-      href: `/computer/${item.slug}/`,
-      label: item.name,
-      icon: item.icon,
-    })),
+    children: [
+      ...PC_CATEGORIES.map((item) => ({
+        href: `/computer/${item.slug}/`,
+        label: item.name,
+        icon: item.icon,
+      })),
+      { href: '/computer/cheatsheet/', label: '新手速查表', icon: '📋' },
+    ],
   },
   { href: '/projects/', label: '作品集' },
   { href: '/about/', label: '关于我' },

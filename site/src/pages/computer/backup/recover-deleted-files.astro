@@ -1,0 +1,200 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'first', label: '误删后的第一件事' },
+  { id: 'recycle', label: '办法 1：先看回收站' },
+  { id: 'cloud', label: '办法 2：云盘和文件历史' },
+  { id: 'restore', label: '办法 3：系统还原点' },
+  { id: 'backup', label: '办法 4：Windows 备份' },
+  { id: 'tools', label: '第三方恢复工具的风险' },
+  { id: 'prevent', label: '怎么防止下次再误删' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：文件误删后的找回顺序',
+  meta: '约 10 分钟 · 先别往那个盘里存东西',
+  steps: [
+    {
+      href: '#recycle',
+      title: '先打开回收站找文件',
+      desc: '双击桌面回收站 → 找到文件 → 右键「还原」，文件会回到原来的位置',
+    },
+    {
+      href: '#cloud',
+      title: '再看云盘回收站和文件历史',
+      desc: 'OneDrive 网页版有回收站；文件历史记录能从备份的磁盘版本找回',
+    },
+    {
+      href: '#restore',
+      title: '实在找不到再考虑系统还原',
+      desc: '系统还原只恢复系统设置/程序，不等同于文件备份；还原前看清影响说明',
+    },
+  ],
+  warn: {
+    label: '⚠️ 第一原则',
+    html: '发现误删后，<span class="quick-danger">立刻停止往那个磁盘保存新文件</span>，也别急着反复重启或安装各种“数据恢复大师”，否则可能把本来能恢复的数据覆盖掉。',
+  },
+};
+---
+
+<TutorialLayout category="backup" slug="recover-deleted-files" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    不小心删了作业、照片，或者清空了回收站才发现有重要文件？先别慌，也不要马上重启或安装一堆“恢复软件”。
+    误删之后有几分钟的冷静操作，找回的概率会高很多。这篇按从安全到进阶的顺序，讲清 Windows 11 里最靠谱的几种办法。
+  </p>
+  <p>
+    教程在<strong>一台 Windows 11 专业版 26H2 的电脑</strong>上演示，配真实回收站、系统恢复和 Windows 备份界面截图。大约 10 分钟。
+    演示机的回收站是空的，所以截图里看不到具体文件列表。
+  </p>
+
+  <h2 id="first"><span class="sec-no">01</span>误删后的第一件事：停止写入那个磁盘</h2>
+  <p>Windows 删除文件时，通常只是把文件占用的空间标记为“可以重新使用”，内容还没立刻消失。如果这时继续往同一个盘里下载东西、保存文档、装软件，新文件可能覆盖掉原来的数据，后面就更难恢复了。</p>
+  <ul>
+    <li>如果你知道文件原本在哪个盘（比如 D 盘），<strong>先不要再往 D 盘保存新文件</strong>；尽量只操作 C 盘或浏览器。</li>
+    <li>如果误删的是 U 盘/移动硬盘里的文件，先把它拔下来，不要再往里面拷东西。</li>
+    <li>没有把握时，先只做下一步「看回收站」；不要急着安装第三方恢复软件到误删的那个盘。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先确认是不是真的删了</p>
+    <p>有时候文件不是被删了，而是被拖进了另一个文件夹、被重命名了，或者保存到了别的路径。先打开文件资源管理器，按 <code>Win</code> + <code>E</code>，在右上角搜索框搜文件名的一部分（比如“作文”“照片”），也许能直接找到。</p>
+  </div>
+
+  <h2 id="recycle"><span class="sec-no">02</span>办法 1：先看回收站，绝大多数误删能一键找回</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>在回收站里找到误删文件，并还原到原来的位置。</span></p>
+  <ol class="tutorial-steps">
+    <li>在桌面找到 <span class="ui">回收站</span>，双击打开（没有的话，打开文件资源管理器，在左侧地址栏或搜索框输入“回收站”）。</li>
+    <li>在列表里找被删的文件，可以点上方 <span class="ui">排序</span> → 按「删除日期」排序，或者用右上角搜索框输入关键词。</li>
+    <li>找到后右键这个文件（或选中它），点 <span class="ui">还原</span>。文件会回到它被删除前的位置。</li>
+    <li>如果整个文件夹被删，找到文件夹再还原，里面文件会一起回来；也可以点上方 <span class="ui">全部还原</span>，但建议只还原确认需要的文件。</li>
+    <li>还原后去原来的文件夹看一眼；找不到原位置时，可以在回收站里右键 → 「还原」后到「此电脑」按文件名搜索。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/recycle-bin.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/recycle-bin.png" width="1400" height="1007" loading="eager" decoding="async" alt="Windows 11 文件资源管理器中的回收站窗口：顶部有搜索回收站输入框，右上方有还原、全部永久删除、全部还原、清空回收站按钮；中间显示“回收站为空，删除的文件会先放在这里，可以还原，也可以永久删除”。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>回收站窗口。演示机当前是空的；有文件时，选中文件后点上方「还原」，不要点「清空回收站」。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚫 千万别顺手点“清空回收站”</p>
+    <p>打开回收站第一眼先找文件，不要清理。清空回收站后，普通文件就不再走回收站还原这条路了；如果里面有别人的文件也一起清掉了，会更麻烦。</p>
+  </div>
+
+  <h2 id="cloud"><span class="sec-no">03</span>办法 2：OneDrive / 云盘的回收站与文件历史</h2>
+  <p>如果文件曾被 OneDrive、WPS 云、百度网盘等同步过，即使回收站也清了，云端往往还留着备份：</p>
+  <ul>
+    <li><strong>OneDrive：</strong>用浏览器登录 OneDrive 网页版 → 左侧点「回收站」，找到文件后点 <span class="ui">还原</span>；网页版也提供「版本历史」可以找回旧版本。</li>
+    <li><strong>其他网盘：</strong>大多数网盘都有「回收站」或「最近删除」页面，通常在左侧或头像菜单里，保留时间按平台规则（例如 30 天）。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📌 注意登录的是你自己的账号</p>
+    <p>如果电脑上的 OneDrive 还没登录，或文件根本没有被同步过，云端回收站里就不会有它。这时回到办法 3/4，平时养成备份习惯也很重要。</p>
+  </div>
+
+  <h2 id="restore"><span class="sec-no">04</span>办法 3：用系统还原点把系统状态退回去</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>了解系统还原的作用和入口，知道什么情况下才适合用。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开设置，点 <span class="ui">系统</span> → <span class="ui">恢复</span>。</li>
+    <li>在「恢复选项」下找到 <span class="ui">时间点还原</span> / 系统还原入口（不同版本文字可能不同），确认是否已启用系统保护。没有还原点的话，这一步帮不上忙。</li>
+    <li>如果有还原点，选择问题出现之前的日期，按向导提示操作；期间通常需要重启一次电脑。</li>
+    <li>注意系统还原<strong>不会备份你的个人文件</strong>，它主要恢复系统文件、注册表、驱动和已安装程序的状态；还可能让还原点之后安装的软件需要重新安装。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/recovery.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/recovery.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的系统恢复页面：包含重置此电脑、高级启动、快速计算机恢复、时间点还原（查看或编辑）、重建此电脑等恢复选项。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>设置 → 系统 → 恢复。这里同时有重置此电脑、高级启动等选项，操作前一定读清说明，别误点「初始化电脑」。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="backup"><span class="sec-no">05</span>办法 4：Windows 备份 / 文件历史记录</h2>
+  <p>如果之前开启过 Windows 备份或文件历史记录，可以按下面的思路找回：</p>
+  <ol class="tutorial-steps">
+    <li>打开 <span class="ui">设置 → 账户 → Windows 备份</span>，确认「记住我的应用」「记住我的偏好」是否开启；它主要保存设置和应用列表，不是文档备份。</li>
+    <li>文件历史记录需要事先连接过移动硬盘或网络位置并开启；如果开过，进入 <span class="ui">设置 → 系统 → 备份</span> 或控制面板 → 「文件历史记录」→ 恢复个人文件，按时间版本找回来。</li>
+    <li>如果平时用 U 盘、移动硬盘手动备份，把备份盘接上，搜索文件名或按日期恢复；确认文件能正常打开后再复制回电脑。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/windows-backup.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/windows-backup.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的 Windows 备份页面：顶部显示账户备份状态，下面有记住我的应用、记住我的偏好、隐私资源等选项和开关；右上角是 OneDrive、应用列表、首选项状态。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 3</span>
+      <span>设置 → 账户 → Windows 备份。它备份的是系统设置和应用列表；重要文档仍需自己额外复制到 U 盘、网盘或移动硬盘。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="tools"><span class="sec-no">06</span>第三方数据恢复工具：能试，但要避坑</h2>
+  <ul>
+    <li>当回收站、云盘、备份都没有时，可以搜索口碑较好的专业数据恢复软件；<strong>不要把软件安装到误删文件的那个盘</strong>，优先装在 C 盘或另一块盘。</li>
+    <li>恢复出来的文件先保存到另一个盘或 U 盘，不要存回原位置，避免二次覆盖。</li>
+    <li>对“免费扫描、付费恢复”的软件，先用免费扫描看能不能看到要恢复的文件，确认能识别再考虑付费，别被夸大宣传吓到。</li>
+    <li><strong>数据很重要、自己没把握时，先停机，找懂电脑的人或专业机构</strong>；这时不要自行修复磁盘或反复通电。</li>
+  </ul>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 不要做的事</p>
+    <p>不要相信“清空回收站也能免费一键恢复”的网页弹窗，也不要为了找回文件去格式化磁盘或重装系统；先保存好还能用的其他数据。</p>
+  </div>
+
+  <h2 id="prevent"><span class="sec-no">07</span>怎么防止下次再误删</h2>
+  <ul>
+    <li><strong>重要文件至少留两份</strong>：电脑里一份，U 盘/移动硬盘或云盘一份；偶尔打开确认备份文件能正常打开。</li>
+    <li><strong>删除前看清文件名</strong>：批量删除时先点第一项，按住 <code>Shift</code> 再点最后一项选中范围，不要直接 Ctrl+A 全选后删除。</li>
+    <li><strong>保留回收站</strong>：不用每次关机就清空回收站，等磁盘紧张时再清也不迟。</li>
+    <li><strong>重要工作先“另存为”</strong>：修改文档前复制一份日期版本，例如「论文-2026-12-24」，改坏了还能回退。</li>
+    <li><strong>开启系统保护/文件历史</strong>：找时间按备份篇 <a href="/computer/backup/backup-and-restore/">《Windows 11 备份与还原》</a> 配置好，误删时才有得选。</li>
+  </ul>
+
+  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>回收站里没有，但文件图标还在桌面上，双击打不开？</summary>
+      <p>可能只是快捷方式失效，不代表文件还在。先检查原文件位置（右键 → 打开文件所在的位置）；如果原文件也被删了，按本文顺序找，快捷方式本身不用恢复。</p>
+    </details>
+    <details>
+      <summary>用 Shift+Delete 删除的文件还能从回收站找回吗？</summary>
+      <p>不能直接从回收站找回，因为 Shift+Delete 跳过了回收站。可以看云盘/网盘的回收站或文件历史；没有备份时再考虑第三方恢复工具，并且不要往原盘写东西。</p>
+    </details>
+    <details>
+      <summary>清空了回收站，还能恢复吗？</summary>
+      <p>Windows 自带的回收站已经帮不上忙了。先检查 OneDrive、其他网盘和文件历史；都没有的话，再找可靠的第三方恢复工具或专业数据恢复。不要在原盘安装软件、下载大文件。</p>
+    </details>
+    <details>
+      <summary>误删的是 U 盘里的文件，回收站里怎么没有？</summary>
+      <p>U 盘、SD 卡等可移动磁盘一般不走回收站，删除或格式化后直接标记空间可写。发现后马上拔下，不要再往里面存东西；可以用第三方恢复软件扫描，但恢复出的文件要存到电脑硬盘上。</p>
+    </details>
+    <details>
+      <summary>系统还原能把我删掉的文档找回来吗？</summary>
+      <p>通常不能。系统还原保护的是系统文件、驱动和程序设置，不会恢复“文档”文件夹里的个人文件。个人文件要靠回收站、云盘/备份或数据恢复。</p>
+    </details>
+    <details>
+      <summary>以后最省心的防误删办法是什么？</summary>
+      <p>把重要文件放到「文档/桌面」等明确位置，定期复制到 U 盘/移动硬盘或网盘；同时保留回收站，别随手清空。改大文件前先另存一份带日期的副本。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>误删后先停手：不要往原磁盘保存新文件，不要反复重启；</li>
+    <li>第一步：打开回收站找文件 → 右键「还原」，别点「清空回收站」；</li>
+    <li>回收站没有：查 OneDrive/网盘的回收站与历史版本；</li>
+    <li>之前有配置：用文件历史记录/Windows 备份/U 盘备份恢复；</li>
+    <li>系统还原点主要救系统设置和驱动，不等同于文档备份；</li>
+    <li>用第三方恢复软件时，软件别装到原盘、恢复出的文件存到别的盘；</li>
+    <li>最好的办法还是提前备份：重要文件至少两份，偶尔验证能否打开。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>配图来自演示机真实的回收站、系统恢复和 Windows 备份界面，账号信息已打码；演示机回收站为空，示例里没有具体个人文件。界面略有差异时可在设置顶部搜索「恢复」「备份」「回收站」。</p>
+  </div>
+</TutorialLayout>

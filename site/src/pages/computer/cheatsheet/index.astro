@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/tutorial.css';
+
+const shortcutGroups = [
+  {
+    title: '最常用的 6 个',
+    items: [
+      ['Win + I', '打开「设置」'],
+      ['Win + E', '打开文件资源管理器'],
+      ['Win + R', '打开「运行」小窗口'],
+      ['Win + S', '打开搜索框'],
+      ['Win + Shift + S', '截图（选一块区域）'],
+      ['Ctrl + Shift + Esc', '打开任务管理器'],
+    ],
+  },
+  {
+    title: '效率加分的 6 个',
+    items: [
+      ['Win + PrtScn', '全屏截图并直接保存到图片'],
+      ['Win + G', '打开 Game Bar（可录屏）'],
+      ['Win + Alt + R', '开始 / 停止录屏'],
+      ['Win + V', '查看剪贴板历史（需先开启）'],
+      ['Win + D', '显示桌面 / 恢复窗口'],
+      ['Win + X', '打开高级快捷菜单（终端管理员等）'],
+    ],
+  },
+];
+
+const commands = [
+  ['ping 网址', '检查网站通不通，例如 ping echoes.chat'],
+  ['ipconfig', '查看本机 IP、网关、DNS 地址'],
+  ['ipconfig /flushdns', '刷新 DNS 缓存，网页打不开时可试'],
+  ['sfc /scannow', '扫描并修复系统文件（管理员窗口）'],
+  ['winver', '查看 Windows 版本和内部版本号（Win+R 也能输）'],
+  ['taskmgr', '打开任务管理器（Win+R 里输入）'],
+];
+
+const paths = [
+  ['显示与护眼', '设置 → 系统 → 屏幕；夜间模式、缩放、分辨率'],
+  ['声音 / 麦克风', '设置 → 系统 → 声音；音量合成器从同一页进入'],
+  ['清理 C 盘', '设置 → 系统 → 存储；存储感知、清理建议'],
+  ['默认保存到 D 盘', '设置 → 系统 → 存储 → 高级存储设置 → 保存新内容的地方'],
+  ['卸载软件 / 开机自启', '设置 → 应用 → 安装的应用 / 启动'],
+  ['打印机', '设置 → 蓝牙和其他设备 → 打印机和扫描仪'],
+  ['备份与还原', '设置 → 账户 → Windows 备份；设置 → 系统 → 恢复'],
+  ['安全与隐私', '设置 → 隐私和安全性 → Windows 安全中心'],
+];
+
+const quickFixes = [
+  ['C 盘红了', '先清「临时文件」，别勾「下载」「回收站」；再开存储感知', '/computer/cleanup/c-drive/'],
+  ['电脑卡顿 / 软件未响应', '任务管理器看 CPU、内存，结束卡住的那一个程序', '/computer/tools/task-manager/'],
+  ['没声音 / 麦克风没声', '先看输出、输入设备选对没，再看音量合成器', '/computer/system/sound-troubleshooting/'],
+  ['Wi-Fi 连不上', '先看别的设备能否上网，再查 IP、DNS 和重启', '/computer/network/wifi-troubleshooting/'],
+  ['打印机没反应', '查电源、纸、卡纸、队列，重启 Print Spooler', '/computer/tools/printer-setup/'],
+  ['误删文件', '先停手不写入，回收站还原 → 云盘回收站 → 备份', '/computer/backup/recover-deleted-files/'],
+];
+
+const redLines = [
+  '不下载「破解、加速、清理大师」，只从官网或 Microsoft Store 安装',
+  '陌生人让你共享屏幕、念验证码、运行文件，一律拒绝',
+  '不随手清空回收站；删除前看清文件名',
+  '不结束 Windows 资源管理器、系统、Defender 等不认识的进程',
+  '系统修复命令只在管理员窗口执行；不懂的命令不要输入',
+  '清 C 盘和恢复文件前，重要资料先备份到 U 盘/移动硬盘或网盘',
+];
+---
+
+<BaseLayout
+  title="Windows 11 新手速查表"
+  description="一页速查 Windows 11 常用快捷键、常用命令、设置路径、常见问题和安全红线，可以打印出来贴在电脑旁。"
+>
+  <div class="cheat-page">
+    <div class="container">
+      <div class="cheat-toolbar no-print">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href="/computer/">电脑</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">速查表</span>
+        </nav>
+        <div class="cheat-tools">
+          <a class="category-pill" href="/computer/">电脑栏目首页</a>
+          <button type="button" class="cheat-print-btn" id="cheat-print">🖨️ 打印本页</button>
+        </div>
+      </div>
+
+      <header class="cheat-head">
+        <span class="kicker">COMPUTER · 新手速查表</span>
+        <h1>Windows 11 新手速查表</h1>
+        <p class="tut-lede">
+          把最常用的快捷键、命令、设置路径和排查顺序放在一页。记不住没关系，遇到问题时翻到这里查一下就行；
+          想系统学习可以到 <a href="/computer/">电脑栏目首页</a> 按分类一篇篇看。
+        </p>
+      </header>
+
+      <section class="cheat-section" aria-labelledby="cheat-keys">
+        <h2 id="cheat-keys">⌨️ 常用快捷键</h2>
+        <div class="cheat-two">
+          {shortcutGroups.map((group) => (
+            <div class="cheat-card">
+              <h3>{group.title}</h3>
+              <ul class="cheat-key-list">
+                {group.items.map(([keys, desc]) => (
+                  <li><kbd>{keys}</kbd><span>{desc}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="cheat-section" aria-labelledby="cheat-cmd">
+        <h2 id="cheat-cmd">🖥️ 常用命令（在终端或 Win+R 输入）</h2>
+        <div class="cheat-card">
+          <ul class="cheat-cmd-list">
+            {commands.map(([cmd, desc]) => (
+              <li><code>{cmd}</code><span>{desc}</span></li>
+            ))}
+          </ul>
+          <p class="cheat-note">⚠️ 带「管理员」需求的命令，请右键开始菜单 →「终端（管理员）」。不要运行陌生人发来的命令。</p>
+        </div>
+      </section>
+
+      <section class="cheat-section" aria-labelledby="cheat-paths">
+        <h2 id="cheat-paths">🧭 设置路径速查</h2>
+        <div class="cheat-table-wrap">
+          <table class="cheat-table">
+            <thead><tr><th>想做什么</th><th>打开哪里</th></tr></thead>
+            <tbody>
+              {paths.map(([name, path]) => (
+                <tr><th scope="row">{name}</th><td>{path}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cheat-section" aria-labelledby="cheat-fix">
+        <h2 id="cheat-fix">🔧 常见问题先做这一步</h2>
+        <div class="cheat-card">
+          <ul class="cheat-fix-list">
+            {quickFixes.map(([problem, fix, href]) => (
+              <li>
+                <strong>{problem}</strong>
+                <span>{fix}</span>
+                <a href={href}>看详解 →</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cheat-section" aria-labelledby="cheat-red">
+        <h2 id="cheat-red">🛡️ 新手安全红线（记住这几条）</h2>
+        <div class="cheat-card cheat-red">
+          <ol>
+            {redLines.map((line) => <li>{line}</li>)}
+          </ol>
+        </div>
+      </section>
+
+      <p class="cheat-foot">
+        截图和操作步骤都来自真实 Windows 11 环境；具体按钮文字可能因系统版本略有不同，可在设置顶部搜索关键词。本页可以按 <code>Ctrl</code> + <code>P</code> 打印。
+      </p>
+      <div class="no-print">
+        <div class="pc-back-row">
+          <a class="category-pill" href="/computer/">← 电脑栏目首页</a>
+          <a class="category-pill" href="/">小煌鸭首页</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  document.getElementById('cheat-print')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cheat-page { padding: 1.5rem 0 3rem; }
+  .cheat-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.4rem; }
+  .cheat-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .cheat-print-btn {
+    border: 1px solid var(--border-strong); background: var(--primary); color: #3b2a1a;
+    border-radius: 999px; padding: 0.45rem 1rem; font-weight: 700; cursor: pointer;
+  }
+  .cheat-print-btn:hover { filter: brightness(1.03); }
+  .cheat-head h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.4rem 0 0.8rem; }
+  .cheat-head .tut-lede { margin-bottom: 0; }
+  .cheat-section { margin-top: 1.8rem; }
+  .cheat-section h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin: 0 0 0.8rem; }
+  .cheat-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .cheat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1rem 1.15rem; box-shadow: var(--shadow-sm);
+  }
+  .cheat-card h3 { margin: 0 0 0.6rem; font-size: 1rem; color: var(--text-soft); }
+  .cheat-key-list, .cheat-cmd-list, .cheat-fix-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .cheat-key-list li { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+  .cheat-key-list kbd {
+    font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border-strong); border-bottom-width: 2px;
+    border-radius: 7px; padding: 0.18rem 0.45rem; color: var(--text); white-space: nowrap;
+  }
+  .cheat-cmd-list li { display: grid; grid-template-columns: minmax(180px, 0.6fr) 1fr; gap: 0.8rem; align-items: baseline; }
+  .cheat-cmd-list code { font-family: var(--font-mono); font-size: 0.86rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 0.2rem 0.45rem; color: var(--text); overflow-wrap: anywhere; }
+  .cheat-cmd-list span, .cheat-key-list span { color: var(--text-soft); font-size: 0.93rem; }
+  .cheat-note { margin: 0.9rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+  .cheat-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+  .cheat-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .cheat-table th, .cheat-table td { text-align: left; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .cheat-table thead th { background: var(--surface-2); font-size: 0.82rem; color: var(--text-soft); letter-spacing: 0.02em; }
+  .cheat-table tbody tr:last-child th, .cheat-table tbody tr:last-child td { border-bottom: 0; }
+  .cheat-table tbody th { white-space: nowrap; width: 34%; }
+  .cheat-fix-list li { display: grid; grid-template-columns: minmax(140px, 0.45fr) 1.4fr auto; gap: 0.7rem; align-items: baseline; }
+  .cheat-fix-list strong { color: var(--text); }
+  .cheat-fix-list span { color: var(--text-soft); font-size: 0.92rem; }
+  .cheat-fix-list a { color: var(--link); text-decoration: none; font-size: 0.86rem; white-space: nowrap; font-weight: 600; }
+  .cheat-fix-list a:hover { text-decoration: underline; }
+  .cheat-red { border-color: var(--accent); }
+  .cheat-red ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--text-soft); }
+  .cheat-foot { margin-top: 1.4rem; font-size: 0.85rem; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .cheat-two { grid-template-columns: 1fr; }
+    .cheat-cmd-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+    .cheat-fix-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.floating-tools), :global(.skip-link), :global(#fx-canvas),
+    .no-print { display: none !important; }
+    :global(body) { background: #fff !important; color: #111 !important; }
+    .cheat-page { padding: 0 !important; }
+    .cheat-page :global(.container) { max-width: none !important; padding: 0 !important; }
+    .cheat-card, .cheat-table-wrap { box-shadow: none !important; break-inside: avoid; }
+    .cheat-section { margin-top: 1rem !important; }
+    .cheat-head h1 { font-size: 1.8rem !important; }
+    .cheat-section h2 { font-size: 1.15rem !important; margin-bottom: 0.4rem !important; }
+    .cheat-card { padding: 0.6rem 0.8rem !important; }
+    .cheat-key-list, .cheat-cmd-list, .cheat-fix-list { gap: 0.3rem !important; }
+    .cheat-table th, .cheat-table td { padding: 0.35rem 0.5rem !important; }
+    .cheat-foot { margin-top: 0.6rem !important; }
+  }
+</style>
