@@ -1,0 +1,246 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'what', label: '「运行」框是什么' },
+  { id: 'open', label: '打开和使用运行框' },
+  { id: 'table', label: '12 个常用入口' },
+  { id: 'safe', label: '哪些东西千万别输' },
+  { id: 'example', label: '跟着试一遍' },
+  { id: 'verify', label: '怎么确认成功' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：Win+R 怎么用',
+  meta: '约 8 分钟 · 只记常用的几个',
+  steps: [
+    {
+      href: '#open',
+      title: '按 Win + R 打开「运行」',
+      desc: '屏幕左下角会弹出一个写着「打开(O):」的小窗口',
+    },
+    {
+      href: '#table',
+      title: '输入名字，按回车',
+      desc: '比如输入 notepad 打开记事本，输入 winver 查看系统版本',
+    },
+    {
+      href: '#safe',
+      title: '只输入认识的入口',
+      desc: '陌生人发来的命令、注册表和磁盘相关的东西一律不要输',
+    },
+  ],
+  warn: {
+    label: '⚠️ 运行框不是随便输的',
+    html: '不要输入 <span class="quick-danger">format、diskpart、regedit</span> 等不认识的命令，也不要把陌生人让你「修复电脑」的代码粘进去。输错普通的程序名只会提示找不到，不会有危险。',
+  },
+};
+---
+
+<TutorialLayout category="commands" slug="win-r-shortcuts" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    想打开记事本、计算器、任务管理器或系统版本信息，还在开始菜单里翻来翻去？同时按 <code>Win</code> + <code>R</code>，
+    在弹出的小框里输入一个短名字再回车，就能直接打开。记住几个常用的，以后顺手很多。
+  </p>
+  <p>
+    这篇教程只介绍 Windows 11 自带的、安全的基础入口，配的是真实「运行」窗口和版本窗口截图。大约 8 分钟，不需要装任何东西。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>「运行」框是什么</h2>
+  <ul>
+    <li>它是 Windows 自带的一个小窗口，标题叫「运行」，作用是把「开始菜单里要翻好几层才能找到的工具」用名字直接打开。</li>
+    <li>它<strong>不是</strong>黑色的命令行窗口（命令提示符）。它只负责「启动程序」；像 <code>ping</code>、<code>ipconfig</code> 这类命令要先打开 <code>cmd</code> 再输入。</li>
+    <li>开始菜单顶部的搜索框也能搜到同样的程序，效果一样；Win + R 只是更快，不用鼠标，适合记名字。</li>
+    <li>本文表格里的名字都是 Windows 自带程序或系统工具，不需要下载；它们能做什么、有没有风险，表里都写清楚了。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 新手只用记 3 个就够</p>
+    <p><code>notepad</code>（记事本）、<code>taskmgr</code>（任务管理器，等同于 Ctrl + Shift + Esc）、<code>winver</code>（查看系统版本）。其余的用到再查。</p>
+  </div>
+
+  <h2 id="open"><span class="sec-no">02</span>打开和使用运行框</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>打开「运行」框，输入名字并启动一个程序。</span></p>
+  <ol class="tutorial-steps">
+    <li>按住键盘左下角的 <code>Win</code> 键（带窗户图标的那个），再按一下 <code>R</code>，然后松开两个键。</li>
+    <li>屏幕左下角会弹出一个标题为 <span class="ui">运行</span> 的小窗口，里面已经帮你选好了 <span class="ui">打开(O):</span> 后面的输入框。</li>
+    <li>直接输入表格里的名字，比如 <code>notepad</code>，然后按 <span class="ui">回车</span>（或点 <span class="ui">确定</span>）。</li>
+    <li>如果输入的名字不存在，会弹一句「Windows 找不到文件」，点 <span class="ui">确定</span> 关掉重输即可，不会弄坏电脑。</li>
+    <li>不想运行就按 <code>Esc</code>、点 <span class="ui">取消</span> 或右上角的 <code>×</code> 关闭。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/run-dialog.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/run-dialog.png" width="1058" height="560" loading="eager" decoding="async" alt="Windows 11 的「运行」小窗口：标题为运行，说明文字写着 Windows 将根据你所输入的名称打开相应的程序、文件夹、文档或 Internet 资源，下面是打开输入框和确定、取消、浏览按钮。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>按 Win + R 弹出的「运行」窗口。在「打开(O):」后面的框里输入名字，按回车或「确定」即可。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 输入框旁边的小箭头</p>
+    <p>下拉箭头里是以前运行过的记录。你可以点选以前的记录再回车，速度更快；如果不想让别人看到记录，点中某条按 <code>Delete</code> 可以删除。公共电脑上注意别留下个人路径。</p>
+  </div>
+
+  <h2 id="table"><span class="sec-no">03</span>12 个新手常用入口</h2>
+  <p>在运行框里输入<strong>左边一列</strong>的内容（注意大小写其实不影响），回车即可：</p>
+  <div class="tut-table-wrap">
+    <table class="tut-table">
+      <thead>
+        <tr>
+          <th>输入什么</th>
+          <th>打开什么</th>
+          <th>什么时候用 / 注意什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>notepad</code></td>
+          <td>记事本</td>
+          <td>临时记文字、看说明文件；要保存就点「文件 → 另存为」，别只关窗口。</td>
+        </tr>
+        <tr>
+          <td><code>calc</code></td>
+          <td>计算器</td>
+          <td>标准计算、单位换算、换算汇率都能用。</td>
+        </tr>
+        <tr>
+          <td><code>mspaint</code></td>
+          <td>画图</td>
+          <td>简单涂鸦、裁剪图片；想截屏请用 <code>Win</code> + <code>Shift</code> + <code>S</code>。</td>
+        </tr>
+        <tr>
+          <td><code>taskmgr</code></td>
+          <td>任务管理器</td>
+          <td>电脑卡住时看谁占 CPU/内存；和 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 一样。</td>
+        </tr>
+        <tr>
+          <td><code>control</code></td>
+          <td>控制面板</td>
+          <td>老版设置入口；卸载传统软件、改网络连接时常用。</td>
+        </tr>
+        <tr>
+          <td><code>appwiz.cpl</code></td>
+          <td>程序和功能</td>
+          <td>经典卸载界面；和设置里的「安装的应用」作用类似。</td>
+        </tr>
+        <tr>
+          <td><code>ncpa.cpl</code></td>
+          <td>网络连接</td>
+          <td>查看网卡、禁用在用的网络适配器；只想看 Wi‑Fi 建议用设置。</td>
+        </tr>
+        <tr>
+          <td><code>winver</code></td>
+          <td>关于 Windows</td>
+          <td>查看 Windows 版本和内部版本号，找客服/查教程时有用。</td>
+        </tr>
+        <tr>
+          <td><code>cleanmgr</code></td>
+          <td>磁盘清理</td>
+          <td>清理临时文件旧工具；会弹管理员确认窗口，按提示允许。</td>
+        </tr>
+        <tr>
+          <td><code>devmgmt.msc</code></td>
+          <td>设备管理器</td>
+          <td>查看硬件/驱动有没有黄色感叹号；<strong>新手只看别改</strong>。</td>
+        </tr>
+        <tr>
+          <td><code>ms-settings:</code></td>
+          <td>设置</td>
+          <td>后面接页面名可直达，例如 <code>ms-settings:display</code> 打开屏幕设置。</td>
+        </tr>
+        <tr>
+          <td><code>cmd</code></td>
+          <td>命令提示符</td>
+          <td>要在黑窗口里输入 <code>ping</code>、<code>ipconfig</code> 等命令时用，详见本站的命令教程。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="safe"><span class="sec-no">04</span>哪些东西千万别输</h2>
+  <p>运行框很方便，但也意味着「输进去什么，电脑就试着运行什么」。下面这些不是本文让你试的，只是帮你认出它们：</p>
+  <ul>
+    <li><strong>看到就停下</strong>：<code>format</code>、<code>diskpart</code>、<code>cleanmgr</code> 以外的磁盘分区类命令、任何带 <code>/f</code>、<code>format</code> 的命令——它们可能删除磁盘数据。</li>
+    <li><strong>需要管理员权限的系统深处设置</strong>：<code>regedit</code>（注册表编辑器）、<code>services.msc</code>（服务）、<code>gpedit.msc</code>（组策略）、<code>msconfig</code>、<code>netplwiz</code>——别照着网上旧教程乱改，容易把网络、声音或登录方式改坏。</li>
+    <li><strong>陌生人发来的任何内容</strong>：尤其是「远程帮你修复」让你在运行框里粘贴的一长串命令、<code>.bat</code>/<code>.vbs</code> 文件路径、带 <code>powershell</code> 的奇怪指令，可能是诈骗或木马。</li>
+    <li><strong>随手输入别人说的「优化命令」</strong>：很多所谓「一键清理」脚本会删缓存、删系统组件甚至装广告软件，Widows 自带设置就够用。</li>
+  </ul>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 记住两句话就安全</p>
+    <p>只输入<strong>本教程表格里列出的名字</strong>，以及你自己确定用途的程序名；拿不准时，关掉运行框，改去开始菜单或设置里找。</p>
+  </div>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 为什么在运行框里输 ping 只是闪一下就没了？</p>
+    <p>因为 <code>ping</code> 是命令行程序，它运行完就退出，窗口也跟着关闭。想让它停留着看结果，先按 <code>Win</code> + <code>R</code> 输入 <code>cmd</code> 回车，再在黑色窗口里输入 <code>ping echoes.chat</code> 回车。详见 <a href="/computer/commands/beginner-commands/">10 个 Windows 命令</a>。</p>
+  </div>
+
+  <h2 id="example"><span class="sec-no">05</span>跟着试一遍</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>R</code>，输入 <code>notepad</code> 回车，记事本会打开；随手写几个字，然后关闭（不用保存）。</li>
+    <li>再按一次 <code>Win</code> + <code>R</code>，输入 <code>winver</code> 回车，会看到系统版本窗口，如图 2；看完点 <span class="ui">确定</span>。</li>
+    <li>再试 <code>ms-settings:display</code> 回车，会直接打开「屏幕」设置；如果打不开，检查冒号是不是英文半角，或直接用设置搜索。</li>
+    <li>最后一次按 <code>Win</code> + <code>R</code>，点输入框旁的下拉箭头，看看历史记录，试着用 <code>Esc</code> 关闭。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/winver.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/winver.png" width="704" height="627" loading="lazy" decoding="async" alt="在运行框输入 winver 后弹出的「关于 Windows」窗口，显示 Windows 11、版本 26H2 和操作系统内部版本 26300.10251。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>输入 <code>winver</code> 后弹出的「关于 Windows」窗口，能看 Windows 11 版本和内部版本号；演示机账户名已打码，你的版本号可能不同。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="verify"><span class="sec-no">06</span>怎么确认成功</h2>
+  <ol class="tutorial-steps">
+    <li>运行后目标程序正常打开，任务栏出现对应图标，就说明成功。</li>
+    <li>如果弹出「Windows 找不到文件」，点确定关闭即可，检查是不是多打了空格、把英文句号打成中文句号，或者冒号用了中文全角。</li>
+    <li>如果程序打开得很慢，先等几秒；仍无反应可按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 打开任务管理器查看。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>按 Win + R 没反应怎么办？</summary>
+      <p>先松开两个键再重新按一次；键盘的 Win 键可能被锁定（部分游戏键盘有 Win 锁），或者外接键盘的 Win 键失灵。可以改用开始菜单搜索，或者右键开始按钮 → 运行（有的 Windows 版本有这一项）。</p>
+    </details>
+    <details>
+      <summary>运行框和命令提示符（cmd）有什么区别？</summary>
+      <p>运行框用来快速启动一个程序，输入完就退出；cmd 是一个能持续输入命令的黑色窗口，适合 ping、ipconfig、sfc 这类命令。运行框里可以输入 cmd 打开它。</p>
+    </details>
+    <details>
+      <summary>在运行框输入 ms-settings:display 没反应？</summary>
+      <p>检查冒号是不是英文冒号，display 有没有拼错；也可以直接按 Win + I 打开设置，或在开始菜单搜「屏幕」。冒号后接不同页面名是直达设置的技巧，记不住就直接搜。</p>
+    </details>
+    <details>
+      <summary>运行框的历史记录怎么删除？</summary>
+      <p>点输入框旁的下拉箭头，选中一条历史记录按键盘 <code>Delete</code> 即可删除单条。公共电脑用完记得关掉窗口，但历史记录本身不会被自动清空。</p>
+    </details>
+    <details>
+      <summary>为什么我输入 cleanmgr 后没有直接打开？</summary>
+      <p>它通常会弹出一个用户账户控制（UAC）确认框，点「是」后才会打开磁盘清理；如果点了「否」，窗口不会出现，重新运行一次即可。</p>
+    </details>
+    <details>
+      <summary>可以把自己常去的网站或文件夹做成运行框入口吗？</summary>
+      <p>不建议新手改系统环境变量或注册表来加命令。常用的文件夹可以右键 → 固定到快速访问，常用网站放进浏览器书签，更安全也更直观。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>按 <code>Win</code> + <code>R</code> 弹出「运行」小窗口，输入程序名回车即可打开；</li>
+    <li>新手常用：<code>notepad</code>、<code>calc</code>、<code>mspaint</code>、<code>taskmgr</code>、<code>winver</code>、<code>cmd</code>；</li>
+    <li>设置直达：<code>ms-settings:display</code> 打开屏幕设置，其他页面同理；</li>
+    <li>看到 <code>regedit</code>、<code>services.msc</code>、<code>format</code>、<code>diskpart</code> 等内容，不要尝试；</li>
+    <li>陌生人发来的「修复命令」一律不输；不想运行就按 Esc 关闭；</li>
+    <li>要运行 ping 等命令，先输入 <code>cmd</code> 打开黑窗口再操作。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11「运行」窗口和「关于 Windows」窗口，演示机账户名已打码；系统版本号和界面文字可能因电脑而异。</p>
+  </div>
+</TutorialLayout>

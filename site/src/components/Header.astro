@@ -23,17 +23,50 @@ function isActive(href: string): boolean {
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <ul class="nav-list">
         {
-          NAV.map((item) => (
-            <li>
-              <a
-                class:list={['nav-link', { 'is-active': isActive(item.href) }]}
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
+          NAV.map((item) =>
+            item.children ? (
+              <li class="nav-item nav-item--has-children">
+                <button
+                  class:list={['nav-link nav-drop-btn', { 'is-active': isActive(item.href) }]}
+                  type="button"
+                  data-nav-drop-toggle
+                  aria-expanded="false"
+                >
+                  {item.label}
+                  <span class="nav-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="nav-dropdown">
+                  <ul>
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          class:list={[
+                            'nav-dropdown-link',
+                            { 'is-active': pathname === child.href || pathname.startsWith(child.href) },
+                          ]}
+                          href={child.href}
+                        >
+                          <span class="nav-dropdown-icon" aria-hidden="true">{child.icon}</span>
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a class="nav-dropdown-all" href={item.href}>电脑栏目首页 →</a>
+                </div>
+              </li>
+            ) : (
+              <li>
+                <a
+                  class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>

@@ -1,0 +1,272 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'ready', label: '开始前：只动设置' },
+  { id: 'update', label: '先做系统更新' },
+  { id: 'storage', label: '打开存储感知' },
+  { id: 'power', label: '电源和睡眠' },
+  { id: 'notify', label: '关掉打扰通知' },
+  { id: 'taskbar', label: '整理任务栏' },
+  { id: 'default-apps', label: '设置默认应用' },
+  { id: 'verify', label: '确认改好了' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：新电脑先调这 6 项',
+  meta: '约 12 分钟 · 都能随时改回来',
+  steps: [
+    {
+      href: '#update',
+      title: '先把系统更新装完',
+      desc: '设置 → Windows 更新 → 检查更新 → 按提示重启',
+    },
+    {
+      href: '#storage',
+      title: '打开存储感知',
+      desc: '设置 → 系统 → 存储 → 存储感知设为「开」，「下载」保持「从不」',
+    },
+    {
+      href: '#notify',
+      title: '调顺通知、任务栏和默认应用',
+      desc: '关掉不常用应用的通知，任务栏只留常用图标，双击文件用对程序',
+    },
+  ],
+  warn: {
+    label: '⚠️ 先别碰',
+    html: '这一篇只改系统自带的设置，不碰注册表、不装「一键优化」工具。每项改完都能在同一个页面改回来。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="first-setup" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    刚拿到 Windows 11 新电脑，或者重装完系统，设置页里几百个开关很容易看花眼。
+    其实新手只需要先调好下面 6 个地方，电脑就会顺手很多——全程只用 Windows 自带的设置，每一项都能改回来。
+  </p>
+  <p>
+    这篇教程同样在<strong>一台 Windows 11 专业版 26H2 的电脑</strong>上操作，每一步都配真实设置截图。
+    你可以按顺序做，也可以先挑自己最在意的一项。大约 12 分钟能全部完成。
+  </p>
+
+  <h2 id="ready"><span class="sec-no">01</span>开始前：只改设置，不动系统文件</h2>
+  <p>动手之前先记住三句话：</p>
+  <ol class="tutorial-steps">
+    <li><strong>接通电源，先别关机。</strong>尤其是更新系统时，中途断电可能让更新重来一次。</li>
+    <li><strong>所有页面都能从「设置」进。</strong>按 <code>Win</code> + <code>I</code> 打开设置，或者点开始菜单 → 设置（齿轮图标）。</li>
+    <li><strong>看不懂的选项就保持默认。</strong>本文只改真正影响日常使用的几项，不会让你动注册表或系统文件夹。</li>
+  </ol>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📌 这一篇适合谁</p>
+    <p>第一次用 Windows 11 的新手、重装完系统不知道先做什么的人、觉得电脑「总弹通知 / 风扇很响 / 双击文件总开错程序」的人。</p>
+  </div>
+
+  <h2 id="update"><span class="sec-no">02</span>先做系统更新，很多小毛病会自己消失</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把系统补丁和驱动更新装到最新，减少蓝屏、卡顿和设置界面不一致。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开设置，点左下角的<span class="ui">Windows 更新</span>（也可以在设置顶部搜索框直接搜「更新」）。</li>
+    <li>如果页面顶部显示「更新已暂停」，先点<span class="ui">继续更新</span>，再点<span class="ui">检查更新</span>。</li>
+    <li>有可用更新就点<span class="ui">下载并安装</span>，等进度跑完；需要重启时会提示你，先保存正在做的事再重启。</li>
+    <li>重启后回来再看一次，直到页面显示「你使用的是最新版本」。重复一两次是正常的，有些更新要分多批装。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/updates.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/updates.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的「Windows 更新」页面，演示机显示更新已暂停，下面有继续更新、更新历史记录和高级选项。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「Windows 更新」页面。演示机当时把更新暂停了，所以显示「继续更新」；你的电脑如果正常，会显示「检查更新」。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <p class="tut-note">
+    小提示：更新可能需要十几分钟到半小时，期间可以正常用电脑，但别强制关机。如果更新失败，先重启再点一次「检查更新」；
+    仍失败时，在设置 → 系统 → 恢复里试试「使用 Windows 更新修复问题」，不要急着重装。
+  </p>
+
+  <h2 id="storage"><span class="sec-no">03</span>打开存储感知，让系统自己打扫垃圾</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>打开自动清理开关，同时确认不会自动删掉你的下载文件。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">系统</span> → <span class="ui">存储</span>，找到「存储管理」里的<span class="ui">存储感知</span>，点它右侧的箭头进入。</li>
+    <li>把 <span class="ui">自动用户内容清除</span> 下面的开关设为<span class="ui">开</span>，并勾选上面的「通过自动清理临时系统和应用程序文件来保持 Windows 顺畅运行」。</li>
+    <li>检查「配置清理计划」里的三个下拉框：运行存储感知选「当可用磁盘空间不足时（默认）」即可；回收站保持 30 天或更久；
+      <span class="hl">「如果“下载”文件夹中的文件在以下时间内未被打开，请将其删除」这一项务必保持「从不」</span>。</li>
+    <li>想立刻试一次，可以点<span class="ui">立即运行存储感知</span>。它会按上面的计划清理，运行后等它完成即可。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/storage-sense.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/storage-sense.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「系统 > 存储 > 存储感知」页面：自动用户内容清除开关为开，运行存储感知为当可用磁盘空间不足时，回收站 30 天，下载文件夹为从不。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>「存储感知」页面。演示机设置为：磁盘空间不足时运行、回收站 30 天、下载文件夹「从不」——这是最适合新手的组合。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 新手稳妥设置</p>
+    <ul>
+      <li>存储感知：<strong>开</strong>；</li>
+      <li>回收站：默认 30 天即可，想留更久可以改 60 天或「从不」；</li>
+      <li>「下载」文件夹：<span class="hl">保持「从不」</span>，这是唯一容易误删个人文件的选项。</li>
+    </ul>
+  </div>
+
+  <p class="tut-note">想更深入清理 C 盘？这一篇讲完开关就够用了；需要看分类占用、清理临时文件和清理建议，可以看同栏的 <a href="/computer/cleanup/c-drive/">《C 盘红了怎么办？》</a>。</p>
+
+  <h2 id="power"><span class="sec-no">04</span>调一下电源和睡眠，离开电脑更省心</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>让电脑不用时自动关屏、自动睡眠，既省电又不至于一直空转。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">系统</span> → <span class="ui">电源和电池</span>（台式机可能显示「电源和睡眠」）。</li>
+    <li>看<span class="ui">电源模式</span>：插着电源选「平衡」或「最佳性能」都行；笔记本用电池时建议选「平衡」，更耐用。</li>
+    <li>点开<span class="ui">屏幕、睡眠和休眠超时</span>，把「接通电源时」和「使用电池时」的关闭屏幕、进入睡眠时间分开设置，新手建议：插电 10 分钟关屏、30 分钟睡眠；用电池 5 分钟关屏、15 分钟睡眠。</li>
+    <li>不要把睡眠改成「从不」。电脑长时间不睡，风扇和电量都会白白消耗。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/power-sleep.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/power-sleep.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「系统 > 电源和电池」页面，显示电池 95%、电源模式、屏幕睡眠和休眠超时、电池电量百分比、节电模式等选项。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 3</span>
+      <span>「电源和电池」页面。桌面电脑没有电池百分比，但「电源模式」和「屏幕、睡眠和休眠超时」是一样的。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <p class="tut-note">
+    演示机开启了「智能充电」且电源模式为「最佳性能」——这通常是厂商工具或默认设置决定的，新手不用特意改它。只要把睡眠时间设好就行。
+  </p>
+
+  <h2 id="notify"><span class="sec-no">05</span>关掉打扰通知，专注做事</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>保留重要通知，关掉不常用软件一天到晚弹出来的广告和提醒。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">系统</span> → <span class="ui">通知</span>。</li>
+    <li><span class="ui">通知</span>总开关保持「开」，否则会一个通知都收不到；需要安静时再打开下面的<span class="ui">请勿打扰</span>。</li>
+    <li>展开发送者列表「来自应用和其他发送者的通知」，把不常用、爱弹广告的软件开关关掉。常用聊天软件可以保留，也可以在它的下一级里关掉「横幅」只保留通知中心。</li>
+    <li>返回桌面试试：按 <code>Win</code> + <code>N</code> 打开通知中心，看被收起的消息还在不在。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/notifications.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/notifications.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「系统 > 通知」页面：通知开关为开、请勿打扰为关，下方是按应用列出的通知开关，应用名称已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 4</span>
+      <span>「通知」页面。演示机的应用列表已打码；你的列表里只会出现自己安装的应用。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <p class="tut-note">「请勿打扰」的自动启用时间可以展开「自动启用“请勿打扰”」设置，比如夜间自动关闭通知；需要专注时，也可以在通知里打开「专注」。</p>
+
+  <h2 id="taskbar"><span class="sec-no">06</span>整理任务栏，只留常用的</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把任务栏上不用的搜索框、小组件隐藏，让常用图标更好找。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">个性化</span> → <span class="ui">任务栏</span>。</li>
+    <li>在「任务栏项」里按习惯开关：搜索框不常用可以设为「隐藏」；「任务视图」「小组件」用不上就关；应用图标本身可以在任务栏右键应用 → 「从任务栏取消固定」。</li>
+    <li>往下展开「任务栏行为」，可以改任务栏对齐方式（居中或左对齐）和自动隐藏。新手建议先保持居中，熟悉后再改。</li>
+    <li>想改开始菜单样式，可以到 设置 → 个性化 → <span class="ui">开始</span>，关掉不喜欢的「推荐的项目」显示，但不用动「更多固定项」。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/taskbar.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/taskbar.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「个性化 > 任务栏」页面：任务栏项里搜索设为隐藏，任务视图和小组件开关关闭，下方有任务栏位置和对齐方式图示。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 5</span>
+      <span>「个性化 &gt; 任务栏」页面。演示机把搜索框隐藏、小组件关闭；下面「任务栏行为」里可以改对齐方式。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="default-apps"><span class="sec-no">07</span>设置默认应用，双击文件用对程序</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>双击 PDF、图片、网页链接时，打开的是你想要的程序。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">应用</span> → <span class="ui">默认应用</span>。</li>
+    <li>最简单的方法：在顶部「输入文件类型或链接类型设置默认值」搜索框里输入 <code>.pdf</code> 或 <code>http</code>，然后点右边出现的程序，选择你想用的浏览器或阅读器。</li>
+    <li>也可以往下滚动，在「设置应用程序的默认值」里找到浏览器、邮件等应用，点进去逐个设置，能设置的会显示「默认」。</li>
+    <li>只从列表里选择你认识的程序。如果某个程序不在列表里，先去它的官网装正式版，再回来设置。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/default-apps.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/default-apps.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「应用 > 默认应用」页面：顶部可按文件类型或链接类型搜索，下方列出可设置默认值的应用程序（应用列表已打码）。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 6</span>
+      <span>「应用 &gt; 默认应用」页面。顶部按文件类型搜最快；演示机下方的应用列表已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 两个容易踩的坑</p>
+    <ul>
+      <li>不要下载所谓的「默认软件修改器」或「主页锁定工具」，容易把浏览器劫持成广告页；</li>
+      <li>不要随意把 <code>.exe</code>、<code>.bat</code> 这类文件类型关联到不认识的程序，保持默认最安全。</li>
+    </ul>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">08</span>确认改好了，并给以后留个底</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code>，依次回到上面 6 个页面，确认开关状态和你刚才设置的一致。</li>
+    <li>随便双击一个 PDF 或图片，确认打开的是你选的程序；右键任务栏空白处，确认想要隐藏的图标已经不见。</li>
+    <li>重启一次电脑，确认更新页面没有未完成的更新、通知和任务栏设置仍然保留。</li>
+    <li>如果某一项改乱了：回到同一个页面改回默认值即可；实在找不到，可以在「设置 → 系统 → 恢复」里先从「无需重置电脑即可解决问题」等入口排查，不要一上来就重置电脑。</li>
+  </ol>
+
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">💾 顺手给系统留个还原点</p>
+    <p>系统调顺手之后，建议在「系统 → 恢复 → 时间点还原」或搜索「创建还原点」里建一个还原点。以后装了大软件或驱动出问题，可以把系统设置倒回去，个人文件不受影响。具体步骤见 <a href="/computer/backup/backup-and-restore/">《Windows 11 备份与还原》</a>。</p>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">09</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>改这些设置会让电脑变慢吗？</summary>
+      <p>不会。正常按本文设置反而能减少通知打扰、自动清理临时文件、让电脑空闲时自动睡眠。变慢通常和开机自启软件、磁盘空间不足有关。</p>
+    </details>
+    <details>
+      <summary>系统更新卡在某个百分比很久，能关机吗？</summary>
+      <p>先等至少 20～30 分钟，看硬盘指示灯是否还在闪。如果超过一小时完全没动静，长按电源键关机再开机；再次进入更新页面点「检查更新」继续。不要在更新正在写入时频繁断电。</p>
+    </details>
+    <details>
+      <summary>「存储感知」打开后会自动删我的照片和文档吗？</summary>
+      <p>不会。它主要清理临时文件、缩略图、回收站过期项和符合条件的云内容。「下载」文件夹那一项默认是「从不」，保持它就不会动你下载的资料。桌面、文档、图片默认也不会被清理。</p>
+    </details>
+    <details>
+      <summary>我的电脑是 Windows 10，还能照着做吗？</summary>
+      <p>大部分可以，名称略有区别：例如「电源和电池」可能叫「电源和睡眠」，「存储感知」在「系统 → 存储」里，位置类似。找不到时直接在设置顶部搜关键词。</p>
+    </details>
+    <details>
+      <summary>设置里有些选项是灰的，点不了？</summary>
+      <p>灰色通常表示它由单位或学校策略管理、或者需要管理员权限。普通家里用的电脑一般不会遇到；如果是被组织管理的电脑，不要强行改动。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">10</span>一页总结</h2>
+  <ul class="summary-list">
+    <li><strong>Windows 更新</strong>：检查更新 → 下载安装 → 重启，直到提示已是最新；</li>
+    <li><strong>存储感知</strong>：设为「开」，回收站 30 天，「下载」保持「从不」；</li>
+    <li><strong>电源和睡眠</strong>：插电/电池分别设好关屏和睡眠时间，不要设为从不；</li>
+    <li><strong>通知</strong>：保留总开关，关掉不常用应用的推送；</li>
+    <li><strong>任务栏</strong>：隐藏搜索框、小组件等不用的项目，只留常用应用；</li>
+    <li><strong>默认应用</strong>：按文件类型（如 <code>.pdf</code>、<code>http</code>）设置，别下来路不明的修改器。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>
+      本文配图都来自撰写时的真实 Windows 11 设置界面，演示机账户、Wi-Fi 名称和应用列表已打码。
+      截图中的容量、电池百分比等数字来自演示电脑，你的电脑显示不同数字是完全正常的。
+    </p>
+  </div>
+</TutorialLayout>

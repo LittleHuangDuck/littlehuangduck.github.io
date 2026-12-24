@@ -84,12 +84,26 @@ systemDark.addEventListener('change', (event) => {
 
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+const navDropItems = Array.from(
+  document.querySelectorAll<HTMLElement>('.nav-item--has-children'),
+);
+
+function closeNavDrops(except?: HTMLElement): void {
+  navDropItems.forEach((item) => {
+    if (item === except) return;
+    item.dataset.open = 'false';
+    item
+      .querySelector<HTMLButtonElement>('[data-nav-drop-toggle]')
+      ?.setAttribute('aria-expanded', 'false');
+  });
+}
 
 function setNavOpen(open: boolean): void {
   if (!header || !navToggle) return;
   header.dataset.navOpen = String(open);
   navToggle.setAttribute('aria-expanded', String(open));
   navToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  if (!open) closeNavDrops();
 }
 
 navToggle?.addEventListener('click', () => {
@@ -97,20 +111,40 @@ navToggle?.addEventListener('click', () => {
   setNavOpen(!open);
 });
 
+navDropItems.forEach((item) => {
+  const button = item.querySelector<HTMLButtonElement>('[data-nav-drop-toggle]');
+  button?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const open = item.dataset.open === 'true';
+    closeNavDrops(item);
+    item.dataset.open = String(!open);
+    button.setAttribute('aria-expanded', String(!open));
+  });
+});
+
 document.querySelectorAll('.site-nav a').forEach((link) => {
-  link.addEventListener('click', () => setNavOpen(false));
+  link.addEventListener('click', () => {
+    setNavOpen(false);
+    closeNavDrops();
+  });
 });
 
 document.addEventListener('click', (event) => {
-  if (!header || header.dataset.navOpen !== 'true') return;
+  if (!header) return;
   const target = event.target as Node;
-  if (!header.contains(target)) setNavOpen(false);
+  if (!header.contains(target)) {
+    closeNavDrops();
+    if (header.dataset.navOpen === 'true') setNavOpen(false);
+  }
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && header?.dataset.navOpen === 'true') {
+  if (event.key !== 'Escape') return;
+  if (header?.dataset.navOpen === 'true') {
     setNavOpen(false);
     navToggle?.focus();
+  } else if (navDropItems.some((item) => item.dataset.open === 'true')) {
+    closeNavDrops();
   }
 });
 

@@ -1,0 +1,233 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'types', label: '先分清三种「恢复」' },
+  { id: 'windows-backup', label: 'Windows 备份设置' },
+  { id: 'files', label: '重要文件备份到 U 盘' },
+  { id: 'checkpoint', label: '创建系统还原点' },
+  { id: 'recovery', label: '用恢复页面还原' },
+  { id: 'reset', label: '重置此电脑' },
+  { id: 'drill', label: '恢复演练与验证' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：备份分三层，别只靠一层',
+  meta: '约 10 分钟 · 先备份再动手',
+  steps: [
+    {
+      href: '#files',
+      title: '重要文件备份到 U 盘/移动硬盘',
+      desc: '照片、文档、作业等复制一份到电脑之外；这是最重要的一层',
+    },
+    {
+      href: '#checkpoint',
+      title: '创建系统还原点',
+      desc: '设置 → 系统 → 恢复 → 时间点还原（查看或编辑）→ 创建',
+    },
+    {
+      href: '#recovery',
+      title: '学会出问题时怎么还原',
+      desc: '能进系统用还原点/重置此电脑；进不去用高级启动',
+    },
+  ],
+  warn: {
+    label: '⚠️ 先备份再重置',
+    html: '「重置此电脑」会移除安装的应用和多数设置，保留文件选项也不等于完整备份；操作前先把 <span class="quick-danger">照片、文档、作业复制到 U 盘或网盘</span>。',
+  },
+};
+---
+
+<TutorialLayout category="backup" slug="backup-and-restore" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    电脑最怕的不是变慢，而是「文件打不开」「系统进不去」。等出事再想办法往往来不及——备份的意义就是<strong>提前准备一条退路</strong>。
+    这篇教程帮你分清同步、备份、还原点各自管什么，手把手完成最重要的文件备份，并演示 Windows 11 自带的还原与恢复入口。
+  </p>
+  <p>不需要买任何软件；一个 U 盘/移动硬盘（或网盘）加上 Windows 自带功能就够。建议先读完再动手，操作约 10 分钟。</p>
+
+  <h2 id="types"><span class="sec-no">01</span>先分清三种「恢复」，别用错</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>知道文件备份、系统还原点、重置电脑各自能救什么、不能救什么。</span></p>
+  <table>
+    <thead>
+      <tr><th>方式</th><th>它保留什么</th><th>适合解决</th><th>不能指望它</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>文件备份</strong><br />（复制到 U 盘/移动硬盘/网盘）</td>
+        <td>你主动复制的照片、文档、作业等文件</td>
+        <td>文件误删、硬盘坏、重装/重置系统后找回资料</td>
+        <td>不会恢复你安装的软件和 Windows 设置</td>
+      </tr>
+      <tr>
+        <td><strong>系统还原点</strong></td>
+        <td>某个时间点的系统文件、驱动、注册表状态</td>
+        <td>装错驱动/软件后系统不稳定，想退回之前状态</td>
+        <td>不备份个人文件；恢复后个人文件一般保持当前状态</td>
+      </tr>
+      <tr>
+        <td><strong>重置此电脑</strong></td>
+        <td>可选择保留个人文件，但应用和设置会重置</td>
+        <td>系统问题严重、想彻底重新开始</td>
+        <td>不是备份手段；已删除的文件/应用需要另装或另恢复</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 给新手的一句话版本</p>
+    <p><strong>文件 → 手动备份到电脑外</strong>；<strong>系统 → 用还原点</strong>；<strong>实在不行 → 重置此电脑</strong>。三件事互相补充，不能只做一样。</p>
+  </div>
+
+  <h2 id="windows-backup"><span class="sec-no">02</span>Windows 备份设置：方便同步，但不是万能保险</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>看懂「账户 → Windows 备份」页面并决定要不要开。</span></p>
+  <ol class="tutorial-steps">
+    <li>打开设置 → <span class="ui">账户</span> → <span class="ui">Windows 备份</span>。</li>
+    <li>页面顶部会显示 OneDrive 的同步状态，以及「应用列表」「首选项」是否已经备份。</li>
+    <li>列表里的「记住我的应用」「记住我的偏好」用于在新电脑/重装后快速还原<span class="ui">应用列表</span>和<span class="ui">系统偏好设置</span>。</li>
+    <li>展开「首选项」可以检查是否包含桌面、文档、图片等文件夹同步到 OneDrive。</li>
+    <li>如果 OneDrive 显示「未同步」或空间不足，请以你自己实际需要决定是否登录/购买了空间，并查看右上角 OneDrive 图标了解状态。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/windows-backup.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/windows-backup.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的「账户 > Windows 备份」页面：顶部 OneDrive 未同步、应用列表和首选项已备份，下方有「记住我的应用」「记住我的偏好」开关，账户信息已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「账户 &gt; Windows 备份」页面：顶部显示 OneDrive 同步状态和应用列表/首选项的备份情况；演示机账户信息已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ Windows 备份页面 ≠ 完整备份</p>
+    <ul>
+      <li>它主要依赖 <strong>OneDrive</strong>：没有登录、空间满了、断网没同步时，文件并不是最新备份；</li>
+      <li>它记住的是「应用列表」，<strong>不会自动帮你重装这些应用</strong>，只是记录清单方便你之后去微软商店重新获取（部分应用仍需自己下载安装）；</li>
+      <li>它不能替代把重要文件复制到 U 盘/移动硬盘。重要的照片、证件扫描、作业等，仍然要按下一节自己做一份。</li>
+    </ul>
+  </div>
+
+  <h2 id="files"><span class="sec-no">03</span>最重要的一步：把重要文件备份到电脑之外</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>为照片、文档、作业做一份独立于电脑的副本。</span></p>
+  <ol class="tutorial-steps">
+    <li>准备一个 U 盘或移动硬盘，或一个网盘（如 OneDrive、百度网盘等，按自己的习惯）。</li>
+    <li>列出最不能丢的内容：桌面、文档、图片、下载里重要的作业/项目、浏览器书签（可导出为 HTML）、聊天记录（如有需要）。</li>
+    <li>打开「文件资源管理器」，选中要备份的文件夹，右键 <span class="ui">复制</span>，到 U 盘/移动硬盘里右键 <span class="ui">粘贴</span>；建议按日期建文件夹，例如 <code>2026-12-23</code>。</li>
+    <li>复制完成后，<strong>拔出前点任务栏右下角的「安全删除硬件」</strong>，等提示可以拔出再拔，避免写到一半损坏。</li>
+    <li>重要资料每过一段时间（如每月或作业交稿前）重复一次，不要「备份一次就再也没更新」。</li>
+  </ol>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 备份小原则：3-2-1</p>
+    <p>重要的东西尽量保留 <strong>3 份</strong>（电脑原一份 + U 盘/移动硬盘一份 + 网盘或另一住处一份），放在 <strong>2 种不同介质</strong>，并且有 <strong>1 份不在同一台电脑上</strong>。新手先做到「电脑里一份 + U 盘/移动硬盘一份」就已经能应对大多数意外。</p>
+  </div>
+
+  <h2 id="checkpoint"><span class="sec-no">04</span>创建系统还原点：系统改坏了能退回去</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>给系统状态留一个时间点，安装驱动/大软件前更安心。</span></p>
+  <ol class="tutorial-steps">
+    <li>先了解：还原点<strong>只保护系统文件和设置</strong>，不会删除或还原你的照片、文档；它不是文件备份。</li>
+    <li>在开始菜单搜索 <span class="ui">创建还原点</span> 并打开（需要管理员权限，弹 UAC 时点「是」）。</li>
+    <li>在「系统保护」选项卡中选中 <code>C:</code>（系统盘），点 <span class="ui">配置</span>；如果保护未开启，选择 <span class="ui">启用系统保护</span>，磁盘空间按约 5%–10% 即可，点确定。</li>
+    <li>回到「系统保护」页，点 <span class="ui">创建</span>，给还原点起个好记的名字，比如 <code>安装新驱动前</code>，等待完成提示。</li>
+    <li>在 Windows 11 新版设置里，也可以从 设置 → 系统 → 恢复 → <span class="ui">时间点还原</span>（查看或编辑）附近找到相关入口；如果页面只显示「查看或编辑」，按提示操作或使用上面的「创建还原点」窗口。</li>
+  </ol>
+  <p>注意：系统保护默认可能处于关闭状态，蓝屏/重装系统本身不会自动帮你创建还原点；重要操作前手动建一个，只占很少空间。</p>
+
+  <h2 id="recovery"><span class="sec-no">05</span>用「恢复」页面还原：先软恢复，再考虑重置</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>看懂恢复页面每个按钮，知道什么情况点哪个。</span></p>
+  <p>打开 设置 → <span class="ui">系统</span> → <span class="ui">恢复</span>，你会看到下列入口（不同 Windows 版本文字略有差别）：</p>
+  <ul>
+    <li><strong>无需重置电脑即可解决问题</strong>（疑难解答相关入口）：系统出小毛病时先从这里或官方支持应用排查；</li>
+    <li><strong>使用 Windows 更新修复问题</strong>：重新安装当前版本的 Windows，<strong>保留应用、文件和设置</strong>，适合系统文件损坏不想重置时；</li>
+    <li><strong>重置此电脑</strong>（按钮可能叫「初始化电脑」）：重新安装 Windows，可以选择保留或删除个人文件；</li>
+    <li><strong>高级启动</strong>（立即重新启动）：重启进入蓝底菜单，用于进不去系统时使用；</li>
+    <li><strong>时间点还原</strong>（查看或编辑）：管理/使用系统还原点，恢复到之前的时间点；</li>
+    <li><strong>重建此电脑</strong>（按钮可能叫「重建电脑」）：从云端重新安装 Windows，适合出厂般干净或换新硬盘，需联网。</li>
+  </ul>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/recovery.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/recovery.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「系统 > 恢复」页面：包含无需重置电脑即可解决问题、使用 Windows 更新修复问题、重置此电脑、高级启动、快速计算机恢复、时间点还原和重建此电脑等入口。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>「系统 &gt; 恢复」页面。新手最常用的是「使用 Windows 更新修复问题」「重置此电脑」和「时间点还原」；不要在没备份时随手点「初始化电脑」。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <ol class="tutorial-steps">
+    <li><strong>装错驱动/软件导致不稳定</strong>：先卸载刚装的东西；如果找不到原因，打开「时间点还原」或在开始菜单搜索 <span class="ui">系统还原</span>，选出问题前的还原点，按提示重启恢复。</li>
+    <li><strong>只想修系统、不想动软件</strong>：可以尝试「使用 Windows 更新修复问题」；仍建议先备份重要文件。</li>
+    <li><strong>电脑卡死但能进安全模式</strong>：开机失败时通常会自动进入恢复环境，或通过「高级启动」进入疑难解答；不懂时优先选择「启动修复」「系统还原」等官方选项，避免清空磁盘。</li>
+    <li><strong>还原后</strong>：检查文件是否如常（系统还原一般不会动个人文件），再测试网络、声音等是否正常。</li>
+  </ol>
+
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 不要点错的危险选项</p>
+    <p>「重置此电脑」里的「删除所有内容」会清除所有个人文件和账户；「高级启动 → 命令提示符」里的格式化/清理磁盘命令也会清空数据。不确定时点「取消」或先求助，<strong>先备份再操作</strong>。</p>
+  </div>
+
+  <h2 id="reset"><span class="sec-no">06</span>真的要走重置：保留文件版怎么做</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>在不得不重置时，按「先备份再重置」的流程行事。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>先备份</strong>：按第 03 节把照片、文档、作业复制到 U 盘/移动硬盘；记下需要重新登录的账号和软件。</li>
+    <li>设置 → 系统 → 恢复 → 重置此电脑旁的 <span class="ui">初始化电脑</span>。</li>
+    <li>选择 <span class="ui">保留我的文件</span>（这会移除你安装的应用和大部分设置，保留个人文件）；如果想把电脑送人/卖掉才选「删除所有内容」。</li>
+    <li>下一步选择重新安装 Windows 的方式：能联网可选「云下载」，否则选「在本地重新安装」。</li>
+    <li>确认后电脑会自动重启并开始重置，期间保持接通电源，不要强制关机；完成后重新设置 Windows、登录账号，并重新安装需要的软件。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 「保留我的文件」的边界</p>
+    <p>它保留的是<strong>用户个人文件夹</strong>里的内容，但已安装程序会被移除、部分应用设置会丢失；装在 C 盘的其他文件夹、某些软件的聊天记录可能不在保留范围。<strong>仍然要先做外部备份。</strong></p>
+  </div>
+
+  <h2 id="drill"><span class="sec-no">07</span>备份好了，也试着恢复一次：怎样确认它真的有用</h2>
+  <ol class="tutorial-steps">
+    <li><strong>检查备份副本</strong>：打开 U 盘/移动硬盘对应文件夹，随机点开几张照片/文档，确认能打开、不是 0 字节的空文件。</li>
+    <li><strong>记下还原点位置</strong>：知道系统还原的入口在「恢复」页面和开始菜单「创建还原点」，并确认系统保护已经开启。</li>
+    <li><strong>不要拿重要资料做实验</strong>：练习恢复时用一个不重要的测试文件或还原点；如果真的误删了文件，先停止往该盘写入新数据，再考虑恢复工具或从备份找回。</li>
+    <li><strong>定期更新</strong>：重要作业/照片至少在完成后和每月固定日期各备份一次；给备份文件夹写上日期，避免旧备份覆盖新版本。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>系统还原会删除我的文件吗？</summary>
+      <p>不会。系统还原主要回滚系统文件、驱动和注册表设置到还原点时刻；你后来新建或修改的个人文件通常会保持当前状态。这也是它不能替代文件备份的原因。</p>
+    </details>
+    <details>
+      <summary>OneDrive 显示未同步，备份还有效吗？</summary>
+      <p>未同步意味着云端可能不是最新副本。点右上角 OneDrive 图标查看具体原因（未登录、空间已满、网络问题等）。重要文件请另外复制到 U 盘/移动硬盘；OneDrive 只作为额外一份。</p>
+    </details>
+    <details>
+      <summary>系统还原点多久创建一次？要不要手动建？</summary>
+      <p>Windows 在安装更新/驱动等系统事件前可能自动创建，但频率不固定；指望它自动覆盖所有操作不现实。在安装新驱动、尝试系统优化前手动创建一个，是最稳妥的做法。</p>
+    </details>
+    <details>
+      <summary>重置电脑后 D 盘的文件还在吗？</summary>
+      <p>「保留我的文件」通常会保留非系统分区的部分数据，但并非绝对保证，程序文件、设置、部分个人目录仍可能受影响。重要东西务必先复制到外置存储或网盘。</p>
+    </details>
+    <details>
+      <summary>电脑进不去系统，还能用还原点吗？</summary>
+      <p>可以尝试进入 WinRE 恢复环境（连续开机失败时通常会自动进入，或从另一台电脑制作 Windows 安装 U 盘启动），选择「疑难解答 → 高级选项 → 系统还原」。这属于进阶操作，不确定时请找懂的人帮忙，避免在恢复环境里格式化磁盘。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>文件备份、系统还原点、重置此电脑是三种不同的东西：文件靠外部副本，系统靠还原点，最后手段才是重置；</li>
+    <li>Windows 备份依赖 OneDrive 同步，只记录应用列表/偏好；不能替代手动把重要文件存到 U 盘/移动硬盘；</li>
+    <li>创建还原点：开始菜单搜「创建还原点」→ 选 C: → 启用保护 → 创建；</li>
+    <li>恢复入口：设置 → 系统 → 恢复；能保留文件的修复优先「Windows 更新修复问题」，重置前必须先备份；</li>
+    <li>备份后打开副本验证，并定期更新；重要资料遵守「多一份放在电脑外」的原则。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11 设置界面；演示机账户信息已打码，选项名称可能因 Windows 版本略有不同。找不到入口时，在设置顶部搜索「恢复」「Windows 备份」「创建还原点」。</p>
+  </div>
+</TutorialLayout>

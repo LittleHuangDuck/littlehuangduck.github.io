@@ -18,9 +18,33 @@ export const TYPEWRITER_PHRASES = [
   '欢迎来留言板和小煌鸭聊聊天。',
 ];
 
-export const NAV = [
+import { PC_CATEGORIES } from './data/computer';
+
+export interface NavChild {
+  href: string;
+  label: string;
+  icon?: string;
+}
+
+export interface NavItem {
+  href: string;
+  label: string;
+  icon?: string;
+  children?: NavChild[];
+}
+
+export const NAV: NavItem[] = [
   { href: '/', label: '首页' },
   { href: '/blog/', label: '博客' },
+  {
+    href: '/computer/',
+    label: '电脑',
+    children: PC_CATEGORIES.map((item) => ({
+      href: `/computer/${item.slug}/`,
+      label: item.name,
+      icon: item.icon,
+    })),
+  },
   { href: '/projects/', label: '作品集' },
   { href: '/about/', label: '关于我' },
   { href: '/guestbook/', label: '留言板' },

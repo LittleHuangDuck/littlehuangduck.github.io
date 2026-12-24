@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/tutorial.css';
+import { PC_ARTICLES, PC_CATEGORIES, getArticlesByCategory, getCategory } from '../../data/computer';
+
+const categoryName = (slug: string) => getCategory(slug)?.name ?? slug;
+---
+
+<BaseLayout
+  title="电脑 · 新手也能看懂的 Windows 实用指南"
+  description="Windows 11 新手电脑使用指南：系统设置、清理优化、常用工具、命令、网络、备份。每一步都配真实截图，照着做就行。"
+>
+  <div class="tutorial-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">电脑</span>
+      </nav>
+
+      <header class="pc-hero">
+        <span class="kicker">COMPUTER · 电脑使用指南</span>
+        <h1>电脑问题，照着做就行</h1>
+        <p class="tut-lede">
+          这里把 Windows 11 日常最容易遇到的六类问题——系统设置、清理优化、常用工具、命令、网络、备份——写成新手能看懂、能照做的步骤教程。
+          每个关键步骤都配真实截图，并标出哪些地方不能乱动。
+        </p>
+        <div class="pc-hero-chips">
+          <span class="tut-chip">📂 {PC_CATEGORIES.length} 个分类</span>
+          <span class="tut-chip">📝 {PC_ARTICLES.length} 篇详解</span>
+          <span class="tut-chip">🖼️ 真实截图</span>
+          <span class="tut-chip">👶 新手友好</span>
+        </div>
+      </header>
+
+      <section class="pc-section" aria-labelledby="pc-cats-title">
+        <div class="pc-section-head">
+          <div>
+            <h2 id="pc-cats-title">按分类查找</h2>
+            <p>先确定问题属于哪一类，再按步骤操作。</p>
+          </div>
+        </div>
+        <div class="pc-cat-grid">
+          {
+            PC_CATEGORIES.map((cat) => (
+              <a class="pc-cat-card" href={`/computer/${cat.slug}/`}>
+                <span class="pc-cat-icon" aria-hidden="true">{cat.icon}</span>
+                <h3>{cat.name}</h3>
+                <p>{cat.summary}</p>
+                <span class="pc-cat-foot">
+                  <span>{getArticlesByCategory(cat.slug).length} 篇详解</span>
+                  <span>进入分类 →</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="pc-section" aria-labelledby="pc-articles-title">
+        <div class="pc-section-head">
+          <div>
+            <h2 id="pc-articles-title">全部教程</h2>
+            <p>每篇都包含：一眼看懂的速览卡、分步操作、真实截图、验证方法、常见问题和一页总结。</p>
+          </div>
+        </div>
+        <div class="pc-article-grid">
+          {
+            PC_ARTICLES.map((article) => (
+              <a class="pc-article-card" href={article.href}>
+                <div class="pc-article-meta">
+                  <em>{categoryName(article.category)}</em>
+                  <span>约 {article.minutes} 分钟</span>
+                  <span>{article.risk}</span>
+                </div>
+                <h3>{article.title}</h3>
+                <p>{article.description}</p>
+                <div class="pc-article-foot">
+                  {article.tags.map((tag) => <span class="pc-tag">#{tag}</span>)}
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="tut-box tut-box--info" style="margin-top: 2rem;">
+        <p class="tut-box__title">📖 怎么看这些教程</p>
+        <p>
+          每篇开头都有一张「一眼看懂」速览卡，先把要做的 2～3 步看一遍；再跟着编号章节一步步做，遇到红色警告框就停下来多看一眼。
+          所有截图都来自真实的 Windows 11 设置界面，账户信息已打码；截图里的容量、数字来自演示电脑，你的电脑显示不同数字是完全正常的。
+        </p>
+      </div>
+
+      <div class="pc-back-row">
+        <a class="category-pill" href="/">← 小煌鸭首页</a>
+        <a class="category-pill" href="/blog/">去博客看看</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,213 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'when', label: '为什么改保存位置' },
+  { id: 'check-d', label: '先确认 D 盘空间' },
+  { id: 'open', label: '打开保存位置设置' },
+  { id: 'change', label: '逐项改到 D 盘' },
+  { id: 'verify', label: '确认已经改好' },
+  { id: 'old-files', label: '旧文件不会自动搬' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：把新文件默认存到 D 盘',
+  meta: '约 8 分钟 · 只影响以后新保存的文件',
+  steps: [
+    {
+      href: '#check-d',
+      title: '先看 D 盘还有多少空间',
+      desc: '打开文件资源管理器 → 此电脑，确认 D 盘可用空间够用、且不是要拔走的 U 盘',
+    },
+    {
+      href: '#open',
+      title: '打开「保存新内容的地方」',
+      desc: '设置 → 系统 → 存储 → 高级存储设置 → 保存新内容的地方',
+    },
+    {
+      href: '#change',
+      title: '把五个项目改成 D 盘',
+      desc: '依次点下拉框选 D 盘：应用、文档、音乐、照片和视频、电影和电视节目',
+    },
+  ],
+  warn: {
+    label: '⚠️ 旧文件不会自动搬过去',
+    html: '改这里只影响<strong>以后新保存</strong>的文件；已经存在的文档、照片、下载仍在原来的位置。要迁移旧文件，请手动复制到 D 盘，确认能正常打开后再自行决定是否删除旧副本。',
+  },
+};
+---
+
+<TutorialLayout category="cleanup" slug="save-locations" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    C 盘越用越满，很多时候不是因为你装了大软件，而是照片、文档、下载的视频默认全存进了 C 盘。
+    Windows 11 自带「保存新内容的地方」，可以把以后新保存的文件默认放到 D 盘。
+  </p>
+  <p>
+    这一篇带你在真实设置界面里把默认保存位置从 C 盘改到 D 盘，并说明哪些东西会跟着变、哪些不会。
+    操作约 8 分钟，只需要鼠标；改动随时可以改回来。
+  </p>
+
+  <h2 id="when"><span class="sec-no">01</span>为什么改保存位置</h2>
+  <ul>
+    <li>Windows 默认把文档、图片、音乐、视频和很多新应用放在 C 盘。C 盘同时装着系统，空间越满，电脑越容易卡顿、更新也会失败。</li>
+    <li>很多笔记本把硬盘分成 C、D 两个区，D 盘空间富余。把「新内容」默认指向 D 盘，就从源头减少 C 盘增长。</li>
+    <li>这一步<strong>只适合有第二块盘</strong>（例如 D 盘或再分出的一个区）。如果电脑只有一个 C 盘，就跳过本篇，改用清理临时文件。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先问自己一句</p>
+    <p>D 盘是固定在电脑里的硬盘分区吗？如果是移动硬盘或 U 盘，拔掉后系统可能找不到默认保存位置，<strong>不建议</strong>把它设为默认。</p>
+  </div>
+
+  <h2 id="check-d"><span class="sec-no">02</span>先确认 D 盘可用空间</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>E</code> 打开文件资源管理器，左侧点 <span class="ui">此电脑</span>。</li>
+    <li>找到「本地磁盘 (D:)」或名字带 D 的磁盘，看下面显示的「可用空间」；也可以在 D 盘上点右键 → <span class="ui">属性</span> 查看更详细的数字。</li>
+    <li>建议 D 盘至少有几十 GB 空闲，否则文档搬过去后很快也会满；如果 D 盘几乎为空，先别改，考虑清理它。</li>
+    <li>确认 D 盘是电脑内部的磁盘分区（不是插着的 U 盘/移动硬盘）。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 演示机的真实情况</p>
+    <p>本文图 1 里，演示机把五项都设置成了「软件类 (D:)」。你的 D 盘名称可能是「本地磁盘 (D:)」「数据 (D:)」等，只要盘符是 <code>D:</code> 即可；如果显示「本地磁盘 (C:)」，就说明还没改。</p>
+  </div>
+
+  <h2 id="open"><span class="sec-no">03</span>打开保存位置设置</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>进入「保存新内容的地方」页面。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开「设置」，点左侧 <span class="ui">系统</span>。</li>
+    <li>在右侧点 <span class="ui">存储</span>，向下找到 <span class="ui">高级存储设置</span> 并点开。</li>
+    <li>点 <span class="ui">保存新内容的地方</span>，就会看到图 1 的页面。</li>
+  </ol>
+  <p>快捷方式：按 <code>Win</code> + <code>R</code> 打开运行框，输入 <code>ms-settings:savelocations</code> 回车（详见 <a href="/computer/commands/win-r-shortcuts/">Win+R 运行框教程</a>）。找不到时也可以在设置顶部搜索框里搜「保存新内容」。</p>
+  <figure class="tut-figure">
+    <a href="/images/computer/save-locations.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/save-locations.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置里的「系统 > 存储 > 保存新内容的地方」页面，包含新的应用、文档、音乐、照片和视频、电影和电视节目将保存到的下拉框，以及更改离线地图存储位置。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「保存新内容的地方」页面。演示机五项都已选为「软件类 (D:)」；演示机账户信息已打码，你的磁盘名称可能不同。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="change"><span class="sec-no">04</span>逐项改到 D 盘</h2>
+  <p>页面里每一项右边都有一个下拉框。点开它，选带 <code>D:</code> 的磁盘（截图里叫「软件类 (D:)」，你的可能叫「本地磁盘 (D:)」）：</p>
+  <div class="tut-table-wrap">
+    <table class="tut-table">
+      <thead>
+        <tr>
+          <th>项目</th>
+          <th>建议</th>
+          <th>它管什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>新的应用将保存到</td>
+          <td><span class="verdict verdict--ok">改到 D</span></td>
+          <td>Microsoft Store 新安装的应用和游戏默认放这里；已装好的应用不会自动搬家。</td>
+        </tr>
+        <tr>
+          <td>新的文档将保存到</td>
+          <td><span class="verdict verdict--ok">改到 D</span></td>
+          <td>支持此设置的现代应用新建文档时的默认位置；个别程序有自己独立的保存目录。</td>
+        </tr>
+        <tr>
+          <td>新的音乐将保存到</td>
+          <td><span class="verdict verdict--ok">改到 D</span></td>
+          <td>保存新音乐文件的默认位置，例如部分媒体播放器下载的曲目。</td>
+        </tr>
+        <tr>
+          <td>新的照片和视频将保存到</td>
+          <td><span class="verdict verdict--ok">改到 D</span></td>
+          <td>相机等应用以后保存新照片、视频的位置；不会移动旧照片。</td>
+        </tr>
+        <tr>
+          <td>新的电影和电视节目将保存到</td>
+          <td><span class="verdict verdict--ok">改到 D</span></td>
+          <td>「电影和电视」应用下载影片时的默认磁盘。</td>
+        </tr>
+        <tr>
+          <td>更改离线地图的存储位置</td>
+          <td><span class="verdict verdict--maybe">可选</span></td>
+          <td>如果你下载离线地图，可以选 D 盘；不需要离线地图就跳过。下拉框空白时说明没有可选的磁盘或未下载地图。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="tutorial-steps">
+    <li>先改第一项 <span class="ui">新的应用将保存到</span>，下拉中选 D 盘；如果没有 D 盘选项，见下方说明。</li>
+    <li>按同样方法改文档、音乐、照片和视频、电影和电视节目四项。</li>
+    <li>每改一项，页面通常会自动保存，不需要点「保存」按钮；若弹出确认框，点 <span class="ui">确定/是</span>。</li>
+    <li>改完后不用重启电脑，新保存的内容就会使用新位置。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 下拉框里没有 D 盘怎么办</p>
+    <p>先回到第 02 步确认 D 盘存在且文件系统可用；如果 D 盘是刚接上的移动硬盘，建议不要设为默认。只有一个 C 盘时，这里的下拉本来就只有 C 盘，属于正常情况。</p>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">05</span>确认已经改好</h2>
+  <ol class="tutorial-steps">
+    <li>关闭设置再重新打开「保存新内容的地方」，五个下拉框应仍显示带 <code>D:</code> 的磁盘。</li>
+    <li>打开文件资源管理器，点 <span class="ui">此电脑</span> → <span class="ui">D:</span>，看是否出现文档、图片、音乐等文件夹或新生成的文件。</li>
+    <li>用「相机」应用拍/保存一张新照片，或用「电影和电视」下载一个免费短视频（可选，不想下载可跳过），到 D 盘对应文件夹查看是否出现新文件。</li>
+    <li>在 Microsoft Store 安装一个免费小应用后，打开「设置 → 应用 → 安装的应用」，点该应用右侧的「…」→「高级选项」，查看安装位置是否为 D 盘（可选验证）。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 个别程序没跟着改？</p>
+    <p>浏览器下载、微信/QQ 接收文件、Steam 等游戏平台、办公软件各自有单独的保存路径设置，不受这里影响。需要分别到它们自己的设置里改，例如 Edge 在「设置 → 下载 → 位置」里修改下载文件夹。</p>
+  </div>
+
+  <h2 id="old-files"><span class="sec-no">06</span>旧文件不会自动搬</h2>
+  <p>这一项最容易被误解：改的是<strong>以后新保存</strong>的位置，不是把 C 盘现有的文件搬走。如果 C 盘已经被旧文件占满，可以按下面顺序手动整理：</p>
+  <ol class="tutorial-steps">
+    <li>先备份：把 C 盘里重要的文档、照片、作业复制到 D 盘或移动硬盘，保留原来的副本直到确认新副本能正常打开。</li>
+    <li>在 C 盘的「文档」「图片」「下载」里，重点找大文件（视频、安装包、重复照片）；安装包（.exe/.msi）通常装完就不需要了。</li>
+    <li>新建 D 盘文件夹并复制过去；复制完成后逐一打开确认，再自行决定是否删除 C 盘旧副本（删除后不会进回收站前的可恢复期请留意）。</li>
+    <li>不要直接在「此电脑」里把已安装软件的文件夹拖到 D 盘，这会导致软件打不开；要换安装位置应卸载后重新安装并选择 D 盘。</li>
+    <li>系统文件夹（Windows、Program Files、ProgramData）里的东西不要手动搬动或删除。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>改完之后，为什么新下载的文件还是在 C 盘？</summary>
+      <p>浏览器下载有单独的下载位置设置；微信、QQ 等软件的文件保存位置也在各自设置里。这个页面只负责系统层面的「新应用/文档/音乐/照片视频/电影电视」默认位置，不覆盖所有程序。</p>
+    </details>
+    <details>
+      <summary>D 盘拔掉或损坏了，新保存会怎样？</summary>
+      <p>如果默认位置指向的磁盘不可用，保存时可能报错或打不开文件夹。此时重新回到「保存新内容的地方」把下拉改回 C 盘（或换一块可用磁盘）即可；所以不要把要拔走的 U 盘设为默认。</p>
+    </details>
+    <details>
+      <summary>以后想改回 C 盘怎么办？</summary>
+      <p>回到同一个页面，把每个下拉框选回「本地磁盘 (C:)」即可，已经保存到 D 盘的文件不会自动回来。</p>
+    </details>
+    <details>
+      <summary>改「新的应用将保存到」会移动已安装的应用吗？</summary>
+      <p>不会。已安装的应用仍在原位置，这个下拉只影响以后通过 Microsoft Store 新安装的应用/游戏。想释放空间，需要卸载不用的应用后重新安装到新位置。</p>
+    </details>
+    <details>
+      <summary>这个设置影响「下载」文件夹吗？</summary>
+      <p>这个页面里没有「下载」一项。浏览器/软件的下载位置要单独设置，例如 Edge 的「设置 → 下载 → 位置」；移动「下载」文件夹可以在它的属性 → 位置里改，但比本篇稍复杂，建议先按本篇改好新内容默认位置。</p>
+    </details>
+    <details>
+      <summary>微软账户的设备上改了，另一台电脑会跟着改吗？</summary>
+      <p>保存位置是这台电脑本地的系统设置，不会自动同步到另一台电脑；每台电脑需要分别设置各自的分区。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>路径：设置 → 系统 → 存储 → 高级存储设置 → 保存新内容的地方（或运行 <code>ms-settings:savelocations</code>）；</li>
+    <li>先把「新的应用、文档、音乐、照片和视频、电影和电视节目」五个下拉框改为带 <code>D:</code> 的磁盘；</li>
+    <li>只影响以后新保存的文件，旧文件要手动「复制 → 确认 → 再决定是否删除」；</li>
+    <li>浏览器下载、微信/QQ 文件、游戏平台各有自己的保存路径，要分别设置；</li>
+    <li>D 盘必须是固定内部磁盘，不建议用 U 盘/移动硬盘；随时可以改回 C 盘；</li>
+    <li>不要手动拖动已安装的程序文件夹，也不要删 Windows/Program Files/ProgramData 里的文件。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11「保存新内容的地方」设置页面，演示机账户信息已打码；D 盘名称、可用空间和各项下拉当前值可能因电脑而异。</p>
+  </div>
+</TutorialLayout>

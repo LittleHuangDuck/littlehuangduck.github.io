@@ -1,0 +1,215 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'why', label: '先弄明白这几件事' },
+  { id: 'screen', label: '打开「屏幕」设置' },
+  { id: 'brightness', label: '亮度和夜间模式' },
+  { id: 'scale', label: '缩放和分辨率' },
+  { id: 'dark', label: '深色模式与主题色' },
+  { id: 'text', label: '文字大小和鼠标指针' },
+  { id: 'verify', label: '确认改对了' },
+  { id: 'habits', label: '比设置更重要的用眼习惯' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：先调这 4 个地方',
+  meta: '约 9 分钟 · 都能随时改回来',
+  steps: [
+    {
+      href: '#brightness',
+      title: '亮度与夜间模式',
+      desc: '设置 → 系统 → 屏幕 → 拖亮度滑块 / 打开夜间模式',
+    },
+    {
+      href: '#scale',
+      title: '缩放与分辨率',
+      desc: '字小就调大缩放比例；分辨率选带「推荐」的那一项',
+    },
+    {
+      href: '#dark',
+      title: '换成深色模式',
+      desc: '设置 → 个性化 → 颜色 → 选择模式 → 深色',
+    },
+    {
+      href: '#text',
+      title: '文字太小、鼠标找不到',
+      desc: '设置 → 辅助功能 → 文本大小 / 鼠标指针和触控',
+    },
+  ],
+  warn: {
+    label: '⚠️ 别一次改太多',
+    html: '缩放和分辨率一次只改一项，改完先看 15 秒。屏幕黑一下或提示「是否保留更改」时，不合适就选「<span class="quick-danger">还原</span>」，Windows 会自动恢复。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="display-eye-care" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    屏幕太亮刺眼、字又小得眯着眼看？这些不是非要换显示器才能解决。Windows 11 自带亮度、夜间模式、缩放、深色模式和辅助功能，
+    不用装任何「护眼软件」，几分钟就能把屏幕调得顺眼很多。
+  </p>
+  <p>
+    这篇教程在真实 Windows 11 屏幕上演示，每一步都能原路改回来。演示机的分辨率是 1920 × 1200、缩放 125%，你的数字会不一样，按自己看着舒服的来。
+  </p>
+
+  <h2 id="why"><span class="sec-no">01</span>先弄明白这几件事</h2>
+  <ul>
+    <li><strong>亮度是物理刺不刺眼</strong>：把屏幕调到你所在房间的光线刚好能看清就行，白天可以高一些，晚上关灯后一定要低。</li>
+    <li><strong>缩放是「所有东西变多大」</strong>：系统、软件、菜单一起放大，不是只改网页字体。</li>
+    <li><strong>分辨率是屏幕能显示多少内容</strong>：越高越清晰、能放的东西越多，但字也会更小；一般保持「推荐」。</li>
+    <li><strong>深色模式是黑底白字</strong>：在暗环境里更舒服，但它不是护眼模式，也不会自动减少蓝光。</li>
+    <li><strong>夜间模式是屏幕变暖发黄</strong>：减少蓝光、帮助眼睛在晚上不那么刺，颜色会偏暖，做设计修图时可以临时关掉。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 新手只改这 4 项就够了</p>
+    <p><strong>亮度</strong>、<strong>夜间模式</strong>、<strong>缩放</strong>、<strong>文字/鼠标大小</strong>。颜色模式和主题色纯看个人喜好，不影响电脑性能。</p>
+  </div>
+
+  <h2 id="screen"><span class="sec-no">02</span>打开「屏幕」设置</h2>
+  <ol class="tutorial-steps">
+    <li>按键盘 <code>Win</code> + <code>I</code> 打开「设置」。</li>
+    <li>点左侧 <span class="ui">系统</span>，再点右侧的 <span class="ui">屏幕</span>。</li>
+    <li>也可以直接右键桌面空白处 → <span class="ui">显示设置</span>，会跳到同一个页面。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/display.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/display.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的「系统 > 屏幕」页面：上方是亮度、夜间模式、颜色配置文件、HDR；下方是缩放、显示器分辨率、显示方向、多显示器等选项。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「系统 &gt; 屏幕」页面。上半部分是亮度和颜色，下半部分是缩放和布局；演示机账户信息已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <p>这一页从上到下你会看到：</p>
+  <ul>
+    <li><strong>亮度</strong>：滑块往左变暗、往右变亮；不是所有外接显示器都支持在系统里调，调不了就用显示器上的按键。</li>
+    <li><strong>夜间模式</strong>：开关，点右侧箭头还能设置强度和自动开启的时间。</li>
+    <li><strong>颜色配置文件 / HDR</strong>：新手先别动，保持默认。</li>
+    <li><strong>缩放 / 显示器分辨率 / 显示方向</strong>：下面两节分别讲。</li>
+    <li><strong>多显示器</strong>：只接了一台显示器时不用管。</li>
+  </ul>
+
+  <h2 id="brightness"><span class="sec-no">03</span>亮度和夜间模式：解决刺眼</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>让屏幕亮度跟房间光线匹配，晚上不刺眼。</span></p>
+  <ol class="tutorial-steps">
+    <li>在「屏幕」页面最上方找到 <span class="ui">亮度</span>，拖动滑块。感觉「有点亮但不费劲」就是合适。</li>
+    <li>找到 <span class="ui">夜间模式</span>，把开关点成<span class="ui">开</span>。屏幕会逐渐变暖发黄，这是正常的。</li>
+    <li>如果只想晚上自动开启，点「夜间模式」那一行右侧的箭头，可以设置强度（拖动滑块看看自己接受多少暖色）和计划时间，例如 21:00 到第二天 7:00。</li>
+    <li>白天修图、剪视频等需要准确颜色时，可以临时把夜间模式关掉，做完再开。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 找不到亮度滑块？</p>
+    <p>台式机显示器、部分外接显示器不会在系统里显示亮度条，这很正常，用显示器上的物理按键或遥控器调。如果用的是笔记本却看不到亮度，先检查是否装了显卡驱动。</p>
+  </div>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 夜间模式 ≠ 护眼模式</p>
+    <p>夜间模式只是让屏幕颜色变暖，减少蓝光刺激，不能预防近视，也不能治疗眼疲劳。真正有用的是合适亮度、足够环境光和定时休息。</p>
+  </div>
+
+  <h2 id="scale"><span class="sec-no">04</span>缩放和分辨率：解决字太小</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>字和图标大小合适，画面依旧清晰。</span></p>
+  <ol class="tutorial-steps">
+    <li>在「缩放和布局」里找到 <span class="ui">缩放</span>。现在显示的是系统推荐值（演示机是 125%）。</li>
+    <li>点开下拉菜单：字太小就选大一号（比如 125% → 150%）；觉得东西太大就选小一号（比如 125% → 100%）。</li>
+    <li><strong>不要选「推荐」以外太夸张的比例</strong>；调整后有些软件需要关闭重开才生效，Windows 可能提示你注销，按提示保存工作即可。</li>
+    <li>再往下是 <span class="ui">显示器分辨率</span>：点开下拉，选后面带 <strong>「（推荐）」</strong> 的那一项，其他分辨率容易糊或黑屏。</li>
+    <li><span class="ui">显示方向</span> 保持「横向」；除非你竖着用显示器，否则别改。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 分辨率改错了怎么办</p>
+    <p>选错分辨率时，屏幕会先黑一下再显示，随后弹出「保留更改 / 还原」的提示，15 秒内不确认会自动还原。看不懂英文就等它自动恢复；如果屏幕已经花了，按 <code>Esc</code> 或等倒计时结束。建议只选带「推荐」的。</p>
+  </div>
+  <p>如果觉得画面卡顿、鼠标移动不顺，可以再往下点到 <span class="ui">高级显示器设置</span> 看「选择刷新率」，调成显示器支持的最高值（常见 60Hz、120Hz、144Hz）。找不到就保持默认。</p>
+
+  <h2 id="dark"><span class="sec-no">05</span>深色模式与主题色：晚上看着更舒服</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把系统和应用改成深色界面，或改成自己喜欢的浅色。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">个性化</span> → <span class="ui">颜色</span>。</li>
+    <li>在「选择模式」右侧的下拉框里选择：<span class="ui">深色</span>、<span class="ui">浅色</span> 或 <span class="ui">自定义</span>。想晚上不刺眼就选「深色」。</li>
+    <li>下面的 <span class="ui">主题色</span> 可以挑一个喜欢的强调色；点 <span class="ui">透明效果</span> 可以开关窗口的半透明效果（不想要就关，还能省一点性能）。</li>
+    <li>返回桌面看看开始菜单、任务栏、设置是否已经变深色；有些第三方软件不跟随系统，需要去它自己的设置里单独开深色。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/colors.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/colors.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「个性化 > 颜色」页面：顶部可以选择浅色模式或深色模式，下面有透明效果开关、主题色选择器，以及 Windows 颜色色块。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>「个性化 &gt; 颜色」页面。最上面「选择模式」就是切浅色/深色的地方；演示机现在是浅色、透明效果关。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="text"><span class="sec-no">06</span>文字大小和鼠标指针：只放大需要的部分</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>不动整体缩放，也能把字、鼠标指针单独调大。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">辅助功能</span> → <span class="ui">文本大小</span>。</li>
+    <li>拖动滑块预览，觉得合适后点底部的 <span class="ui">应用</span>。它会放大系统界面里的文字，但不会把整个窗口一起撑大。</li>
+    <li>回到辅助功能，点 <span class="ui">鼠标指针和触控</span>，可以把鼠标指针调大、换颜色或样式；看不清文字输入光标时，也可以把文本光标调粗、换颜色。</li>
+    <li>只想让网页内容变大时，在浏览器里按 <code>Ctrl</code> + <code>+</code> 放大、<code>Ctrl</code> + <code>-</code> 缩小、<code>Ctrl</code> + <code>0</code> 还原。</li>
+    <li>临时看不清整个屏幕的某个角落，可以按 <code>Win</code> + <code>+</code> 打开放大镜，用完按 <code>Win</code> + <code>Esc</code> 关闭。</li>
+  </ol>
+
+  <h2 id="verify"><span class="sec-no">07</span>确认改对了</h2>
+  <ol class="tutorial-steps">
+    <li>回到「系统 → 屏幕」：亮度滑块、缩放比例、分辨率显示的是你刚选的值。</li>
+    <li>打开开始菜单和设置，看看文字是否清楚、窗口是否还在屏幕里；文字太大导致按钮跑出屏幕，就回到缩放改小一档。</li>
+    <li>切成深色模式后，检查任务栏、文件和浏览器；个别网页还是白色属于正常，不是没生效。</li>
+    <li>重启一次电脑。设置会保存，不需要每次重新调。</li>
+  </ol>
+
+  <h2 id="habits"><span class="sec-no">08</span>比设置更重要的用眼习惯</h2>
+  <ul>
+    <li><strong>20-20-20 规则</strong>：每看屏幕 20 分钟，抬头看 6 米外的东西 20 秒。</li>
+    <li><strong>屏幕距离</strong>：眼睛到屏幕大约一臂距离（50–70 厘米），屏幕顶端略低于视线。</li>
+    <li><strong>环境光</strong>：晚上别关着灯看电脑；台灯别直射屏幕，避免反光。</li>
+    <li><strong>多眨眼</strong>：盯着屏幕容易忘记眨眼，眼睛发干时主动眨几下，或休息一会儿。</li>
+    <li><strong>眼睛持续疼痛、视线模糊</strong>：先休息和调整设置，不缓解就去医院检查，别只靠调滤镜。</li>
+  </ul>
+
+  <h2 id="faq"><span class="sec-no">09</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>开了夜间模式屏幕发黄，正常吗？</summary>
+      <p>正常，它就是把屏幕颜色调暖来减少蓝光。觉得太黄可以点「夜间模式」右侧箭头，把强度滑块往回拉一点，或设为只在晚上自动开启。</p>
+    </details>
+    <details>
+      <summary>为什么我的屏幕设置里没有亮度滑块？</summary>
+      <p>台式机和外接显示器通常在系统里没有亮度控制，用显示器上的按键调即可。笔记本看不到亮度时，检查是否装了显卡驱动。</p>
+    </details>
+    <details>
+      <summary>改了缩放后，有些软件变模糊或跑出屏幕怎么办？</summary>
+      <p>把缩放调回「推荐」值；不支持高分屏缩放的旧软件确实可能发糊。个别按钮被挤出去时，可以先临时调小缩放，操作完再调回来。</p>
+    </details>
+    <details>
+      <summary>深色模式开了，为什么浏览器网页还是白的？</summary>
+      <p>深色模式只对跟随系统主题的应用生效；浏览器和网站有各自的设置，一般在浏览器「外观」里可以开启深色主题，网站本身不支持就没法强制。</p>
+    </details>
+    <details>
+      <summary>显示分辨率选错了黑屏怎么办？</summary>
+      <p>不要慌，Windows 会弹出确认框，15 秒不确认自动还原。如果没看到提示，可以等它恢复；实在不行再按住电源键重启，重启后会回到上一次能显示的分辨率。下次只选带「推荐」的那一项。</p>
+    </details>
+    <details>
+      <summary>护眼模式能预防近视吗？</summary>
+      <p>不能。它只能让夜间看屏幕舒服一点。控制用眼时间、保持距离和光线、多户外活动才是关键。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">10</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>刺眼：设置 → 系统 → 屏幕，调低亮度、开夜间模式（晚上发暖光）；</li>
+    <li>字小：调高缩放比例，分辨率保持带「推荐」的那一项；</li>
+    <li>喜欢深色：设置 → 个性化 → 颜色 → 选择模式 → 深色；</li>
+    <li>只想放大文字或鼠标：设置 → 辅助功能 → 文本大小 / 鼠标指针和触控；</li>
+    <li>缩放、分辨率一次只改一项，有问题等 15 秒自动还原或手动还原；</li>
+    <li>每 20 分钟抬头看远处 20 秒，比任何护眼软件都管用。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11 设置界面，演示机的账户信息已打码，分辨率和亮度数字因电脑而异。你的界面文字可能因版本略有差异，不同时可以直接在设置顶部搜索「屏幕」「缩放」「夜间模式」。</p>
+  </div>
+</TutorialLayout>

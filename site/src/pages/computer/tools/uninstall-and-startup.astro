@@ -1,0 +1,192 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'why', label: '为什么用系统自带功能' },
+  { id: 'apps', label: '卸载软件' },
+  { id: 'startup', label: '关闭开机自启' },
+  { id: 'after', label: '卸载后的检查' },
+  { id: 'verify', label: '确认真的生效' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：卸载软件 + 关掉自启',
+  meta: '约 9 分钟 · 不装第三方管家',
+  steps: [
+    {
+      href: '#apps',
+      title: '卸载不要的软件',
+      desc: '设置 → 应用 → 安装的应用 → 搜索程序 → 点右侧「…」→ 卸载',
+    },
+    {
+      href: '#startup',
+      title: '关掉偷偷开机启动的程序',
+      desc: '设置 → 应用 → 启动 → 不常用的开关设为「关」',
+    },
+    {
+      href: '#verify',
+      title: '重启后确认一下',
+      desc: '软件从安装列表消失、开机启动列表里开关保持「关」',
+    },
+  ],
+  warn: {
+    label: '⚠️ 卸载前先确认',
+    html: '别卸载 <span class="quick-danger">系统组件、显卡/声卡驱动</span> 和叫不出名字的程序；不确定时，先用「关掉启动」代替卸载，或者先搜索一下它的名字。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="uninstall-and-startup" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    电脑里的软件越装越多，开机越来越慢、弹窗越来越多？先别急着下载「电脑管家」「清理大师」——Windows 11 自带的
+    <strong>「安装的应用」</strong>和<strong>「启动」</strong>两个页面，就能安全地卸载软件、关掉开机自启。
+  </p>
+  <p>
+    这篇教程在真实 Windows 11 设置界面上演示，大约 9 分钟。演示机上的应用列表已经打码，你的界面会显示自己安装的软件。
+  </p>
+
+  <h2 id="why"><span class="sec-no">01</span>为什么用系统自带的功能就够了</h2>
+  <p>
+    第三方「软件管家」确实能一键卸载，但也常会顺手装进浏览器插件、弹广告，或者在卸载时诱导你「保留全家桶」。
+    而 Windows 自带的卸载入口会调用每个软件自己的官方卸载程序，行为最可预期，也不会额外装东西。
+  </p>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先记住两条原则</p>
+    <ul>
+      <li><strong>卸载 = 走完官方卸载向导</strong>，不是直接去删安装文件夹；</li>
+      <li><strong>关掉开机启动 ≠ 卸载</strong>，不确定要不要删的软件，先把启动开关关掉试试。</li>
+    </ul>
+  </div>
+
+  <h2 id="apps"><span class="sec-no">02</span>卸载软件：设置 → 应用 → 安装的应用</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>找到想卸载的软件，并让它使用自己的卸载程序安全退出。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开设置，点左侧<span class="ui">应用</span> → <span class="ui">安装的应用</span>。</li>
+    <li>在顶部<span class="ui">搜索应用</span>搜索框输入软件名称；不记得名字时，可以按右上角的<span class="ui">排序依据</span>改成「大小」或「安装日期」，先看占空间最大的或最近装的。</li>
+    <li>找到目标软件后，点卡片右上角的 <span class="ui">…</span>（更多选项），再点<span class="ui">卸载</span>；也可以直接点卡片上的<span class="ui">卸载</span>按钮。</li>
+    <li>弹出「用户账户控制」时点<span class="ui">是</span>，然后跟着该软件自己的卸载向导走，选「卸载/Remove」，直到提示完成。</li>
+    <li>回到「安装的应用」页面，再搜一次软件名，确认它已经不在列表里。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/installed-apps.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/installed-apps.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的「应用 > 安装的应用」页面：顶部有搜索应用框、找到 105 个应用、筛选条件和排序依据，下方是应用卡片网格，应用名称和图标已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「应用 &gt; 安装的应用」页面。顶部可以搜索、筛选驱动器和排序；演示机的应用列表已打码，你的卡片会显示真实软件名和「…」菜单。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 这些情况先别卸载</p>
+    <ul>
+      <li><strong>名字里带「显卡」「声卡」「驱动」「运行库」的</strong>：不确定就留着，它们往往是硬件正常工作需要的；</li>
+      <li><strong>系统组件</strong>：比如「Microsoft Visual C++」「.NET」「Windows 功能体验包」，卸载后别的软件可能打不开；</li>
+      <li><strong>自己完全不认识、又占了很多空间的程序</strong>：先右键看「详细信息」或搜索名字，确认是广告软件或旧软件再删；</li>
+      <li><strong>「卸载」按钮是灰色的</strong>：说明系统认为它不能卸载，跳过即可，不要强行删文件夹。</li>
+    </ul>
+  </div>
+
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 千万不要手动删除这些位置</p>
+    <p>不要手动删除 <code>C:\Windows</code>、<code>C:\Program Files</code>、<code>C:\Program Files (x86)</code>、<code>C:\ProgramData</code> 里的软件文件夹来「卸载」。这样会留下注册表和服务残留，甚至误删系统文件。要卸载，只走设置里的卸载向导。</p>
+  </div>
+
+  <h2 id="startup"><span class="sec-no">03</span>关闭开机自启：设置 → 应用 → 启动</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>让不需要开机自动运行的程序先休息，开机更快、后台更安静。</span></p>
+  <ol class="tutorial-steps">
+    <li>设置 → <span class="ui">应用</span> → <span class="ui">启动</span>。</li>
+    <li>列表里每一项右边都有开关：<span class="ui">开</span> 表示登录 Windows 时自动启动，<span class="ui">关</span> 表示不自动启动。</li>
+    <li>把「用不上却每次开机都自己冒出来」的程序改为<span class="ui">关</span>：比如网盘同步、游戏启动器、更新助手、音乐软件、截图或订阅类工具。</li>
+    <li>拿不准时先关掉，观察几天；需要它开机启动，再回来把开关打开即可，不会丢数据。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/startup-apps.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/startup-apps.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「应用 > 启动」页面：列出登录时启动的应用和开/关开关，应用名称已打码，右侧开关保持可见。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>「应用 &gt; 启动」页面。演示机的应用名称已打码，但右侧的开关和「开/关」状态可以看到；你的界面会显示应用图标和名字。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <p>哪些建议保留「开」？</p>
+  <ul>
+    <li><strong>输入法、键盘/触摸板驱动、音频驱动</strong>（如 Realtek、Synaptics 等）——关了可能导致没声音或触摸板不灵；</li>
+    <li><strong>Windows 安全通知图标</strong>——保留它，安全中心提醒能及时看到；</li>
+    <li><strong>自己确实每次开机都要用的工具</strong>，比如公司 VPN、云输入法；</li>
+    <li>其余的一律可以先关，缺什么再开回来。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 为什么有的软件这里找不到？</p>
+    <p>「启动」页只列出向 Windows 登记过自启的应用，一些软件会通过计划任务或系统服务启动，不会出现在这里。<strong>不要去注册表里手动删自启项</strong>；先把这里能关的关掉，已经能解决绝大多数开机变慢的问题。</p>
+  </div>
+
+  <h2 id="after"><span class="sec-no">04</span>卸载完再检查这 3 件事</h2>
+  <ol class="tutorial-steps">
+    <li><strong>看空间有没有回来</strong>：设置 → 系统 → 存储，记下可用空间，过几分钟刷新再看；有时卸载程序需要一点时间释放。</li>
+    <li><strong>清掉桌面/任务栏快捷方式</strong>：如果卸载后桌面还有图标，右键 → 删除即可（这只是快捷方式，不是程序本体）。</li>
+    <li><strong>不要急着删残留文件夹</strong>：卸载后 <code>AppData</code>、<code>ProgramData</code> 里可能留着小体积配置或记录文件，不占空间就留着；确实要清，先搜索确认名字和用途。</li>
+  </ol>
+
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎮 游戏或大型软件卸载时的小提示</p>
+    <p>如果卸载向导问「是否保留设置/存档/缓存」，先想清楚：保留配置方便重新安装后直接登录；选择全部删除更干净，但可能丢失本地存档和自定义配置。新手不确定选「保留」，之后再手动清。</p>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">05</span>怎么确认真的生效</h2>
+  <ol class="tutorial-steps">
+    <li>回到「安装的应用」搜索软件名，列表里搜不到才算卸载完成。</li>
+    <li>回到「启动」页面，刚才设为「关」的程序开关仍是「关」。</li>
+    <li>重启一次电脑：开机后等 1 分钟，看看任务栏右下角/任务管理器里是否还有那个软件在后台运行。</li>
+    <li>需要进一步确认时，按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 打开任务管理器，切到「启动应用」标签，能看到启动影响评级。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">06</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>卸载按钮是灰色的，怎么办？</summary>
+      <p>灰色一般表示该应用由系统或其他组件管理，不允许普通卸载。不要强行删文件夹；如果确实想清理它，先搜索应用名称确认用途，或者在应用自己的设置里看看是否提供卸载入口。</p>
+    </details>
+    <details>
+      <summary>卸载软件后 C 盘空间几乎没变？</summary>
+      <p>可能卸载的软件本来就不大，或者空间被回收站、临时文件、休眠文件占着。可以到「设置 → 系统 → 存储」查看各分类占用，并用 <a href="/computer/cleanup/c-drive/">C 盘清理指南</a> 清理临时文件。</p>
+    </details>
+    <details>
+      <summary>关掉启动开关后，软件还能正常打开吗？</summary>
+      <p>能。它只是不会在你登录 Windows 时自动运行；需要时双击桌面图标或开始菜单里的入口照常打开。打开后它可能仍在后台工作，这属于正常现象。</p>
+    </details>
+    <details>
+      <summary>误卸载了重要软件，还能恢复吗？</summary>
+      <p>重新安装即可。注册表和配置可能在卸载时被清掉，所以重要的账号、许可证、本地存档建议先记下来。如果之前创建过系统还原点，也可以用还原点恢复系统状态，详见 <a href="/computer/backup/backup-and-restore/">备份与还原</a>。</p>
+    </details>
+    <details>
+      <summary>「启动」页面里全是我认识的软件，需要都关掉吗？</summary>
+      <p>不用。只关你说得出「它开机启动对我没用」的软件；输入法、驱动、安全提醒保留。开机速度只要少几个常驻更新器和网盘就已经明显改善。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">07</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>卸载软件：设置 → 应用 → 安装的应用 → 搜索 → 「…」→ 卸载，跟着向导走完；</li>
+    <li>灰色卸载按钮、系统组件、驱动和运行库：别强行卸载；</li>
+    <li>关开机自启：设置 → 应用 → 启动，不常用的设为「关」，驱动和输入法保留；</li>
+    <li>不要通过删除 <code>Program Files</code>、<code>Windows</code> 等文件夹来「卸载」；</li>
+    <li>卸载完重启一次，确认软件消失、启动项保持关闭。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>
+      本文配图来自撰写时的真实 Windows 11 设置界面，演示机的账户信息、应用名称已打码，容量和数量因电脑而异。
+      你的电脑界面文字可能因版本略有差异，遇到不同时优先在设置顶部搜索「安装的应用」「启动」。
+    </p>
+  </div>
+</TutorialLayout>

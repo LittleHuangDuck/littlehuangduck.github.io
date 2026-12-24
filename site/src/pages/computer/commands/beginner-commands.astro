@@ -1,0 +1,229 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'terminal', label: '先认识终端' },
+  { id: 'ping', label: 'ping：网络通不通' },
+  { id: 'ipconfig', label: 'ipconfig：查看本机地址' },
+  { id: 'dns', label: 'flushdns 与 nslookup' },
+  { id: 'tracert', label: 'tracert：追踪路线' },
+  { id: 'sfc', label: 'sfc：修复系统文件' },
+  { id: 'dism', label: 'DISM：修复系统映像' },
+  { id: 'chkdsk', label: 'chkdsk：检查磁盘' },
+  { id: 'systeminfo', label: 'systeminfo：看系统信息' },
+  { id: 'cheatsheet', label: '命令小抄' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：命令其实只要三步',
+  meta: '约 11 分钟 · 只读命令为主',
+  steps: [
+    {
+      href: '#terminal',
+      title: '打开终端',
+      desc: '按 Win + X → 选「终端（管理员）」；普通查看用「终端」就够了',
+    },
+    {
+      href: '#cheatsheet',
+      title: '找到你要用的命令',
+      desc: '下文每个命令都标了作用、是否要管理员、看到什么算正常',
+    },
+    {
+      href: '#summary',
+      title: '复制粘贴，按回车，读结果',
+      desc: '在终端里右键即可粘贴；看不懂结果就搜关键词或截图保存下来',
+    },
+  ],
+  warn: {
+    label: '🚨 三条安全底线',
+    html: '不要输入别人发来的陌生命令，不要随便用 <span class="quick-danger">diskpart、format、chkdsk /f</span> 这类会改磁盘的命令；管理员窗口只在需要时打开。',
+  },
+};
+
+const commands = [
+  { name: 'ping', example: 'ping echoes.chat', what: '测试能不能连上某台服务器，看延迟和丢包。', admin: false },
+  { name: 'ipconfig', example: 'ipconfig /all', what: '查看本机 IP 地址、网关、DNS 服务器。', admin: false },
+  { name: 'ipconfig /flushdns', example: 'ipconfig /flushdns', what: '清空本机 DNS 缓存，解决网站打不开但能上网的问题。', admin: true },
+  { name: 'nslookup', example: 'nslookup echoes.chat', what: '查询域名解析到的 IP 地址，判断是网络问题还是 DNS 问题。', admin: false },
+  { name: 'tracert', example: 'tracert echoes.chat', what: '追踪数据包到目标要经过哪些路由，定位在哪一跳变慢或断掉。', admin: false },
+  { name: 'sfc /scannow', example: 'sfc /scannow', what: '扫描并修复损坏的 Windows 系统文件。', admin: true },
+  { name: 'DISM', example: 'DISM /Online /Cleanup-Image /RestoreHealth', what: '修复系统映像，常用在 sfc 修不好时。', admin: true },
+  { name: 'chkdsk', example: 'chkdsk C:', what: '检查磁盘是否有文件系统错误；加 /f 会修复，系统盘需重启。', admin: true },
+  { name: 'systeminfo', example: 'systeminfo', what: '查看 Windows 版本、内存、启动时间等系统信息。', admin: false },
+  { name: 'tasklist', example: 'tasklist', what: '列出当前正在运行的程序和进程，可配合任务管理器排查。', admin: false },
+];
+---
+
+<TutorialLayout category="commands" slug="beginner-commands" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    看到教程里写「按 <code>Win</code> + <code>R</code> 输入 <code>cmd</code>」就头大？其实命令行没有你想的那么神秘：它就是一块黑底白字的窗口，
+    你输入一句英文命令、按回车，电脑把结果告诉你。这篇只挑出<strong>日常最常用的 10 条命令</strong>，每条都说明用途、要不要管理员权限、看见什么算正常。
+  </p>
+  <p>不需要背。建议收藏本页，遇到问题再翻到对应命令，复制粘贴到终端里回车即可。</p>
+
+  <h2 id="terminal"><span class="sec-no">01</span>先认识终端：打开、粘贴、看懂结果</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>知道在哪里输入命令，以及怎么安全地复制粘贴。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>打开终端</strong>：按 <code>Win</code> + <code>X</code>，在菜单里点<span class="ui">终端</span>（普通权限）或<span class="ui">终端（管理员）</span>（遇到修改系统的命令时用）。也可以在开始菜单搜索框输入「终端」打开。</li>
+    <li><strong>输入命令</strong>：在黑框里输入或右键粘贴命令，按 <code>Enter</code> 回车执行。终端里 <code>Ctrl</code> + <code>V</code> 可能无效，请用右键→粘贴，或 <code>Ctrl</code> + <code>Shift</code> + <code>V</code>。</li>
+    <li><strong>读结果</strong>：结果会直接显示在下面；命令跑完后通常回到一行带路径的提示符（例如 <code>C:\Users\你的名字&gt;</code>），表示可以输入下一条了。</li>
+    <li><strong>复制结果</strong>：选中文字按回​​车或右键→复制；想保存下来提问，可以截图，或者把输出文本发出来（注意遮住真实姓名、IP、公司信息等隐私）。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/terminal-ping.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/terminal-ping.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 终端窗口，标签名 DSH_Demo，运行了 ping echoes.chat，显示 4 次回复、0% 丢失、最短 85ms 最长 106ms 平均 94ms，下方命令提示符路径已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>在 Windows 终端里运行 <code>ping echoes.chat</code> 的真实结果：4 次回复全部收到，平均延迟 94ms。底部本机路径已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 管理员终端和普通终端有什么区别？</p>
+    <p>
+      很多系统修复和磁盘命令必须用管理员窗口，否则会提示「需要提升权限」。管理员窗口打开时，Windows 会弹出「用户账户控制（UAC）」询问是否允许，
+      点<span class="ui">是</span>即可。但管理员窗口能做更危险的事，所以<strong>不要整段复制网上来路不明的命令</strong>再粘贴进去，尤其是带 <code>format</code>、<code>diskpart</code>、
+      <code>del /s</code>、<code>rmdir</code>、<code>chkdsk /f</code> 这类字眼的。
+    </p>
+  </div>
+
+  <h2 id="ping"><span class="sec-no">02</span>ping：网络到底通不通？</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>判断问题是「根本连不上」还是「太慢/丢包」。</span></p>
+  <p>在终端输入：</p>
+  <pre><code>ping echoes.chat</code></pre>
+  <p>电脑会向该域名对应的服务器发送 4 个探测包，并显示每次有没有回复、耗时多少。看懂结果：</p>
+  <ul>
+    <li><strong>4 个「来自 … 的回复」、丢失 0%</strong>：网络是通的，延迟一般几十毫秒，正常（如图 1）。</li>
+    <li><strong>「请求超时」或全部丢失</strong>：可能是断网、对方服务器禁 ping，或者域名解析失败，需要再往下排查。</li>
+    <li><strong>能上网但 ping 不通某个网站</strong>：也可能是该网站屏蔽了 ping，不代表网站坏了；先用浏览器打开试试。</li>
+  </ul>
+  <p>常用变体：<code>ping 192.168.1.1</code> 测试到家里路由器的连接；<code>ping echoes.chat -t</code> 会持续 ping，按 <code>Ctrl</code> + <code>C</code> 停止（新手验证完建议用默认的 4 次就够）。</p>
+
+  <h2 id="ipconfig"><span class="sec-no">03</span>ipconfig：看看自己电脑的「门牌号」</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>知道自己的 IP 和网关，路由器/公司排障时不再抓瞎。</span></p>
+  <pre><code>ipconfig
+ipconfig /all</code></pre>
+  <p><code>ipconfig</code> 显示精简信息，<code>ipconfig /all</code> 显示全部细节。重点看：</p>
+  <ul>
+    <li><strong>IPv4 地址</strong>：例如 <code>192.168.1.23</code>，就是这台电脑在你家局域网里的地址。</li>
+    <li><strong>默认网关</strong>：通常就是路由器地址（例如 <code>192.168.1.1</code>），ping 它可判断电脑到路由器通不通。</li>
+    <li><strong>DNS 服务器</strong>：把域名翻译成 IP 的服务器地址；如果网站打不开、但微信和 QQ 能上，多半和 DNS 有关。</li>
+    <li><strong>无线局域网适配器 WLAN</strong>：能看到当前连的 Wi-Fi 和 Wi-Fi 信号质量；有线用户看「以太网适配器」。</li>
+  </ul>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 不要把这些信息原样发到网上</p>
+    <p>公网 IP、MAC 地址、设备名、公司网关等信息可能暴露你的网络环境。给朋友/客服截图前，先遮住或打码。</p>
+  </div>
+
+  <h2 id="dns"><span class="sec-no">04</span>ipconfig /flushdns 与 nslookup：网站打不开的排查组合</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>分清是 DNS 解析问题，还是网站本身访问不了。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>先清 DNS 缓存</strong>：打开终端输入 <code>ipconfig /flushdns</code>，看到「已成功刷新 DNS 解析缓存」即可。它只是清掉电脑记错的旧域名记录，不会改任何设置，很安全。</li>
+    <li><strong>再查域名解析</strong>：输入 <code>nslookup echoes.chat</code>，正常会返回一组「名称 / 地址」，例如 <code>185.199.109.153</code>。</li>
+    <li><strong>怎么看</strong>：如果 nslookup 返回了 IP，但浏览器还是打不开，问题多半不在 DNS，而是网络拦截或网站本身；如果 nslookup 也查不到，DNS 可能没配好或被打断，可以换一个 DNS 再试（改 DNS 方法见「网络」分类的 Wi-Fi 排障一文）。</li>
+  </ol>
+
+  <h2 id="tracert"><span class="sec-no">05</span>tracert：追踪数据在路上经过了哪里</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>定位「哪一段路」变慢或断掉，方便给运营商/客服描述问题。</span></p>
+  <pre><code>tracert echoes.chat</code></pre>
+  <p><code>tracert</code> 会逐跳列出数据包经过的路由器以及每一跳的延迟，每一行前面的数字表示第几跳。新手看两点就够：</p>
+  <ul>
+    <li>最后一行到达目标地址，并且有时间显示，说明路由是通的；</li>
+    <li>某一跳开始出现连续的 <code>*</code> 或超时、延迟突然飙升，说明问题大概率出在那一段之后。</li>
+  </ul>
+  <p>这个命令需要等几十秒，中途不要关窗口；偶尔某一跳显示 <code>*</code> 是正常现象，不一定代表故障。</p>
+
+  <h2 id="sfc"><span class="sec-no">06</span>sfc /scannow：修复受损的系统文件</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>电脑出现莫名报错、开始菜单或设置打不开时，用系统自带工具修复文件。</span></p>
+  <ol class="tutorial-steps">
+    <li>打开<span class="ui">终端（管理员）</span>（开始菜单搜「终端」→ 右键 → 以管理员身份运行）。</li>
+    <li>输入 <code>sfc /scannow</code> 回车。</li>
+    <li>等待进度条走到 100%，通常需要 3–10 分钟，期间不要关机。</li>
+    <li>看最后一行结果：出现「未找到任何完整性冲突」表示系统文件正常；出现「已成功修复它们」通常重启后生效。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 它安全吗？</p>
+    <p><code>sfc /scannow</code> 只检查并替换损坏的 Windows 系统文件，不会动你的个人文件，也不会卸载软件，可以放心运行。</p>
+  </div>
+
+  <h2 id="dism"><span class="sec-no">07</span>DISM：当 sfc 修不好时的下一招</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>修复 Windows 用来修复自身的「系统映像」。</span></p>
+  <p>在<span class="ui">终端（管理员）</span>中依次输入：</p>
+  <pre><code>DISM /Online /Cleanup-Image /CheckHealth
+DISM /Online /Cleanup-Image /ScanHealth
+DISM /Online /Cleanup-Image /RestoreHealth</code></pre>
+  <p>三条命令分别是：快速检查有没有损坏标记、完整扫描、联网修复。修复可能需要 10–20 分钟并下载文件，显示「操作成功完成」即可；如果修复成功了，建议再运行一次 <code>sfc /scannow</code>。注意：部分中文系统里 DISM 的提示是中文，但命令本身要用英文/大写参数并保留空格。</p>
+
+  <h2 id="chkdsk"><span class="sec-no">08</span>chkdsk：检查磁盘错误（慎用 /f）</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>了解何时检查磁盘；知道 /f 参数的风险和重启行为。</span></p>
+  <pre><code>chkdsk C:</code></pre>
+  <p>不加参数的 <code>chkdsk C:</code> 只是只读检查，不会修改磁盘，比较安全；看到「文件系统没有问题」即可。加参数 <code>chkdsk C: /f</code> 会尝试修复错误：如果检查的是系统盘，Windows 会提示「计划在下一次重启时检查」，你确认后下次开机会进入蓝屏式的扫描界面，可能耗时较久。除非确实怀疑磁盘错误（例如异常掉电、蓝屏、文件损坏）或按教程步骤操作，否则新手不要随意运行 <code>chkdsk /f</code>。遇到磁盘读写出错，先保存重要数据。</p>
+
+  <h2 id="systeminfo"><span class="sec-no">09</span>systeminfo 与 tasklist：查配置、查进程</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>快速查到 Windows 版本、内存和启动时间，并会用命令行看进程。</span></p>
+  <pre><code>systeminfo</code></pre>
+  <p><code>systeminfo</code> 会列出系统名称、版本、安装日期、物理内存总量、上次开机时间等信息，等几秒输出完就好。看进程可以用：</p>
+  <pre><code>tasklist
+tasklist | findstr chrome</code></pre>
+  <p>第二行只筛选名称里带 <code>chrome</code> 的进程。若某个程序卡死无响应，优先在任务管理器里结束；不建议新手凭记忆使用 <code>taskkill</code> 强杀系统进程。</p>
+
+  <h2 id="cheatsheet"><span class="sec-no">10</span>10 条常用命令小抄</h2>
+  <table>
+    <thead>
+      <tr><th>命令</th><th>作用</th><th>需要管理员？</th></tr>
+    </thead>
+    <tbody>
+      {commands.map((c) => (
+        <tr>
+          <td><code>{c.example}</code></td>
+          <td>{c.what}</td>
+          <td>{c.admin ? '是' : '否'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>提示：命令不区分大小写，但参数（例如 <code>/flushdns</code>、<code>/all</code>）要拼写正确；路径或参数之间要有空格。</p>
+
+  <h2 id="faq"><span class="sec-no">11</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>提示「不是内部或外部命令」怎么办？</summary>
+      <p>通常是命令拼错了，或者漏了空格。检查拼写；如果是在 PowerShell 里运行老命令也可换成「命令提示符」窗口。某些命令在普通权限下会报「拒绝访问」，这时才需要以管理员身份打开终端。</p>
+    </details>
+    <details>
+      <summary>在终端里粘贴没有反应？</summary>
+      <p>鼠标右键粘贴，或者按 <code>Ctrl</code> + <code>Shift</code> + <code>V</code>；<code>Ctrl</code> + <code>V</code> 在部分终端里是普通文本输入快捷键，不会粘贴剪贴板。</p>
+    </details>
+    <details>
+      <summary>这些命令会删我的文件吗？</summary>
+      <p>本文列出的命令都是查看或修复用途，其中 <code>ipconfig /flushdns</code>、<code>sfc /scannow</code>、<code>DISM</code> 不会删除你的个人文件；<code>chkdsk</code> 不加 <code>/f</code> 只读、加 <code>/f</code> 会修复磁盘错误，但不要随意使用，且修复前应确保重要文件已有备份。</p>
+    </details>
+    <details>
+      <summary>运行 sfc 后提示「无法执行操作」或进度卡住？</summary>
+      <p>确认是用管理员身份打开终端；关闭正在进行的系统更新后重试。如果还是失败，先运行 <code>DISM /Online /Cleanup-Image /RestoreHealth</code> 修复系统映像，再执行 sfc。</p>
+    </details>
+    <details>
+      <summary>DISM 修复时提示找不到源文件或下载失败？</summary>
+      <p>RestoreHealth 需要联网从 Windows 更新下载修复文件。检查网络后重试；若电脑是公司统一管理或精简版系统，建议让管理员协助。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">12</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>终端就是黑底白字的命令行窗口：输入命令、回车、看结果；右键粘贴。</li>
+    <li>网络排查先 <code>ping</code>，再看 <code>ipconfig /all</code>、<code>nslookup</code>，必要时 <code>ipconfig /flushdns</code>。</li>
+    <li>系统文件报错用 <code>sfc /scannow</code>，修不好再用 <code>DISM /Online /Cleanup-Image /RestoreHealth</code>（管理员）。</li>
+    <li><code>chkdsk C: /f</code> 会修改磁盘并可能要求重启，新手非必要不用。</li>
+    <li>陌生命令不要复制执行；截图分享前遮住 IP、设备名等隐私。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>图 1 来自撰写时的真实 Windows 终端，演示机的命令行路径已打码；命令输出会因网络环境、Windows 版本不同而略有差异。</p>
+  </div>
+</TutorialLayout>

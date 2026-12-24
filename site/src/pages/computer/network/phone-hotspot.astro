@@ -1,0 +1,253 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'what', label: '先分清两个方向' },
+  { id: 'pc-hotspot', label: '电脑开热点给手机' },
+  { id: 'pc-check', label: '手机连不上怎么办' },
+  { id: 'phone-hotspot', label: '手机开热点给电脑' },
+  { id: 'usb', label: 'USB 共享网络' },
+  { id: 'safe', label: '安全与流量提醒' },
+  { id: 'verify', label: '确认与排查' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：两个方向别搞反',
+  meta: '约 10 分钟 · 先确认哪台上网、哪台缺网',
+  steps: [
+    {
+      href: '#phone-hotspot',
+      title: '手机给电脑供网',
+      desc: '手机打开「个人热点/Wi‑Fi 热点」并设密码，电脑在 Wi‑Fi 列表里连接',
+    },
+    {
+      href: '#pc-hotspot',
+      title: '电脑给手机供网',
+      desc: '设置 → 网络和 Internet → 移动热点 → 打开开关，手机连电脑的热点',
+    },
+    {
+      href: '#verify',
+      title: '连上后打不开网页先查这两处',
+      desc: '手机看移动数据是否可用；电脑看「共享我的以下 Internet 连接」选对网卡',
+    },
+  ],
+  warn: {
+    label: '⚠️ 注意流量和耗电',
+    html: '手机热点走的是<strong>移动数据</strong>，可能很快耗完套餐；电脑开热点也会更耗电。用完就关，陌生设备不要给密码。',
+  },
+};
+---
+
+<TutorialLayout category="network" slug="phone-hotspot" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    家里宽带断了，想让电脑临时上网；或者有 Wi‑Fi 但手机没流量，想让手机蹭电脑的网络。
+    这两种情况方向正好相反：一个是<strong>手机开热点</strong>，一个是<strong>电脑开移动热点</strong>。先分清方向再动手。
+  </p>
+  <p>
+    这篇教程分别演示两种方式在 Windows 11 和手机上的开关位置，并说明连不上、能连上但打不开网页时怎么排查。
+    大约 10 分钟，不需要安装第三方软件。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>先分清两个方向</h2>
+  <div class="tut-table-wrap">
+    <table class="tut-table">
+      <thead>
+        <tr>
+          <th>你的情况</th>
+          <th>用哪种方式</th>
+          <th>谁开热点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>宽带有 Wi‑Fi，手机没流量/想省流量</td>
+          <td><strong>电脑开移动热点</strong></td>
+          <td>电脑共享自己的 Wi‑Fi/网线网络</td>
+        </tr>
+        <tr>
+          <td>没有 Wi‑Fi 或宽带断了，电脑要上网</td>
+          <td><strong>手机开个人热点</strong></td>
+          <td>手机共享自己的流量</td>
+        </tr>
+        <tr>
+          <td>电脑没有无线网卡或信号很差，手机有流量</td>
+          <td><strong>手机 USB 共享网络</strong>（见第 05 节）</td>
+          <td>手机通过数据线共享</td>
+        </tr>
+        <tr>
+          <td>台式机有网线，手机想上网</td>
+          <td>电脑开移动热点（或路由器 Wi‑Fi）</td>
+          <td>电脑</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先看一个判断</p>
+    <p>问自己「哪台设备缺网络？」<strong>缺网的那台去连，有网的那台去开热点。</strong>弄反了会两边都找不到对方的网络。</p>
+  </div>
+
+  <h2 id="pc-hotspot"><span class="sec-no">02</span>电脑开热点给手机用（Windows 移动热点）</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>打开 Windows 自带「移动热点」，让手机可以连接电脑共享的网络。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win</code> + <code>I</code> 打开「设置」，点左侧 <span class="ui">网络和 Internet</span>。</li>
+    <li>找到并点 <span class="ui">移动热点</span>，进入图 1 的页面。</li>
+    <li>在「共享我的以下 Internet 连接」里选电脑当前上网用的来源（一般是 <span class="ui">WLAN</span>，插网线时可能是「以太网」）。</li>
+    <li>在「分享到」里选 <span class="ui">WLAN</span>（让手机通过 Wi‑Fi 连上来）。</li>
+    <li>把页面最上方的 <span class="ui">移动热点</span> 开关点成 <span class="ui">开</span>。</li>
+    <li>在手机 Wi‑Fi 列表里找到电脑热点的名称，输入密码即可连接。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/mobile-hotspot.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/mobile-hotspot.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置里的「网络和 Internet > 移动热点」页面，显示移动热点开关、共享我的以下 Internet 连接 WLAN、分享到 WLAN 和已展开的属性区域。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>Windows 11 的「移动热点」页面。演示机当前开关为「关」，属性里的热点名称、密码和二维码已打码；你的热点名称和密码会由系统随机生成，可点「编辑」修改。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 热点名称和密码在哪里看、怎么改</p>
+    <p>展开图 1 下方的 <span class="ui">属性</span> → <span class="ui">编辑</span>，可以填写更容易记的「网络名称」和更强的「网络密码」；保存后再让手机连接。演示机这里显示的名称、密码和二维码属于个人隐私，已打码处理。</p>
+  </div>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 开关是灰的 / 打不开移动热点？</p>
+    <p>移动热点依赖电脑的无线网卡和驱动。有些台式机没有无线网卡，或旧网卡驱动不支持此功能，这里的开关会不可用。可以改用手机开热点给电脑；或者检查无线网卡驱动（设备管理器），但不要随意下载第三方驱动工具。</p>
+  </div>
+  <ul>
+    <li><strong>来源要选对</strong>：电脑用网线上网就选「以太网」；用 Wi‑Fi 上网就选对应「WLAN」，选错来源手机即使连上也没有网。</li>
+    <li><strong>频段</strong>：属性里可改 2.4GHz 或 5GHz；旧手机可能只支持 2.4GHz，连不上时换成 2.4GHz 再试。</li>
+    <li><strong>省电</strong>：用完把移动热点开关关掉，否则电脑耗电会明显增加。</li>
+  </ul>
+
+  <h2 id="pc-check"><span class="sec-no">03</span>手机连不上电脑热点怎么办</h2>
+  <ol class="tutorial-steps">
+    <li>确认电脑页面最上方开关已经是 <span class="ui">开</span>，且 <span class="ui">分享到</span> 为 <span class="ui">WLAN</span>。</li>
+    <li>在手机 Wi‑Fi 列表里刷新，找电脑的热点名称（名称可在电脑的「属性 → 编辑」里查看，不含隐藏字符）。</li>
+    <li>密码区分大小写，建议点电脑端的「编辑」重新设一个简单好输的强密码（至少 8 位、字母数字混合）。</li>
+    <li>如果手机显示「已连接，但无法访问互联网」：回电脑检查「共享我的以下 Internet 连接」是否选成正在上网的来源；临时把电脑热点关掉再开一次。</li>
+    <li>仍然不行：确认电脑自己此刻能正常打开网页；手机可先「忘记此网络」再重新输入密码。</li>
+  </ol>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 公共场合慎开热点</p>
+    <p>在咖啡厅、车站等公共场所长时间开着热点，等于把电脑网络分享给附近设备。不使用时<strong>立刻关闭</strong>，不要把密码告诉陌生人；不要把热点名称设成能暴露个人信息的文字。</p>
+  </div>
+
+  <h2 id="phone-hotspot"><span class="sec-no">04</span>手机开热点给电脑用（电脑连手机）</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>用手机的个人热点让 Windows 11 电脑临时联网。</span></p>
+  <p>不同手机菜单名称略有不同，套路都一样：在手机设置里打开热点 → 设置名称和密码 → 电脑在 Wi‑Fi 列表里连它。</p>
+  <div class="tut-table-wrap">
+    <table class="tut-table">
+      <thead>
+        <tr>
+          <th>手机</th>
+          <th>在哪里打开</th>
+          <th>常见名称</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>iPhone</td>
+          <td>设置 → 个人热点 → 打开「允许其他人加入」</td>
+          <td>个人热点</td>
+        </tr>
+        <tr>
+          <td>安卓手机（华为/小米/OPPO/vivo 等）</td>
+          <td>设置 → 网络和互联网/更多连接 → 热点和网络共享/个人热点</td>
+          <td>个人热点 / 移动热点 / Wi‑Fi 热点</td>
+        </tr>
+        <tr>
+          <td>Windows 手机/其他</td>
+          <td>设置里搜索「热点」</td>
+          <td>移动热点</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="tutorial-steps">
+    <li>在手机上打开移动数据（确认能上网），再打开个人热点开关。</li>
+    <li>进入热点设置，查看或修改热点名称和密码；iPhone 可在「个人热点」页面看到「Wi‑Fi 密码」，安卓通常点进「Wi‑Fi 热点」后可见密码。</li>
+    <li>在电脑右下角点网络/Wi‑Fi 图标，找到手机热点名称，点连接并输入密码。</li>
+    <li>连上后随便打开一个网页确认能上网；用完后手机关闭热点，电脑会回到原来的 Wi‑Fi。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 找不到手机热点？</p>
+    <p>iPhone 可打开「最大兼容性」开关（较新系统在热点设置里）；安卓可把热点频段从 5GHz 改为 2.4GHz。两台设备靠近一些，确认手机热点处于开启状态，再刷新电脑的 Wi‑Fi 列表。</p>
+  </div>
+
+  <h2 id="usb"><span class="sec-no">05</span>USB 共享网络（更稳、不靠无线）</h2>
+  <p>如果电脑无线网卡坏了、Wi‑Fi 信号弱，或者担心热点耗电，可以用数据线让手机共享网络，这种方式一般更稳定。</p>
+  <ol class="tutorial-steps">
+    <li>iPhone：用数据线把手机接到电脑，在手机「个人热点」里打开「允许其他人加入」；首次连接时 iPhone 可能询问是否信任此电脑，点「信任」并输入锁屏密码。</li>
+    <li>安卓：用数据线连接电脑，在手机「热点和网络共享」里打开 <span class="ui">USB 网络共享</span>（部分手机叫「USB 共享网络」）；手机通知栏出现网络共享提示即为开启。</li>
+    <li>电脑右下角应出现新的有线网络连接，打开网页确认能否上网；Windows 通常会自动识别，不需要额外安装驱动（个别机型需手机助手，可跳过）。</li>
+    <li>用完后在手机上关闭 USB 网络共享，再拔数据线。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ USB 共享仍使用手机流量</p>
+    <p>USB 共享只是把连接方式从 Wi‑Fi 换成数据线，走的仍是手机套餐流量；屏幕上的网页流量一样计费，请留意运营商套餐。</p>
+  </div>
+
+  <h2 id="safe"><span class="sec-no">06</span>安全与流量提醒</h2>
+  <ul>
+    <li><strong>流量</strong>：手机热点/USB 共享消耗的是手机移动数据；看视频、Windows 更新、游戏下载很费流量，临时用时尽量关闭 Windows 更新和网盘同步。</li>
+    <li><strong>耗电与发热</strong>：开热点时手机和电脑都会更费电、发热；插上电源再长时间使用。</li>
+    <li><strong>密码</strong>：热点不要用 12345678 或生日作为密码；不用时关闭热点。不要把热点密码发到公开群或贴在屏幕旁。</li>
+    <li><strong>公共网络</strong>：酒店、商场 Wi‑Fi 或他人热点可能不安全，不要在上面登录网银或输入重要密码；涉及支付尽量用自己的手机流量或家庭网络。</li>
+    <li><strong>数据传输</strong>：iPhone 用 USB 连接时如果点了「信任」，只连自己信任的电脑；公共电脑上不要点信任。</li>
+  </ul>
+
+  <h2 id="verify"><span class="sec-no">07</span>确认与排查</h2>
+  <ol class="tutorial-steps">
+    <li>连接成功后，在电脑/手机浏览器打开任意网页，能正常加载即表示网络通畅。</li>
+    <li>手机开热点给电脑：在手机状态栏查看热点/网络共享图标；在电脑「设置 → 网络和 Internet」确认当前连接的 Wi‑Fi 名称是手机热点。</li>
+    <li>电脑开移动热点给手机：在电脑「移动热点」页面确认开关为「开」；手机连接后可打开「设置 → WLAN」查看当前连着的热点名称。</li>
+    <li>能连但上不了网：先确认提供网络的一端自己能打开网页；再检查电脑移动热点的「共享我的以下 Internet 连接」来源；最后尝试关闭热点重开、或切换手机 2.4GHz/5GHz 频段。</li>
+    <li>如果电脑右下角 Wi‑Fi 图标变成地球或「无 Internet」，先打开系统自带的「获取帮助」或「疑难解答」，不要急着装第三方修复工具。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>为什么我的设置里找不到「移动热点」？</summary>
+      <p>先确认点的是「设置 → 网络和 Internet」并向下滚动；如果确实没有，可能是这台电脑没有无线网卡（常见于台式机），或系统版本/驱动不支持。此时请改用手机开热点给电脑，或手机 USB 共享网络。</p>
+    </details>
+    <details>
+      <summary>电脑开着移动热点，还能同时连家里 Wi‑Fi 吗？</summary>
+      <p>可以。电脑连着 Wi‑Fi 时，可把这路 Wi‑Fi 共享给手机；在「共享我的以下 Internet 连接」里选择当前 Wi‑Fi（WLAN）即可。若电脑插了网线又连了 Wi‑Fi，要选真正提供上网的那个来源。</p>
+    </details>
+    <details>
+      <summary>手机开热点后，电脑能上网但速度很慢？</summary>
+      <p>先看手机信号格数和剩余的移动数据；把手机放在电脑旁边，关闭手机省电模式，并让电脑远离其他 Wi‑Fi 干扰；如用 USB 共享通常更稳定。还要确认电脑没有在后台下载 Windows 更新。</p>
+    </details>
+    <details>
+      <summary>电脑能搜到手机热点，输入密码却说密码错误？</summary>
+      <p>密码区分大小写，检查是否误开了大写锁定或输入法全角；iPhone 可在「个人热点」界面长按密码区域复制确认；安卓可在热点设置里点「显示密码」核对。仍然不行就改一个新密码后重新连接。</p>
+    </details>
+    <details>
+      <summary>手机热点名称在哪里改？改完电脑找不到怎么办？</summary>
+      <p>iPhone：设置 → 通用 → 关于本机 → 名称（热点名称默认跟随设备名）。安卓：热点设置里的「热点名称/网络名称」。改名后电脑需要刷新 Wi‑Fi 列表重新搜索。</p>
+    </details>
+    <details>
+      <summary>公共 Wi‑Fi 和手机热点哪个更省流量？</summary>
+      <p>连接公共 Wi‑Fi 一般不走手机流量，但安全性较差；用手机热点走的是你自己的流量，更安全但可能消耗套餐。看视频、下载大文件建议连家里或可信 Wi‑Fi；登录银行、支付时优先用自己的手机流量。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>手机要上网、电脑有网/有宽带 → 电脑开「移动热点」；电脑要上网、手机有流量 → 手机开「个人热点」；</li>
+    <li>Windows 移动热点：设置 → 网络和 Internet → 移动热点 → 选共享来源和「分享到 WLAN」→ 打开开关；</li>
+    <li>热点名称和密码在「属性 → 编辑」里修改；不同电脑可选的频段（2.4GHz/5GHz）不同；</li>
+    <li>连上打不开网页：检查共享来源、手机移动数据、流量套餐，关掉再开一次；</li>
+    <li>电脑无线网卡不好用可改用手机 USB 共享网络；热点用完及时关闭，注意流量、耗电与隐私；</li>
+    <li>公共 Wi‑Fi 不要登录网银或输入重要密码，支付操作尽量使用自己的手机流量。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11「移动热点」设置页面，演示机账户信息以及热点名称、密码、二维码均已打码；开关状态、网络名称、密码和可用选项会因电脑和系统版本不同而变化。</p>
+  </div>
+</TutorialLayout>

@@ -1,0 +1,189 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'when', label: '什么时候用它' },
+  { id: 'open', label: '打开任务管理器' },
+  { id: 'read', label: '看懂 CPU 和内存' },
+  { id: 'end', label: '结束卡住的程序' },
+  { id: 'frozen', label: '整个屏幕都卡死了' },
+  { id: 'tabs', label: '其他常用标签页' },
+  { id: 'verify', label: '确认恢复正常' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：先找到卡住的程序',
+  meta: '约 10 分钟 · 结束前先看清名字',
+  steps: [
+    {
+      href: '#open',
+      title: '打开任务管理器',
+      desc: '按 Ctrl + Shift + Esc；也可以在任务栏空白处右键 → 任务管理器',
+    },
+    {
+      href: '#read',
+      title: '看哪个程序在狂占资源',
+      desc: '点「CPU」或「内存」表头可以排序；数字越大、颜色越深，占得越多',
+    },
+    {
+      href: '#end',
+      title: '结束卡住的程序',
+      desc: '选中卡住的那一行 → 点右上角「结束任务」→ 再确认一次',
+    },
+  ],
+  warn: {
+    label: '⚠️ 别乱点「结束任务」',
+    html: '不要结束 <span class="quick-danger">Windows 资源管理器、系统、Microsoft Defender</span> 或你根本不认识的进程；不确定时先保存能保存的东西，然后正常重启电脑。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="task-manager" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    电脑突然转圈、网页点不动、软件显示「未响应」？先别直接拔电源。Windows 自带的任务管理器能看到
+    <strong>到底是谁在占 CPU、内存和磁盘</strong>，还能只关掉卡住的那个程序，不用重启整台电脑。
+  </p>
+  <p>
+    这篇教程用真实的任务管理器界面演示，大约 10 分钟。演示机上的进程名称已经打码，你看到的会是自己电脑上正在运行的程序。
+  </p>
+
+  <h2 id="when"><span class="sec-no">01</span>什么时候该打开任务管理器</h2>
+  <ul>
+    <li><strong>某个软件卡住、显示「未响应」</strong>：只想关掉它，不想重启电脑；</li>
+    <li><strong>电脑风扇突然狂转、变慢、变烫</strong>：想知道是哪个程序在后台狂吃 CPU；</li>
+    <li><strong>开机后一堆软件自动弹出</strong>：去「启动应用」里关掉不需要的自启；</li>
+    <li><strong>想知道电脑内存够不够用</strong>：看「性能」里的内存曲线和占用比例；</li>
+    <li><strong>程序在后台偷偷占网速/流量</strong>：看「进程」里的网络列和「应用历史记录」。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先记住一个原则</p>
+    <p>任务管理器像「体检报告」，不是「优化神器」。<strong>看懂了再动手</strong>，不认识的东西不要结束，更不要在进程页里随便删文件。</p>
+  </div>
+
+  <h2 id="open"><span class="sec-no">02</span>打开任务管理器</h2>
+  <ol class="tutorial-steps">
+    <li><strong>最快的方法</strong>：同时按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code>，任务管理器会直接打开。</li>
+    <li>也可以按 <code>Ctrl</code> + <code>Alt</code> + <code>Delete</code>，在出现的蓝屏选项里点 <span class="ui">任务管理器</span>。</li>
+    <li>或者在任务栏空白处点<strong>鼠标右键</strong>，选择 <span class="ui">任务管理器</span>。</li>
+    <li>打开后默认就在 <span class="ui">进程</span> 页；如果没有，点左侧最上面那个「几条横线」的图标。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/task-manager.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/task-manager.png" width="1400" height="773" loading="eager" decoding="async" alt="Windows 11 任务管理器的「进程」页面：左侧是导航图标，中间是进程列表和 CPU、内存、磁盘、网络占用列，顶部有搜索框和运行新任务、结束任务按钮，进程名称已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>任务管理器的「进程」页面。左边是各标签页图标，中间是进程列表；演示机的进程名称已打码，占用数字和按钮保持可见。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <p>这一页分成几块：</p>
+  <ul>
+    <li><strong>最上面</strong>：搜索框（找具体程序）、<span class="ui">运行新任务</span>、<span class="ui">结束任务</span>。</li>
+    <li><strong>表格列</strong>：名称、状态、CPU、内存、磁盘、网络。CPU 那一列的表头显示的是总占用（演示机截图中是 17%），内存是 84%。</li>
+    <li><strong>左侧竖排图标</strong>：从上到下分别是进程、性能、应用历史记录、启动应用、用户、详细信息、服务。</li>
+  </ul>
+
+  <h2 id="read"><span class="sec-no">03</span>看懂 CPU 和内存占用</h2>
+  <ol class="tutorial-steps">
+    <li>看 <span class="ui">CPU</span> 和 <span class="ui">内存</span> 两列：数字是百分比或具体容量，<strong>数值越大、底色越深，说明占用越高</strong>。</li>
+    <li>点一下 <span class="ui">CPU</span> 或 <span class="ui">内存</span> 表头，可以按占用从高到低排序；表头旁边出现向下的箭头就表示「从大到小」。</li>
+    <li>找「持续占很高」的程序：偶尔跳一下到 30% 很正常；一直 80%、90% 且电脑明显变卡，才是需要关注的。</li>
+    <li>看 <span class="ui">状态</span> 列：如果某个程序后面写着 <span class="ui">未响应</span>，它就是卡住的那个。</li>
+    <li>再看 <span class="ui">磁盘</span> 和 <span class="ui">网络</span>：如果磁盘长时间 100%，可能是系统更新、杀毒扫描或网盘同步在跑，先等几分钟看会不会自己降下来。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 占用多少算正常？</p>
+    <p>没有固定答案。内存 8GB 的电脑开几个网页就可能到 80% 以上；游戏、剪辑软件占满 CPU 也很常见。<strong>电脑不卡、能正常用</strong>就不用管；卡了才来找「谁占得最多」。</p>
+  </div>
+
+  <h2 id="end"><span class="sec-no">04</span>结束卡住的程序</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>只关掉卡住的那个程序，让电脑恢复可操作。</span></p>
+  <ol class="tutorial-steps">
+    <li>在进程列表里找到卡住的软件，点一下它的名字（整行变蓝表示选中）。</li>
+    <li>点右上角的 <span class="ui">结束任务</span>，或者直接右键那一行 → <span class="ui">结束任务</span>。</li>
+    <li>弹出确认框时点 <span class="ui">结束进程</span>。这个程序里<strong>没保存的内容可能会丢失</strong>，但其他软件不受影响。</li>
+    <li>关掉后如果程序图标还在任务栏，过几秒它会消失；需要的话重新打开软件即可。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 这些进程不要随便结束</p>
+    <ul>
+      <li><strong>Windows 资源管理器</strong>：结束它桌面图标、任务栏会暂时消失（可以按下方方法恢复），但正在复制的文件可能中断；</li>
+      <li><strong>系统、系统中断、Microsoft Defender Antimalware、驱动相关进程</strong>：结束可能导致蓝屏、没网、没声音或安全防护关闭；</li>
+      <li><strong>你完全不认识、又没在占据大量资源的进程</strong>：它不是当前卡顿的原因，别动。</li>
+    </ul>
+  </div>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 如果桌面突然没了</p>
+    <p>不小心结束了「Windows 资源管理器」，屏幕可能只剩壁纸、没有图标和任务栏。别重启：在任务管理器顶部点 <span class="ui">运行新任务</span>，输入 <code>explorer.exe</code>，回车，桌面就会回来。</p>
+  </div>
+
+  <h2 id="frozen"><span class="sec-no">05</span>整个屏幕都卡死了怎么办</h2>
+  <p>如果连鼠标都动不了、按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 也打不开任务管理器，可以按顺序尝试：</p>
+  <ol class="tutorial-steps">
+    <li>等 1–2 分钟：有些磁盘占用或系统更新只是一阵子，等它缓过来。</li>
+    <li>按一下 <code>Caps Lock</code> 或 <code>Num Lock</code>，看键盘指示灯会不会变；如果会变，说明系统还活着，可以再等一会儿或尝试 <code>Ctrl</code> + <code>Alt</code> + <code>Delete</code>。</li>
+    <li>实在没反应：<strong>长按电源键 5–10 秒</strong>强制关机，等 30 秒再按电源键开机。</li>
+    <li>强行关机会丢失没保存的文件，偶尔一次问题不大；如果经常需要这样，记下是哪个程序在卡的时候占满了内存或磁盘，再针对处理。</li>
+  </ol>
+
+  <h2 id="tabs"><span class="sec-no">06</span>其他常用标签页</h2>
+  <ul>
+    <li><strong>性能</strong>：左侧第二个图标。看 CPU、内存、磁盘、GPU 的使用率曲线；内存看「已使用/可用」；不用改任何东西，纯查看。</li>
+    <li><strong>启动应用</strong>：左侧像「仪表盘」的图标。列出开机自动启动的程序和「启动影响」评级，可以把不需要的设为「禁用」——和设置里的「启动」页效果一样。</li>
+    <li><strong>应用历史记录</strong>：看过去一周各应用用了多少 CPU 时间和网络流量，用来找出「哪个软件偷偷跑流量」。</li>
+    <li><strong>服务/详细信息</strong>：新手先不要改，误停服务会导致没网、没声音或系统功能异常。</li>
+  </ul>
+
+  <h2 id="verify"><span class="sec-no">07</span>确认恢复正常</h2>
+  <ol class="tutorial-steps">
+    <li>回到任务管理器「进程」页，刚才卡住的程序已经消失，别的软件还能正常切换。</li>
+    <li>重新打开那个软件，看看是不是又卡住：偶尔一次可以理解；每次打开都这样，可能是软件版本或电脑配置不够，考虑更新或卸载它。</li>
+    <li>如果整体还是卡，按 <code>重启</code>（开始菜单 → 电源 → 重启）而不是每次强制关机。</li>
+    <li>重启后观察「启动应用」里有没有不需要的程序，把它们关掉，能从源头减少开机后的卡顿。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>内存占用 80% 多，是不是电脑坏了？</summary>
+      <p>不一定。Windows 会拿闲置内存做缓存，开浏览器、微信、音乐软件后占一大半很常见。只要不卡、不提示内存不足，就无需处理。如果经常 95% 以上且电脑开始转圈，才需要关掉一些常驻软件或加内存。</p>
+    </details>
+    <details>
+      <summary>结束任务和卸载软件有什么区别？</summary>
+      <p>结束任务只是这次把它关掉，下次打开或重启后它还会回来；卸载才是正式删除软件。要卸载请到「设置 → 应用 → 安装的应用」走卸载向导。</p>
+    </details>
+    <details>
+      <summary>可以结束杀毒软件或 Microsoft Defender 吗？</summary>
+      <p>不建议。结束安全软件会让电脑暂时裸奔，而且大多数会自己重新启动。如果它导致卡顿，可以让它扫描完，或把常用文件夹加入排除项（在安全中心里设置），不要强行结束进程。</p>
+    </details>
+    <details>
+      <summary>CPU 占用 100% 是不是中毒了？</summary>
+      <p>不一定：系统更新、杀毒扫描、索引、编译或大型游戏都可能吃满 CPU。看是谁在占：如果是你认识的程序，等它做完；如果是奇怪名字、没打开过、一直吃满，先结束它并做一次安全扫描。</p>
+    </details>
+    <details>
+      <summary>任务管理器里出现很多同名进程，能结束吗？</summary>
+      <p>浏览器、聊天软件会把每个标签页或功能拆成很多子进程，这是正常的。看总的程序名那一行，点左侧的小箭头可以展开子项。要关就结束整个主程序，别只结束其中一个小进程。</p>
+    </details>
+    <details>
+      <summary>任务管理器打开很慢或打不开？</summary>
+      <p>先等几秒；如果还是打不开，可以按 <code>Ctrl</code> + <code>Alt</code> + <code>Delete</code> 从蓝屏菜单进入，或者直接重启电脑。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>打开任务管理器：<code>Ctrl</code> + <code>Shift</code> + <code>Esc</code>，或任务栏右键；</li>
+    <li>看 CPU / 内存 / 磁盘 / 网络哪个占得高，点表头可按从大到小排序；</li>
+    <li>状态显示「未响应」的程序，选中后点「结束任务」；</li>
+    <li>不要结束系统进程、驱动、Defender 和不认识的东西；</li>
+    <li>误关「Windows 资源管理器」：任务管理器 → 运行新任务 → <code>explorer.exe</code>；</li>
+    <li>整个电脑都卡死时，长按电源键 5–10 秒强制关机再开。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11 任务管理器界面，演示机的进程名称已打码，CPU、内存占用数字会随时间变化。你的界面会显示自己电脑上的程序名，按钮位置可能因版本略有不同。</p>
+  </div>
+</TutorialLayout>

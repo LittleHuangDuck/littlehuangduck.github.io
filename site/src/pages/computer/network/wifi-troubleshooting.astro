@@ -1,0 +1,207 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'mindset', label: '先记住 3 件事' },
+  { id: 'status', label: '第一步：看网络状态' },
+  { id: 'connect', label: '第二步：连不上 Wi-Fi' },
+  { id: 'no-internet', label: '第三步：连上却上不了网' },
+  { id: 'slow', label: '第四步：慢、卡、掉线' },
+  { id: 'safe', label: '公共 Wi-Fi 安全' },
+  { id: 'verify', label: '确认修好了' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：Wi-Fi 出问题按这个顺序查',
+  meta: '约 10 分钟 · 先软后硬',
+  steps: [
+    {
+      href: '#status',
+      title: '先看图标和状态页',
+      desc: '设置 → 网络和 Internet，看 WLAN 是开是关、有没有连接、报什么错',
+    },
+    {
+      href: '#connect',
+      title: '连不上就一步步重来',
+      desc: '关 WLAN 再开 → 忘记网络重连 → 重启路由器 → 查密码和飞行模式',
+    },
+    {
+      href: '#no-internet',
+      title: '连上了但打不开网页',
+      desc: '清 DNS 缓存（ipconfig /flushdns）→ 换 DNS → 重启路由器和电脑',
+    },
+  ],
+  warn: {
+    label: '⚠️ 先别做这两件事',
+    html: '不要在陌生页面随便下载 <span class="quick-danger">「Wi-Fi 万能钥匙」或「驱动大师」</span>；不要把家里的 <span class="quick-danger">Wi-Fi 密码、身份证照片或验证码</span> 发给任何自称客服的人。',
+  },
+};
+---
+
+<TutorialLayout category="network" slug="wifi-troubleshooting" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    家里 Wi-Fi 突然连不上、能连上却打不开网页、看视频一卡一卡——别急着重装系统，也先别买新路由器。绝大多数问题按顺序查几步就能自己解决。
+    这篇教程用 Windows 11 真实设置界面，带新手从「看状态」到「改 DNS」一步步排查。
+  </p>
+  <p>全程大约 10 分钟，只用系统自带功能，不需要额外下载软件。</p>
+
+  <h2 id="mindset"><span class="sec-no">01</span>先记住这 3 件事</h2>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🧭 维修口诀：重启、重连、再看状态</p>
+    <ul>
+      <li><strong>先软后硬</strong>：先关开 Wi-Fi / 重启电脑，再重启路由器、光猫；最后才怀疑网卡或运营商。</li>
+      <li><strong>一次只改一个地方</strong>：改完一项就测试一下，才知道是哪一步修好的。</li>
+      <li><strong>记下报错</strong>：看到「无法访问此网站」「DNS 服务器没有响应」「需要操作」等字样，拍下来或抄下来，后面判断更快。</li>
+    </ul>
+  </div>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 这些「偏方」别轻信</p>
+    <ul>
+      <li>不要安装来源不明的「Wi-Fi 万能钥匙」「网络加速大师」来蹭网或修复网络；</li>
+      <li>不要随便在网上下载「网卡驱动」安装包，优先用 Windows 更新或电脑品牌官网的驱动；</li>
+      <li>不要在公共 Wi-Fi 上登录网银、输入支付密码；</li>
+      <li>不认识的 Wi-Fi 名称（如「Free_WiFi」「CMCC 免费」）先确认来源，可能是钓鱼热点。</li>
+    </ul>
+  </div>
+
+  <h2 id="status"><span class="sec-no">02</span>第一步：看网络状态页</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>分清是「没连上 Wi-Fi」「连上了但没网」还是「网速正常但网页打不开」。</span></p>
+  <ol class="tutorial-steps">
+    <li>看右下角任务栏：是 Wi-Fi 扇形图标、带小地球/飞机图标，还是红叉/黄色叹号。</li>
+    <li>按 <code>Win</code> + <code>I</code> 打开设置，点左侧<span class="ui">网络和 Internet</span>。</li>
+    <li>页面顶部会显示当前连接：例如 <strong>WLAN (&lt;网络名&gt;)</strong>，并标明「已连接，安全」；右侧可点<span class="ui">属性</span>查看公用/专用网络、频段。</li>
+    <li>下面的列表依次是 WLAN、VPN、移动热点、飞行模式、代理、拨号、高级网络设置。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/network-status.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/network-status.png" width="1400" height="851" loading="eager" decoding="async" alt="Windows 11 设置中的「网络和 Internet」页面：顶部显示 WLAN 已连接安全，下面是 WLAN 开关、VPN、移动热点、飞行模式、代理、拨号和高级网络设置，网络名已打码。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「网络和 Internet」状态页：顶部是当前连接状态（演示机网络名已打码），下面可以看到 WLAN 开关的状态和其他网络入口。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <p>根据你看到的画面，进入下面对应的排查步骤：</p>
+  <ul>
+    <li><strong>WLAN 开关是「关」/ 只剩飞行模式图标</strong>：先打开 WLAN 开关，并确认飞行模式是「关」。</li>
+    <li><strong>没有任何已连接网络，或列表里找不到你家 Wi-Fi</strong>：看下一节「连不上 Wi-Fi」。</li>
+    <li><strong>显示已连接但网页打不开</strong>：看第三节「连上却上不了网」。</li>
+    <li><strong>能上网但很慢、经常断</strong>：看第四节。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 「公用网络」要不要改成「专用网络」？</p>
+    <p>设置里显示「公用网络」只是更严格的共享设置，<strong>不代表断网，也不影响正常上网</strong>。在家里的 Wi-Fi 网络下可以点「属性」把网络配置文件改为「专用」，方便局域网共享/投屏；在外面连咖啡厅/酒店 Wi-Fi 时保持「公用」更安全。</p>
+  </div>
+
+  <h2 id="connect"><span class="sec-no">03</span>第二步：连不上 Wi-Fi 这样排查</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>从最简单的开关到忘记网络重连，逐项排除 Wi-Fi 连接问题。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>打开 WLAN</strong>：设置 → 网络和 Internet → WLAN，把开关打开；如果飞行模式开着，先把它关掉（飞行模式会停用所有无线通信）。</li>
+    <li><strong>确认 Wi-Fi 密码</strong>：选中自家 Wi-Fi 名称，点「连接」并输入密码。注意区分大小写，检查键盘大小写锁定；不确定时在路由器机身标签或管理页面查看。</li>
+    <li><strong>忘记网络再重连</strong>：设置 → 网络和 Internet → WLAN → <span class="ui">管理已知网络</span> → 点你家 Wi-Fi → <span class="ui">忘记</span>；然后重新搜索并输入密码连接。这一步可以清掉旧的错误配置或缓存的密码。</li>
+    <li><strong>重启路由器/光猫</strong>：拔掉电源等 30 秒再插上，等 2–3 分钟指示灯稳定后再连。这一步能解决很多「只有这台电脑连不上」或所有设备都连不上的情况。</li>
+    <li><strong>检查路由器指示灯和 Wi-Fi 名称</strong>：路由器是否正常通电、宽带是否欠费、是否改过 Wi-Fi 名称或密码。如果是公司/学校网络，可能还需要按管理员给的步骤登录认证。</li>
+    <li><strong>换一台设备验证</strong>：用手机连同一个 Wi-Fi。如果手机也连不上，问题在路由器或宽带；如果只有电脑连不上，问题在这台电脑的无线网卡/驱动。</li>
+  </ol>
+
+  <figure class="tut-figure">
+    <a href="/images/computer/wifi.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/wifi.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「网络和 Internet > WLAN」页面：WLAN 开关为开，下方有已连接的网络（名称已打码）、显示可用网络、管理已知网络、硬件属性和随机硬件地址。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>「WLAN」页面：可以开关 Wi-Fi、展开「显示可用网络」、进入「管理已知网络」忘记旧网络，还能看到「硬件属性」。演示机的网络名称已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="no-internet"><span class="sec-no">04</span>第三步：连上了，但打不开网页</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>处理「已连接，安全」却上不了网的常见原因：DNS、路由器、代理。</span></p>
+  <p>先做<b>最小测试</b>：打开浏览器访问一个你常用的网站；如果微信/QQ 能发消息但网页打不开，多半是 DNS 问题（它只影响把网址翻译成 IP）。</p>
+  <ol class="tutorial-steps">
+    <li><strong>清 DNS 缓存</strong>：按 <code>Win</code> + <code>X</code> → 终端（管理员），输入 <code>ipconfig /flushdns</code> 回车，再刷新浏览器。</li>
+    <li><strong>重启路由器和电脑</strong>：都断电重启一次，先开路由器、等灯稳定，再开电脑联网。</li>
+    <li><strong>换 DNS 再试</strong>：设置 → 网络和 Internet → WLAN → 点已连接的网络名（或「硬件属性」附近的管理入口）→ 找到 DNS 设置，改为手动并填入公共 DNS：首选 <code>223.5.5.5</code>（阿里）、备用 <code>119.29.29.29</code>（腾讯）或国外常用的 <code>8.8.8.8</code> / <code>1.1.1.1</code>。保存后重新打开网页。</li>
+    <li><strong>检查代理/加速器/VPN</strong>：设置 → 网络和 Internet → <span class="ui">代理</span>，确认「使用代理服务器」没有误开；如果你装了 VPN/加速器且已退出，但代理开关还开着，网页就会打不开。把不用的代理关掉后重试。</li>
+    <li><strong>忘记网络重连或临时插网线</strong>：按上一节的方法忘记 Wi-Fi 重连；有网线的话直接插网线，先保证能上网，再排查无线。</li>
+    <li><strong>仍然不行</strong>：用手机热点临时上网，确认是家里的宽带问题后联系宽带运营商；若只有这个网站打不开，可能是该网站自身故障。</li>
+  </ol>
+
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 不要盲目改的地方</p>
+    <p>不要在不知道用途的情况下修改 IP 地址、子网掩码、默认网关，也不要删除网络适配器；这些设置改错后可能连路由器都连不上。确需重置，优先使用「设置 → 网络和 Internet → 高级网络设置 → 网络重置」（会重启电脑，需要重新连 Wi-Fi）。</p>
+  </div>
+
+  <h2 id="slow"><span class="sec-no">05</span>第四步：网速慢、看视频卡、总掉线</h2>
+  <ol class="tutorial-steps">
+    <li><strong>看是只有这台设备慢还是全家都慢</strong>：用手机连同一个 Wi-Fi 测速对比。全家都慢 → 路由器/宽带；只有电脑慢 → 先查电脑上的后台下载和距离。</li>
+    <li><strong>靠近路由器/减少遮挡</strong>：Wi-Fi 穿墙能力有限，隔两堵墙或距离太远会明显变慢；把电脑和路由器放在更近、少遮挡的位置。</li>
+    <li><strong>关掉正在占带宽的程序</strong>：网盘同步、系统更新、游戏/视频下载、多个浏览器标签页都可能占满带宽。可以暂时暂停它们再测速。</li>
+    <li><strong>看连接频段和信号</strong>：点 WLAN 里网络的<span class="ui">属性</span>，可以看到频率（2.4 GHz / 5 GHz）和信号质量。5 GHz 通常更快但穿墙弱；2.4 GHz 穿墙好但更慢、更容易被邻居干扰。</li>
+    <li><strong>重启路由器</strong>：路由器长时间不重启可能卡顿；拔电 30 秒后重插。</li>
+    <li><strong>联系宽带运营商</strong>：如果重启后仍然很慢，用运营商的测速或报修渠道反馈，说明是有线/无线、哪台设备、什么时间慢。</li>
+  </ol>
+
+  <h2 id="safe"><span class="sec-no">06</span>公共 Wi-Fi 安全小提醒</h2>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🔒 在咖啡厅、酒店、机场连 Wi-Fi 时</p>
+    <ul>
+      <li>能确认官方网络名再连，遇到重名或不需要密码的「免费 Wi-Fi」保持警惕；</li>
+      <li>不要打开来历不明的登录/认证网页输入账号密码；需要认证时先问工作人员；</li>
+      <li>避免用公共 Wi-Fi 登录网上银行、输入支付密码或处理公司机密；需要时改用手机热点；</li>
+      <li>离开时在设置里「忘记」该网络；在家里/公司用时，网络配置文件按需要选择「公用」或「专用」。</li>
+    </ul>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">07</span>怎么确认网络真的修好了</h2>
+  <ol class="tutorial-steps">
+    <li>设置 → 网络和 Internet，顶部显示 WLAN「已连接，安全」。</li>
+    <li>打开两三个不同的网站都能正常加载（不要只看一个网站，排除单个网站故障）。</li>
+    <li>用「命令」分类里的 <code>ping</code> 命令测试（见 <a href="/computer/commands/beginner-commands/">10 条常用命令</a>）：有回复、丢失 0% 即可。</li>
+    <li>问题反复出现时，记下发生时间、现象（断网/慢/打不开哪个网站）和最近改过的设置，再找运营商或懂计算机的朋友，对方能更快定位问题。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>Wi-Fi 列表里找不到我家的网络？</summary>
+      <p>先确认路由器电源和 Wi-Fi 指示灯正常，手机能不能搜到同一个名字。如果手机也搜不到，可能是路由器 Wi-Fi 关闭了或隐藏了 SSID，需要登录路由器管理页面查看；如果只有电脑搜不到，可以在「设备管理器」中查看无线网卡状态，或在设置 → 网络和 Internet → 高级网络设置里检查无线网卡是否被禁用。</p>
+    </details>
+    <details>
+      <summary>能连上 Wi-Fi 但没有 Internet，图标是小地球？</summary>
+      <p>多数是路由器到宽带这一段的问题，或者 DNS/代理配置异常。按第三节顺序：重启光猫和路由器 → 清 DNS 缓存 → 换 DNS → 检查代理。还不行就用手机热点对照测试，并在电脑上运行 <code>ipconfig /all</code> 查看有没有拿到 IPv4 地址和默认网关。</p>
+    </details>
+    <details>
+      <summary>改了 DNS 之后反而上不了网？</summary>
+      <p>回到同一个设置位置，把 DNS 改回「自动」或清空手动填写的服务器地址，保存后重连 Wi-Fi。部分公共 DNS 在校园网/公司内网可能不可用，恢复自动最稳妥。</p>
+    </details>
+    <details>
+      <summary>为什么电脑连手机热点没问题，连家里 Wi-Fi 就不行？</summary>
+      <p>说明电脑无线网卡本身能工作，问题集中在家里路由器或它的设置（如频段、信道、MAC 过滤、连接设备数限制等）。先重启路由器，再尝试在路由器上关闭「双频合一」分别连接 2.4GHz/5GHz 测试。</p>
+    </details>
+    <details>
+      <summary>按了「网络重置」之后要做什么？</summary>
+      <p>重置会自动重启电脑，之前保存的 Wi-Fi 密码和 VPN 配置会被清掉，需要重新连接 Wi-Fi 并输入密码。这是比较重的一招，只在前面步骤都无效时使用。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>先看状态页：WLAN 是否打开、是否已连接、飞行模式是否开着；</li>
+    <li>连不上：忘记网络重连 → 重启路由器/电脑 → 检查密码和路由器指示灯；</li>
+    <li>连上没网：清 DNS 缓存、换 DNS、检查代理、重启光猫路由器；</li>
+    <li>慢或掉线：对比手机测速、靠近路由器、关闭占带宽任务、重启路由器；</li>
+    <li>公共 Wi-Fi 不登录网银、不输入敏感密码，不安装来源不明的网络工具。</li>
+  </ul>
+
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📷 关于截图</p>
+    <p>本文配图来自撰写时的真实 Windows 11 设置界面；演示机的网络名称已打码，连接状态和网卡型号会因电脑而不同。界面文字如有差异，可在设置顶部搜索「WLAN」「网络重置」找到入口。</p>
+  </div>
+</TutorialLayout>

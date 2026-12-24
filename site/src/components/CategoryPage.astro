@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/tutorial.css';
+import { PC_CATEGORIES, getArticlesByCategory, getCategory } from '../data/computer';
+
+interface Props {
+  category: string;
+}
+
+const cat = getCategory(Astro.props.category);
+if (!cat) throw new Error(`Unknown computer category: ${Astro.props.category}`);
+const articles = getArticlesByCategory(cat.slug);
+const others = PC_CATEGORIES.filter((item) => item.slug !== cat.slug);
+---
+
+<BaseLayout title={`${cat.name} · 电脑`} description={`${cat.summary} ${cat.intro}`}>
+  <div class="tutorial-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/computer/">电脑</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{cat.name}</span>
+      </nav>
+
+      <header class="pc-category-head">
+        <div class="tut-meta-chips">
+          <span class="tut-chip">💻 电脑栏目</span>
+          <span class="tut-chip">📝 {articles.length} 篇详解</span>
+          <span class="tut-chip">👶 新手友好</span>
+        </div>
+        <h1 class="pc-category-title">
+          <span class="pc-cat-icon" aria-hidden="true">{cat.icon}</span>
+          {cat.name}
+        </h1>
+        <p class="tut-lede">{cat.intro}</p>
+      </header>
+
+      <div class="tut-box tut-box--tip">
+        <p class="tut-box__title">✅ 开始前先看这 3 点</p>
+        <ul>
+          {cat.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+
+      <section class="pc-section" aria-labelledby="cat-articles-title">
+        <div class="pc-section-head">
+          <div>
+            <h2 id="cat-articles-title">这一栏的文章</h2>
+            <p>{cat.summary}</p>
+          </div>
+        </div>
+        {
+          articles.length > 0 ? (
+            <div class="pc-article-grid">
+              {articles.map((article) => (
+                <a class="pc-article-card" href={article.href}>
+                  <div class="pc-article-meta">
+                    <em>{new Date(`${article.date}T00:00:00`).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</em>
+                    <span>约 {article.minutes} 分钟</span>
+                    <span>{article.risk}</span>
+                  </div>
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                  <div class="pc-article-foot">
+                    {article.tags.map((tag) => <span class="pc-tag">#{tag}</span>)}
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="pc-empty">这个分类的首批文章正在编写中，很快上线。</p>
+          )
+        }
+      </section>
+
+      <section class="pc-section" aria-labelledby="cat-others-title">
+        <div class="pc-section-head">
+          <div>
+            <h2 id="cat-others-title">其他电脑分类</h2>
+            <p>六个分类覆盖日常最常见的电脑问题。</p>
+          </div>
+          <a href="/computer/">电脑栏目首页 →</a>
+        </div>
+        <div class="pc-cat-grid">
+          {
+            others.map((item) => (
+              <a class="pc-cat-card" href={`/computer/${item.slug}/`}>
+                <span class="pc-cat-icon" aria-hidden="true">{item.icon}</span>
+                <h3>{item.name}</h3>
+                <p>{item.summary}</p>
+                <span class="pc-cat-foot">
+                  <span>{getArticlesByCategory(item.slug).length} 篇详解</span>
+                  <span>进入分类 →</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="pc-back-row">
+        <a class="category-pill" href="/computer/">← 电脑栏目首页</a>
+        <a class="category-pill" href="/">小煌鸭首页</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
