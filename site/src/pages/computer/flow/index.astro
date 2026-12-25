@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/tutorial.css';
+
+const flows = [
+  {
+    icon: '🐢',
+    title: '电脑卡顿、风扇狂转、窗口未响应',
+    steps: [
+      ['先看是不是某一个程序卡住', '按 Ctrl + Shift + Esc 打开任务管理器，看 CPU、内存、磁盘哪一项最高，找到对应的程序。', '/computer/tools/task-manager/'],
+      ['只结束卡住的那个程序', '选中后点「结束任务」。不认识的系统进程、Windows 资源管理器不要结束；资源管理器误关了可重新打开。', '/computer/tools/task-manager/'],
+      ['重启后只开一个常用软件，是否还卡', '如果只有一个软件卡：卸载重装或查该软件官网更新。如果什么都不开也卡：继续下一步。', '/computer/tools/uninstall-and-startup/'],
+      ['清 C 盘临时文件并打开存储感知', '设置 → 系统 → 存储，按「一眼看懂」速览卡做；磁盘空间太满会明显拖慢电脑。', '/computer/cleanup/c-drive/'],
+      ['减少开机自启软件', '设置 → 应用 → 启动，关掉不需要开机自动启动的程序，而不是删除它们。', '/computer/tools/uninstall-and-startup/'],
+      ['再查系统更新、驱动和硬件', '完成 Windows 更新；显卡驱动只从电脑品牌或显卡官网下载。仍长期卡顿、内存常年占满，再考虑加内存或检查硬盘健康。', '/computer/tools/drivers/'],
+    ],
+  },
+  {
+    icon: '📶',
+    title: 'Wi-Fi 连不上、连上了但打不开网页',
+    steps: [
+      ['先看别的设备能不能上网', '手机或另一台电脑也上不了：问题在路由器/宿舍网络，不是你这台电脑，先重启路由器或联系网络管理员。', '/computer/network/wifi-troubleshooting/'],
+      ['确认 Wi-Fi 开关和飞行模式', '任务栏点网络图标，确认 Wi-Fi 没被关；笔记本检查键盘上的无线开关或 Fn 组合键。', '/computer/network/wifi-troubleshooting/'],
+      ['忘记网络后重新连接', '设置 → 网络和 Internet → WLAN → 管理已知网络 → 忘记 → 重新点该 Wi-Fi 输密码。', '/computer/network/wifi-troubleshooting/'],
+      ['能连上但所有网页都打不开：查代理与 VPN', '设置 → 网络和 Internet → 代理 →「手动设置代理」如果开着但你不认识它，先关闭；VPN 先断开再试。', '/computer/network/proxy-vpn/'],
+      ['刷新 DNS 缓存或换 DNS 试试', '终端运行 ipconfig /flushdns；必要时把 DNS 改成可靠的公共 DNS，改之前拍下原值。', '/computer/network/wifi-troubleshooting/'],
+      ['校园网/公司网需要认证', '打开浏览器访问任意网页，看是否跳到登录页；找网络管理员确认账号状态和限制设备数。', '/computer/network/campus-network/'],
+    ],
+  },
+  {
+    icon: '🔇',
+    title: '没声音、麦克风没声音',
+    steps: [
+      ['检查硬件音量与静音', '耳机/音箱线插紧，键盘或耳机上的音量键、静音键按一下；蓝牙耳机确认已连接。', '/computer/system/sound-troubleshooting/'],
+      ['选对输出/输入设备', '设置 → 系统 → 声音 → 在「输出」「输入」里确认选的是你正在用的扬声器和麦克风。', '/computer/system/sound-troubleshooting/'],
+      ['只在某一个软件里没声音', '打开「音量合成器」，单独看该软件的滑块、静音按钮和输出设备。', '/computer/system/sound-troubleshooting/'],
+      ['麦克风：检查权限与静音', '设置 → 隐私和安全性 → 麦克风，确认允许该应用使用；声音设置里看音量是否太低。', '/computer/system/security-basics/'],
+      ['仍有问题：运行声音疑难解答', '设置 → 系统 → 声音 →「高级」→ 排查常见声音问题，按提示做完再试。', '/computer/system/sound-troubleshooting/'],
+    ],
+  },
+  {
+    icon: '🈵',
+    title: 'C 盘红了、空间不足',
+    steps: [
+      ['先清临时文件，别急着删系统文件', '设置 → 系统 → 存储 → 临时文件；只勾推荐项，不勾「下载」和「回收站」。', '/computer/cleanup/c-drive/'],
+      ['打开存储感知', '让它按计划自动清理临时文件和回收站；「下载」文件夹保留「从不」。', '/computer/cleanup/c-drive/'],
+      ['用「清理建议」找大文件', '逐项看说明，不确定的不勾；重要文件先备份或挪到移动硬盘/云盘，再清理。', '/computer/cleanup/c-drive/'],
+      ['把默认保存位置改到 D 盘', '适用于电脑里确实有固定的 D 盘或其他分区；旧文件不会自动搬走。', '/computer/cleanup/save-locations/'],
+      ['卸载不用软件、整理桌面与下载', '设置 → 应用 → 安装的应用按大小排序；桌面和下载文件夹的文件归类到 D 盘文件夹。', '/computer/tools/uninstall-and-startup/'],
+      ['仍不足：判断是不是分区问题', '只有一块 C 盘且从未分区，别自己乱调分区；需要扩容时先备份，再参考分区文章或找懂行的人。', '/computer/cleanup/disk-partitions/'],
+    ],
+  },
+  {
+    icon: '🗑️',
+    title: '文件误删、清空了回收站',
+    steps: [
+      ['立刻停止往那个盘写东西', '不要往原盘保存文件、下载视频或安装恢复软件；U 盘误删就先拔下来。', '/computer/backup/recover-deleted-files/'],
+      ['先搜一下文件名再说', '打开文件资源管理器搜索文件名的一部分，有时只是拖进了别的文件夹或被重命名。', '/computer/backup/recover-deleted-files/'],
+      ['打开回收站', '找到文件右键「还原」，会回到原位置；文件夹也可整体还原。', '/computer/backup/recover-deleted-files/'],
+      ['检查 OneDrive / 网盘回收站和文件历史', '用了云盘同步的，先到云盘网页版回收站找；本地有文件历史记录也可还原早期版本。', '/computer/backup/recover-deleted-files/'],
+      ['还不行再考虑还原点或专业恢复', '系统还原点只救系统设置，不保证个人文件；第三方恢复工具应从官网下载，不要装在要恢复的那个盘。', '/computer/backup/recover-deleted-files/'],
+    ],
+  },
+  {
+    icon: '🖨️',
+    title: '打印机不打印、脱机、卡纸',
+    steps: [
+      ['看打印机本身', '电源开了吗？屏幕有报错吗？纸有没有放好？卡纸就打开盖板慢慢取出，别硬拉碎纸。', '/computer/tools/printer-setup/'],
+      ['看电脑里的打印队列', '设置 → 蓝牙和其他设备 → 打印机和扫描仪 → 打开打印队列，删除卡住的任务再重打。', '/computer/tools/printer-setup/'],
+      ['检查连接和默认打印机', 'USB 线重插或换口；无线打印机确认和电脑连的是同一个 Wi-Fi；打印时选对打印机。', '/computer/tools/printer-setup/'],
+      ['重启打印服务和打印机', '关打印机再开；电脑端“重启 Print Spooler”步骤见打印机教程，不要乱改注册表。', '/computer/tools/printer-setup/'],
+      ['重新添加打印机或从官网装驱动', '删除设备后重新添加；驱动只从打印机品牌官网下载对应型号。', '/computer/tools/drivers/'],
+    ],
+  },
+  {
+    icon: '🚨',
+    title: '弹窗广告、乱装软件、疑似中招',
+    steps: [
+      ['先别点弹窗里的任何按钮', '尤其是「立即清理」「一键修复」「是」；用 Alt + F4 关弹窗，或任务管理器结束广告进程。', '/computer/system/security-basics/'],
+      ['卸载来源不明的软件', '设置 → 应用 → 安装的应用，按安装时间排序，卸载最近多出来的“推荐软件”“浏览器助手”等。', '/computer/tools/uninstall-and-startup/'],
+      ['用 Windows 安全中心做一次快速扫描', '设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护 → 快速扫描。', '/computer/system/security-basics/'],
+      ['改回被篡改的浏览器主页/搜索', '在浏览器设置里换回你要的主页和默认搜索引擎；检查扩展，把不认识的扩展移除。', '/computer/pitfalls/'],
+      ['涉及转账、验证码、共享屏幕：立即停止', '这是典型诈骗套路。不共享屏幕、不念验证码、不远程安装陌生软件；已经操作过请立即改密码并联系银行/家人。', '/computer/system/security-basics/'],
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="电脑故障自查流程图（文字版）"
+  description="Windows 11 电脑常见问题文字版自查流程图：卡顿、无法上网、没声音、C 盘红了、误删文件、打印机不打印、弹窗广告，按步骤判断下一步。"
+>
+  <div class="tutorial-page flow-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/computer/">电脑</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">故障自查</span>
+      </nav>
+
+      <header class="pc-hero">
+        <span class="kicker">COMPUTER · 故障自查</span>
+        <h1>电脑出问题，先查哪一步？</h1>
+        <p class="tut-lede">
+          遇到电脑问题先别急着重装系统，也别一上来就下载“修复工具”。下面每张卡片是一张文字版自查流程图：
+          从最安全、最容易检查的一步开始，每一步都告诉你<strong>看到什么结果说明什么</strong>，以及接下来该走哪条路。
+        </p>
+        <div class="pc-hero-chips">
+          <span class="tut-chip">🧭 7 张自查卡片</span>
+          <span class="tut-chip">🪜 每一步带详解链接</span>
+          <span class="tut-chip">👶 新手友好</span>
+        </div>
+      </header>
+
+      <div class="tut-box tut-box--info">
+        <p class="tut-box__title">📖 怎么使用这张自查表</p>
+        <p>
+          找到和你情况最接近的一张卡片，按编号从上往下做。做完一步，如果问题仍在，再进下一步；
+          如果卡在某一步看不懂，就点该步右侧的「看详解」进入对应文章。不确定的地方先不动，
+          重要资料先备份——<strong>不删系统文件、不乱改注册表、不随意给陌生程序管理员权限</strong>。
+        </p>
+      </div>
+
+      <div class="flow-grid">
+        {
+          flows.map((flow, fi) => (
+            <section class="flow-card" aria-labelledby={`flow-title-${fi}`}>
+              <div class="flow-card__head">
+                <span class="flow-icon" aria-hidden="true">{flow.icon}</span>
+                <h2 id={`flow-title-${fi}`}>{flow.title}</h2>
+              </div>
+              <ol class="flow-list">
+                {flow.steps.map(([title, desc, href]) => (
+                  <li>
+                    <div class="flow-body">
+                      <strong>{title}</strong>
+                      <p>{desc}</p>
+                    </div>
+                    <a href={href}>看详解 →</a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="pc-back-row">
+        <a class="category-pill" href="/computer/cheatsheet/">📋 新手速查表</a>
+        <a class="category-pill" href="/computer/pitfalls/">⚠️ 避坑专区</a>
+        <a class="category-pill" href="/computer/">← 电脑栏目首页</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .flow-page { padding-bottom: 3rem; }
+  .flow-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 1.4rem; }
+  .flow-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1.15rem 1.25rem; box-shadow: var(--shadow-sm);
+  }
+  .flow-card__head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.9rem; }
+  .flow-card__head h2 { margin: 0; font-size: 1.2rem; }
+  .flow-icon { font-size: 1.4rem; flex: none; }
+  .flow-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.6rem; counter-reset: flow; }
+  .flow-list li {
+    position: relative; counter-increment: flow; display: flex; align-items: flex-start; gap: 0.9rem;
+    border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 0.9rem 0.75rem 3rem; background: var(--surface-2);
+  }
+  .flow-list li::before {
+    content: counter(flow); position: absolute; left: 0.85rem; top: 0.8rem;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--primary); color: #3b2a1a;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;
+  }
+  .flow-body { flex: 1; min-width: 0; }
+  .flow-body strong { display: block; color: var(--text); margin-bottom: 0.2rem; }
+  .flow-body p { margin: 0; color: var(--text-soft); font-size: 0.92rem; line-height: 1.65; }
+  .flow-list a { flex: none; align-self: center; color: var(--link); text-decoration: none; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .flow-list a:hover { text-decoration: underline; }
+  @media (max-width: 720px) {
+    .flow-list li { flex-wrap: wrap; }
+    .flow-list a { margin-left: 0; }
+  }
+</style>

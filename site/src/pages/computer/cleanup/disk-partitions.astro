@@ -1,0 +1,88 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：分区先看懂，再动手',
+  meta: '约 10 分钟 · 高风险操作只讲原理',
+  steps: [
+    { href: '#concept', title: '磁盘、分区、卷的区别', desc: '一块硬盘可以分成多个分区；C 盘装系统，D 盘放资料；盘符只是 Windows 给分区起的名字' },
+    { href: '#look', title: '用磁盘管理只看不改', desc: 'Win+X → 磁盘管理，认识 EFI、恢复分区、C 盘和 D 盘，别乱点删除' },
+    { href: '#safe', title: '想调整分区？先备份再评估', desc: '系统自带只能压缩/扩展到相邻空间；第三方分区软件有丢失数据风险，重要资料先备份' },
+  ],
+  warn: {
+    label: '🚨 删除分区=整盘数据可能丢失',
+    html: '不要删除 EFI 系统分区、恢复分区或 C 盘，也不要对磁盘“初始化/转换为动态/全部删除卷”；操作前必须完整备份并确认盘符。',
+  },
+};
+---
+
+<TutorialLayout category="cleanup" slug="disk-partitions" quick={quick}>
+  <p class="tut-lede">
+    很多人把“C 盘”和“D 盘”当成两个硬盘，其实多数笔记本只有一块 SSD，被分成了多个分区。
+    理解分区后，你就能判断“能不能给 C 盘扩容”“D 盘能不能合并”，以及为什么网上分区教程刷错一步可能进不了系统。
+    这篇只做认知与系统自带工具的安全操作，第三方分区软件和删分区不演示。
+  </p>
+
+  <h2 id="concept"><span class="sec-no">01</span>磁盘、分区、卷、盘符</h2>
+  <ul>
+    <li><strong>磁盘</strong>：整块物理硬盘（或 U 盘/移动硬盘）。磁盘管理里显示为“磁盘 0”“磁盘 1”。</li>
+    <li><strong>分区/卷</strong>：磁盘上划分出的一块空间，通常对应资源管理器里的 C:、D: 等。C 盘通常是系统分区，D 盘常见为数据分区。</li>
+    <li><strong>盘符</strong>：Windows 给分区分配的字母，可以改；但系统/启动相关分区通常没有盘符，也不要随意改。</li>
+    <li><strong>未分配空间</strong>：还没有划给任何分区的空闲空间；只有把它“新建简单卷”或“扩展卷”到已有分区才能被资源管理器使用。</li>
+    <li><strong>文件系统</strong>：分区格式，Windows 通常是 NTFS；U 盘常见 exFAT/FAT32；系统盘启动还涉及 GPT/MBR 分区表。</li>
+  </ul>
+
+  <h2 id="look"><span class="sec-no">02</span>打开磁盘管理，先只看不改</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>看懂磁盘管理里每个分区的作用，识别哪些区域不能动。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + X</code>，选择 <span class="ui">磁盘管理</span>（也可按 <code>Win + R</code> 输入 <code>diskmgmt.msc</code>）。</li>
+    <li>下方列表能看到“磁盘 0”“磁盘 1”等，每块磁盘后面的方框表示分区；方框顶部显示分区大小和盘符。</li>
+    <li>认识几个关键分区：<strong>EFI 系统分区</strong>（约 100–300MB，Fat32，不要动）、<strong>恢复分区</strong>（几百 MB 到 1GB，不要动）、<strong>MSR/其他系统小分区</strong>（不要动）、<strong>C 盘</strong>（系统）、<strong>D 盘或其他盘</strong>（数据）。</li>
+    <li>点“操作” → “刷新”只更新显示，不会改磁盘；“查看” → “卷列表”等信息查看也可以看，皆安全。</li>
+    <li>看到“未分配”不要急着新建；先确认它是 U 盘/移动硬盘还是系统盘残留空间，再决定。</li>
+  </ol>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 这些操作先别点</p>
+    <ul>
+      <li><strong>删除卷</strong>：删除分区及其上全部数据；C 盘/EFI/恢复分区删了可能无法开机。</li>
+      <li><strong>格式化</strong>：清空分区；即使系统盘“只格式化 D 盘”也要先备份。</li>
+      <li><strong>收缩卷</strong>：不会删文件，但收缩后未分配空间不一定紧邻 C 盘/目标盘，且可能被不可移动文件阻挡。</li>
+      <li><strong>扩展卷</strong>：只能把紧邻分区右侧的未分配空间并入当前 NTFS 分区；不能跨盘合并。</li>
+      <li><strong>转换为动态磁盘 / 转换为 GPT / 全部删除</strong>：可能影响启动和数据，新手绝对不要自行操作。</li>
+    </ul>
+  </div>
+
+  <h2 id="safe"><span class="sec-no">03</span>常见的扩容/合并需求，怎么判断</h2>
+  <ol class="tutorial-steps">
+    <li><strong>C 盘快满</strong>：优先清理临时文件、把保存位置改到 D 盘、卸载不常用大软件；比直接改分区安全得多。</li>
+    <li><strong>想把 D 盘空间分给 C 盘</strong>：先在磁盘管理确认 D 是否紧邻 C 右侧；右键 C → 扩展卷只有在 C 右边紧邻“未分配”时可用。通常 D 在 C 右侧，需要先备份 D、删除 D 分区（变成未分配）后才能扩展 C，再用剩余空间新建 D——风险高，新手建议找专业人员或用 U 盘/移动硬盘备份后操作。</li>
+    <li><strong>D 盘有两个分区想合并</strong>：先备份小盘数据，然后删除其中一个分区（变成未分配），再扩展相邻分区。删除分区意味着数据立即不可见，务必备份。</li>
+    <li><strong>用第三方分区软件调整大小</strong>：只要涉及移动分区起始位置就有数据损坏/断电丢数据风险；品牌电脑还可能有隐藏恢复分区影响。确实需要时先完整备份、确保接通电源，并优先用系统自带磁盘管理。</li>
+    <li><strong>移动硬盘/U 盘分区</strong>：拷完里面的资料再操作；系统盘的 EFI/恢复分区千万不要拿来练手。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>为什么“扩展卷”是灰色的？</summary>
+      <p>因为要扩展的分区右侧没有紧邻的未分配空间（或该分区不是 NTFS/有页面文件占用等）。先把右侧数据分区备份后删除/移动到别处，或让专业工具调整；不要为了变成可点就删除不认识的系统小分区。</p>
+    </details>
+    <details>
+      <summary>“磁盘管理”和“磁盘和卷”设置页面有什么区别？</summary>
+      <p>设置 → 系统 → 存储 → 高级存储设置 → 磁盘和卷 可以查看磁盘/分区信息，部分版本也能调整大小/更改盘符；传统磁盘管理能看到更多分区类型（EFI、恢复分区等）。两者不要同时乱点删除。</p>
+    </details>
+    <details>
+      <summary>能不能把 C 盘和 D 盘合并成一个？</summary>
+      <p>技术上可先备份 D、删除 D、再扩展 C，但要处理恢复分区/不可移动文件，且操作错误可能导致无法启动。除非你清楚步骤并已有完整备份，否则更推荐保持 C/D 结构，通过移动资料和改默认保存位置管理空间。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>一块硬盘可分多个分区，盘符只是名字；C 盘系统、D 盘数据不等于两块硬盘。</li>
+    <li>Win+X → 磁盘管理：只查看，别碰 EFI/恢复分区，别对 C 盘点删除/格式化。</li>
+    <li>扩展卷只能吃紧邻右侧未分配空间；合并分区=先备份，再删除一个分区后扩展。</li>
+    <li>C 盘满优先清理+改保存位置；必须改分区时先完整备份、接电源，第三方工具风险自担；不会就问人。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

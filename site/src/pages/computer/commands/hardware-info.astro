@@ -1,0 +1,88 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：查电脑型号与配置的 3 个入口',
+  meta: '约 8 分钟 · 只读查询，不改动电脑',
+  steps: [
+    { href: '#about', title: '设置 → 系统 → 系统信息', desc: '看 Windows 版本、处理器、内存、设备型号；最省事' },
+    { href: '#commands', title: 'Win + R 输入 systeminfo / msinfo32', desc: 'systeminfo 看系统摘要；dxdiag 看显卡和声音；msinfo32 看完整硬件' },
+    { href: '#whattoask', title: '维修/求助前先记这三项', desc: '电脑型号、Windows 版本（26H2 / 内部版本）、内存与显卡' },
+  ],
+  warn: {
+    label: '⚠️ 查配置不会改电脑',
+    html: 'systeminfo、dxdiag、msinfo32 都是只读工具，打开看看即可；不要修改看到的 BIOS 版本、虚拟化、内存设置。',
+  },
+};
+---
+
+<TutorialLayout category="commands" slug="hardware-info" quick={quick}>
+  <p class="tut-lede">
+    问售后“你的电脑什么型号”、装软件前想确认内存够不够、同学问你用什么显卡——
+    这些信息 Windows 里都能查到，不需要拆机，也不需要下载“鲁大师”。这篇把设置页面、命令行和图形工具三种查法讲清楚。
+  </p>
+
+  <h2 id="about"><span class="sec-no">01</span>最快：设置 → 系统 → 系统信息</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + I</code> 打开设置，点左侧 <span class="ui">系统</span>，滑到底部点 <span class="ui">系统信息</span>（部分版本叫“关于”）。</li>
+    <li>页面上可以找到：Windows 版本（如 Windows 11 专业版 26H2）、处理器型号、已安装内存（RAM）大小、设备 ID、系统类型（64 位）。</li>
+    <li>往下找 <span class="ui">设备规格</span> 里的“设备型号”，笔记本维修或下载驱动时需要它；品牌机/笔记本的完整型号可能也在机身底部标签。</li>
+    <li>需要复制信息时，可点相关区域的 <span class="ui">复制</span> 按钮再粘贴给客服或同学。</li>
+  </ol>
+
+  <h2 id="commands"><span class="sec-no">02</span>用 Win + R 查更多硬件信息</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>会用三种只读系统工具，随时回答“我电脑什么配置”。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + R</code> 打开运行框，输入 <code>systeminfo</code> 回车：黑色窗口会显示 Windows 版本、内部版本号、安装日期、处理器、物理内存、网卡等摘要，等它加载完即可查看。</li>
+    <li>按 <code>Win + R</code>，输入 <code>dxdiag</code> 回车：DirectX 诊断工具会分页显示 <span class="ui">系统</span>（处理器/内存/DirectX 版本）、<span class="ui">显示</span>（显卡型号与显存）、<span class="ui">声音</span>、<span class="ui">输入</span>。首次打开可能询问是否检查数字签名，点“是”等它完成。</li>
+    <li>按 <code>Win + R</code>，输入 <code>msinfo32</code> 回车：系统信息窗口可查看主板型号、BIOS 版本、内存插槽、磁盘等更完整的信息。</li>
+    <li>只想看 Windows 版本号：按 <code>Win + R</code> 输入 <code>winver</code> 回车，小窗口会显示版本（如 26H2）和 OS 内部版本。</li>
+    <li>查硬盘/分区：<code>Win + X</code> → <span class="ui">磁盘管理</span>；查显卡驱动状态：<code>Win + X</code> → <span class="ui">设备管理器</span>。</li>
+  </ol>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">💡 系统信息里这些词是什么意思</p>
+    <ul>
+      <li><strong>处理器（CPU）</strong>：如 Intel Core i5 / AMD Ryzen 5，决定计算速度，不能随意更换（笔记本通常焊死）。</li>
+      <li><strong>已安装内存（RAM）</strong>：8GB / 16GB，多开软件时越大越从容。</li>
+      <li><strong>图形卡（GPU）</strong>：集成显卡（核显）或独立显卡；游戏/剪辑看独显型号。</li>
+      <li><strong>OS 内部版本</strong>：Windows 11 的 26H2 等；维修时说“版本 + 内部版本号”最准确。</li>
+    </ul>
+  </div>
+
+  <h2 id="whattoask"><span class="sec-no">03</span>求助时记住这几项</h2>
+  <ol class="tutorial-steps">
+    <li>电脑型号或主板型号（笔记本：机身标签/设置里的设备型号；台式机：msinfo32 里的主板制造商和型号）。</li>
+    <li>Windows 版本和 OS 内部版本（winver 窗口拍照即可）。</li>
+    <li>内存大小和显卡型号（dxdiag 的“显示”页或任务管理器“性能”页）。</li>
+    <li>具体症状和报错文字，最好用 Windows 截图工具 <code>Win + Shift + S</code> 截屏保存。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>为什么 systeminfo 打开后有很多看不懂的英文？</summary>
+      <p>它是系统摘要，包含系统启动时间、BIOS、网卡等专业信息，新手只需要找「OS 名称」「系统版本」「处理器」「物理内存总量」「系统型号」几行即可。</p>
+    </details>
+    <details>
+      <summary>dxdiag 里有两个显示设备，哪个是显卡？</summary>
+      <p>通常一个是集成显卡/核显，另一个是独立显卡（如 NVIDIA/AMD）。看“名称”和“显存”即可；笔记本常同时存在两个，正常。</p>
+    </details>
+    <details>
+      <summary>可以用命令直接看显卡型号吗？</summary>
+      <p>可以按 Win + R 输入 dxdiag（最直观），或在终端运行 <code>powershell "Get-CimInstance Win32_VideoController | Select Name, AdapterRAM"</code>；新手更推荐 dxdiag 图形界面。</p>
+    </details>
+    <details>
+      <summary>设备管理器里的内存和设置显示不一致？</summary>
+      <p>以设置 → 系统 → 系统信息或 msinfo32 的“已安装物理内存”为准；部分旧命令（如 wmic）已被微软弃用，可能不显示或报错，不必纠结。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>设置 → 系统 → 系统信息：看 Windows 版本、CPU、内存、设备型号，最省事。</li>
+    <li>Win + R：winver 查版本；systeminfo 看系统摘要；dxdiag 查显卡/声音；msinfo32 看完整硬件。</li>
+    <li>求助时准备：型号 + Windows 版本 + 内存/显卡 + 错误截图。</li>
+    <li>这些都是只读查询，不会改动系统设置；不要用“硬件检测软件”下不明来历的安装包。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

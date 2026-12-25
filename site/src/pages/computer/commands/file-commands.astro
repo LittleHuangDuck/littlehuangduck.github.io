@@ -1,0 +1,95 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：命令行走文件系统的安全用法',
+  meta: '约 10 分钟 · 先在测试文件夹练',
+  steps: [
+    { href: '#basics', title: '看目录、换目录', desc: 'dir 列出文件；cd 文件夹 进入；cd .. 上一级；cd /d D:\\文件夹 跨盘切换' },
+    { href: '#manage', title: '建目录、复制、移动', desc: 'mkdir 新建文件夹；copy / move 只是复制移动，不会删原文件' },
+    { href: '#danger', title: 'del、rmdir、format 别乱碰', desc: '这些是删除/格式化命令，删完不进回收站；只了解不演示' },
+  ],
+  warn: {
+    label: '⚠️ 在终端里删除没有回收站',
+    html: '<span class="quick-danger">del / rmdir / format / diskpart</span> 这类命令可能永久删除文件或清盘；不确定时不要输入任何删除命令，先问清楚或改用文件资源管理器。',
+  },
+};
+---
+
+<TutorialLayout category="commands" slug="file-commands" quick={quick}>
+  <p class="tut-lede">
+    上一批命令讲了网络和系统修复，这篇看“文件在哪里、怎么移动”。命令行走文件系统并不神秘，
+    但和鼠标操作不同：<strong>敲错路径/命令可能直接删掉东西</strong>。我们只动手练安全的 dir、cd、mkdir、copy，
+    删除类命令只讲不练。
+  </p>
+
+  <h2 id="basics"><span class="sec-no">01</span>先认识命令行里的“当前在哪”</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>能看懂提示符里的路径，并安全切换查看不同文件夹。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + X</code> → <span class="ui">终端</span>（普通权限就够了）；打开的提示符类似 <code>C:\Users\你的用户名&gt;</code>，说明当前在用户文件夹。</li>
+    <li>输入 <code>dir</code> 回车：列出当前文件夹里的文件和目录，能看到名称、修改日期、大小。这就是命令行的“看文件夹”。</li>
+    <li>输入 <code>cd Desktop</code> 回车，提示符会变成桌面路径；再输入 <code>dir</code> 就是看桌面内容。文件名有空格时要加双引号，例如 <code>cd "我的资料"</code>。</li>
+    <li>输入 <code>cd ..</code> 回车返回上一级文件夹；只输入 <code>cd</code> 回车，可以显示当前完整路径。</li>
+    <li>要从 C 盘切到 D 盘，用 <code>cd /d D:\</code>（/d 表示同时切换盘符）；直接输入 <code>D:</code> 也能切换盘符。</li>
+    <li>输入 <code>explorer .</code> 回车，会在文件资源管理器中打开当前命令行所在文件夹，方便你对照确认。</li>
+  </ol>
+
+  <h2 id="manage"><span class="sec-no">02</span>建目录、复制、重命名</h2>
+  <ol class="tutorial-steps">
+    <li>先在 D 盘建一个练习文件夹再操作：<code>mkdir D:\cmd-practice</code>，然后 <code>cd /d D:\cmd-practice</code>。</li>
+    <li>在文件资源管理器里放两个测试文件（比如 <code>a.txt</code>、<code>b.txt</code>）进这个练习文件夹。</li>
+    <li>输入 <code>dir</code> 确认能看到它们；输入 <code>copy a.txt backup.txt</code> 回车，会复制出一个 <code>backup.txt</code>，原文件仍在。</li>
+    <li><code>move b.txt b-renamed.txt</code> 可在同一文件夹里把 b 改名；跨文件夹移动：<code>move b-renamed.txt D:\cmd-practice\子文件夹</code>（先 <code>mkdir 子文件夹</code>）。</li>
+    <li>输入 <code>type a.txt</code> 回车：显示文本文件内容（中文乱码可忽略，这是编码显示问题，文件没坏）。</li>
+    <li>练习完用 <code>explorer .</code> 打开资源管理器，删除练习文件夹即可；不要直接在终端里练删除。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 提示符和大小写</p>
+    <p>Windows 命令和文件名<strong>通常不区分大小写</strong>，<code>dir</code> 和 <code>DIR</code> 一样。路径用反斜杠 <code>\</code>；按 <code>Tab</code> 可自动补全文件名，减少敲错。</p>
+  </div>
+
+  <h2 id="danger"><span class="sec-no">03</span>只了解、不随便实验的危险命令</h2>
+  <ul>
+    <li><code>del 文件名</code>：删除指定文件，不进回收站，可能无法恢复。</li>
+    <li><code>del /s /q 文件夹</code> 或 <code>rmdir /s /q 文件夹</code>：递归删除整个目录里的所有内容，没有确认，风险极高。</li>
+    <li><code>format D:</code>：格式化分区，清空该盘全部数据。</li>
+    <li><code>diskpart</code>：磁盘分区管理命令行工具，操作错误会破坏分区表，导致整块硬盘数据不可用。</li>
+    <li><code>takeown / icacls</code>：改权限类命令，可能让系统或程序无法正常运行，新手不要改系统文件夹权限。</li>
+  </ul>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 两条底线</p>
+    <ul>
+      <li>别人（网友、QQ、教程截图）让你复制粘贴一条带 <code>del</code>/<code>rmdir</code>/<code>format</code>/<code>diskpart</code>/随机乱码的命令，先别运行；把命令发给懂电脑的人看或直接拒绝。</li>
+      <li>需要删文件时用鼠标进回收站，更直观也更安全。</li>
+    </ul>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>提示“不是内部或外部命令”或“系统找不到指定的路径”？</summary>
+      <p>检查拼写、空格和路径是否存在。路径含空格要加引号；比如 <code>cd "D:\My Files"</code>。从 C 盘直接 cd 到 D 盘要加 /d。</p>
+    </details>
+    <details>
+      <summary>命令是在 CMD 还是 PowerShell 里运行？</summary>
+      <p>本篇的 dir、cd、mkdir、copy、move、type 在两者里都能用（部分命令参数略有差异）。Win+X → 终端默认打开 PowerShell；输入 cmd 再回车可进入命令提示符。</p>
+    </details>
+    <details>
+      <summary>在终端里复制粘贴怎么操作？</summary>
+      <p>选中要复制的文字后按 Ctrl+C，粘贴用 Ctrl+V（新版终端）或右键粘贴。注意 Ctrl+C 在命令运行中还会中断当前命令，空提示符时才是普通复制。</p>
+    </details>
+    <details>
+      <summary>cd 切换到了目录，为什么提示符没变？</summary>
+      <p>如果目标在不同盘符，需要 <code>cd /d</code> 或先输入盘符如 <code>D:</code>；如果提示符路径变了但仍找不到命令，看是否输错了文件夹名（中文/空格/全角字符）。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>dir 看目录；cd 进入、cd .. 返回上级；跨盘用 cd /d D:\路径。</li>
+    <li>mkdir 新建文件夹；copy 复制；move 移动/改名；type 看文本内容；explorer . 打开当前目录。</li>
+    <li>del、rmdir、format、diskpart 会永久删除或破坏分区，新手只了解不实验。</li>
+    <li>先在 D:\cmd-practice 练习；路径有空格加引号，Tab 可补全。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

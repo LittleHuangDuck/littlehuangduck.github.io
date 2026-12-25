@@ -34,6 +34,8 @@ const commands = [
   ['sfc /scannow', '扫描并修复系统文件（管理员窗口）'],
   ['winver', '查看 Windows 版本和内部版本号（Win+R 也能输）'],
   ['taskmgr', '打开任务管理器（Win+R 里输入）'],
+  ['systeminfo', '查看系统版本、内存、安装日期等摘要'],
+  ['cleanmgr', '打开磁盘清理（可选清理系统文件）'],
 ];
 
 const paths = [
@@ -42,7 +44,13 @@ const paths = [
   ['清理 C 盘', '设置 → 系统 → 存储；存储感知、清理建议'],
   ['默认保存到 D 盘', '设置 → 系统 → 存储 → 高级存储设置 → 保存新内容的地方'],
   ['卸载软件 / 开机自启', '设置 → 应用 → 安装的应用 / 启动'],
+  ['默认应用 / 文件打开方式', '设置 → 应用 → 默认应用'],
   ['打印机', '设置 → 蓝牙和其他设备 → 打印机和扫描仪'],
+  ['显示文件扩展名', '任意文件夹 → 查看 → 显示 → 文件扩展名'],
+  ['代理 / VPN', '设置 → 网络和 Internet → 代理 / VPN'],
+  ['Windows 更新', '设置 → Windows 更新'],
+  ['磁盘管理 / 分区', '右键开始菜单 → 磁盘管理'],
+  ['设备管理器 / 驱动', '右键开始菜单 → 设备管理器'],
   ['备份与还原', '设置 → 账户 → Windows 备份；设置 → 系统 → 恢复'],
   ['安全与隐私', '设置 → 隐私和安全性 → Windows 安全中心'],
 ];
@@ -54,6 +62,8 @@ const quickFixes = [
   ['Wi-Fi 连不上', '先看别的设备能否上网，再查 IP、DNS 和重启', '/computer/network/wifi-troubleshooting/'],
   ['打印机没反应', '查电源、纸、卡纸、队列，重启 Print Spooler', '/computer/tools/printer-setup/'],
   ['误删文件', '先停手不写入，回收站还原 → 云盘回收站 → 备份', '/computer/backup/recover-deleted-files/'],
+  ['网页打不开 / 提示代理错误', '先关掉「手动代理」或临时断开 VPN，再刷新页面', '/computer/network/proxy-vpn/'],
+  ['双击文件用错程序', '右键 → 打开方式 → 选择其他应用，并勾选「始终使用」', '/computer/system/default-apps/'],
 ];
 
 const redLines = [
@@ -63,12 +73,84 @@ const redLines = [
   '不结束 Windows 资源管理器、系统、Defender 等不认识的进程',
   '系统修复命令只在管理员窗口执行；不懂的命令不要输入',
   '清 C 盘和恢复文件前，重要资料先备份到 U 盘/移动硬盘或网盘',
+  '不随便关闭 UAC（用户账户控制），也不要给陌生程序管理员权限',
+  '不手动清理注册表、不直接改分区、不运行看不懂的 .bat / 脚本',
+  '驱动只从电脑品牌或硬件官网下载，不用来路不明的“驱动大师”',
+];
+
+const checklists = [
+  {
+    title: 'C 盘变红排查清单',
+    steps: [
+      '设置 → 系统 → 存储 → 临时文件：只勾推荐项，别勾「下载」「回收站」',
+      '打开「存储感知」，让系统定期自动清理',
+      '「清理建议」逐项看说明，不确定的不勾',
+      '有 D 盘时，把默认保存位置改到 D 盘（旧文件不会自动搬走）',
+      '卸载长期不用、来源不明的软件',
+      '仍不够：按大小找大文件，或把照片/视频挪到移动硬盘或云盘',
+    ],
+  },
+  {
+    title: '电脑卡顿排查顺序',
+    steps: [
+      'Ctrl + Shift + Esc 打开任务管理器，看 CPU / 内存 / 磁盘 / 网络',
+      '先看是否有程序占用异常，结束卡住的那个程序（别碰不认识的系统进程）',
+      '清理 C 盘临时文件并打开存储感知',
+      '设置 → 应用 → 启动，关掉不需要开机自启的软件',
+      '完成系统更新和显卡驱动更新（只从官网）',
+      '仍卡顿：检查硬盘空间是否太低、内存是否长期接近满负荷，再考虑硬件问题或求助',
+    ],
+  },
+  {
+    title: '软件下载与安装避坑清单',
+    steps: [
+      '只从软件官网、Microsoft Store 或可信的开源项目仓库下载',
+      '搜索结果里带「高速下载」「安全下载」的按钮往往是广告，不要点',
+      '安装时选择「自定义安装」或「高级选项」，取消勾选捆绑软件',
+      '不下载破解版、修改版、绿色版，不关闭杀毒软件来“配合安装”',
+      '安装包先看文件名和大小，双击前确认来源；安装后检查默认主页和扩展',
+    ],
+  },
+  {
+    title: '移动硬盘 / U 盘安全弹出清单',
+    steps: [
+      '先关闭正在读写该盘的文档、视频或压缩软件',
+      '点任务栏右下角「安全删除硬件并弹出媒体」→ 选择对应设备',
+      '提示“设备正在使用”时，关闭相关程序或打开资源管理器结束占用后再试',
+      '看到“可以安全地移除硬件”后再拔线；写数据的指示灯还亮着时不要拔',
+      '不要在读写过程中直接拔盘，也不要热插拔正在录制的移动硬盘',
+    ],
+  },
+  {
+    title: '蓝屏 / 报错基础自查',
+    steps: [
+      '先用手机拍下蓝屏画面上的代码或报错原文',
+      '回想最近是否更新了系统、驱动、安装了新软件或新硬件',
+      '能进入系统时：先重启一次看是否复现，再检查磁盘空间和 Windows 更新',
+      '反复蓝屏：尝试安全模式卸载最近安装的驱动/软件，或使用系统还原点',
+      '进不去或反复蓝屏：先备份能拿出的数据，再求助官方售后或懂行的朋友',
+      '不要乱删系统文件、注册表或电源设置；不要相信“蓝屏修复一键工具”',
+    ],
+  },
+];
+
+const glossary = [
+  ['SSD', '固态硬盘，读写快、没有机械部件；不需要手动整理碎片。'],
+  ['HDD', '机械硬盘，容量大、单位便宜；怕摔、注意防震，适合存备份。'],
+  ['虚拟内存 / 页面文件', '内存不够时 Windows 在硬盘上临时借用的空间，一般交给系统自动管理。'],
+  ['分区', '把一块硬盘划分成几个独立区域（如 C 盘、D 盘）；不同分区之间互不共用容量。'],
+  ['开机自启', '登录 Windows 后自动在后台运行的程序，太多会拖慢开机速度。'],
+  ['UAC', '用户账户控制，安装软件或改系统设置时弹出的管理员确认窗口。'],
+  ['DNS', '把网址翻译成机 IP 地址的系统；打不开网页时可以检查 DNS 或刷新缓存。'],
+  ['代理', '让网络流量先经过另一台服务器的设置；异常代理会导致网页打不开。'],
+  ['驱动', '让 Windows 正确指挥硬件（显卡、声卡、网卡、打印机）的程序。'],
+  ['TRIM', 'SSD 自动清理无效数据块的指令，Windows 会定期发送，不需要手动优化。'],
 ];
 ---
 
 <BaseLayout
   title="Windows 11 新手速查表"
-  description="一页速查 Windows 11 常用快捷键、常用命令、设置路径、常见问题和安全红线，可以打印出来贴在电脑旁。"
+  description="一页速查 Windows 11 常用快捷键、常用命令、设置路径、常见问题排查清单、安全红线和术语，可以打印出来贴在电脑旁。"
 >
   <div class="cheat-page">
     <div class="container">
@@ -81,6 +163,8 @@ const redLines = [
           <span aria-current="page">速查表</span>
         </nav>
         <div class="cheat-tools">
+          <a class="category-pill" href="/computer/flow/">故障自查</a>
+          <a class="category-pill" href="/computer/pitfalls/">避坑专区</a>
           <a class="category-pill" href="/computer/">电脑栏目首页</a>
           <button type="button" class="cheat-print-btn" id="cheat-print">🖨️ 打印本页</button>
         </div>
@@ -90,7 +174,7 @@ const redLines = [
         <span class="kicker">COMPUTER · 新手速查表</span>
         <h1>Windows 11 新手速查表</h1>
         <p class="tut-lede">
-          把最常用的快捷键、命令、设置路径和排查顺序放在一页。记不住没关系，遇到问题时翻到这里查一下就行；
+          把最常用的快捷键、命令、设置路径、排查清单、安全红线和术语放在一页。记不住没关系，遇到问题时翻到这里查一下就行；
           想系统学习可以到 <a href="/computer/">电脑栏目首页</a> 按分类一篇篇看。
         </p>
       </header>
@@ -161,6 +245,32 @@ const redLines = [
         </div>
       </section>
 
+      <section class="cheat-section" aria-labelledby="cheat-check">
+        <h2 id="cheat-check">✅ 排查清单（照着一项项打勾）</h2>
+        <div class="cheat-check-grid">
+          {checklists.map((group) => (
+            <div class="cheat-card cheat-check-card">
+              <h3>{group.title}</h3>
+              <ol>
+                {group.steps.map((step) => <li>{step}</li>)}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="cheat-section" aria-labelledby="cheat-glossary">
+        <h2 id="cheat-glossary">📚 术语小抄（不懂词先看这里）</h2>
+        <div class="cheat-glossary">
+          {glossary.map(([term, desc]) => (
+            <div class="cheat-card cheat-glossary-item">
+              <strong>{term}</strong>
+              <span>{desc}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <p class="cheat-foot">
         截图和操作步骤都来自真实 Windows 11 环境；具体按钮文字可能因系统版本略有不同，可在设置顶部搜索关键词。本页可以按 <code>Ctrl</code> + <code>P</code> 打印。
       </p>
@@ -222,24 +332,53 @@ const redLines = [
   .cheat-red { border-color: var(--accent); }
   .cheat-red ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--text-soft); }
   .cheat-foot { margin-top: 1.4rem; font-size: 0.85rem; color: var(--text-muted); }
+  .cheat-check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .cheat-check-card h3 { color: var(--text); font-size: 1.02rem; }
+  .cheat-check-card ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; color: var(--text-soft); font-size: 0.9rem; line-height: 1.6; }
+  .cheat-glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .cheat-glossary-item { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 1rem; }
+  .cheat-glossary-item strong { color: var(--text); font-size: 0.93rem; }
+  .cheat-glossary-item span { color: var(--text-soft); font-size: 0.86rem; line-height: 1.55; }
   @media (max-width: 760px) {
     .cheat-two { grid-template-columns: 1fr; }
+    .cheat-check-grid, .cheat-glossary { grid-template-columns: 1fr; }
     .cheat-cmd-list li { grid-template-columns: 1fr; gap: 0.25rem; }
     .cheat-fix-list li { grid-template-columns: 1fr; gap: 0.2rem; }
   }
+  @page { size: A4; margin: 9mm; }
   @media print {
     :global(.site-header), :global(.site-footer), :global(.floating-tools), :global(.skip-link), :global(#fx-canvas),
     .no-print { display: none !important; }
-    :global(body) { background: #fff !important; color: #111 !important; }
+    :global(body) { background: #fff !important; color: #111 !important; font-size: 0.82rem !important; line-height: 1.45 !important; }
     .cheat-page { padding: 0 !important; }
     .cheat-page :global(.container) { max-width: none !important; padding: 0 !important; }
     .cheat-card, .cheat-table-wrap { box-shadow: none !important; break-inside: avoid; }
-    .cheat-section { margin-top: 1rem !important; }
-    .cheat-head h1 { font-size: 1.8rem !important; }
-    .cheat-section h2 { font-size: 1.15rem !important; margin-bottom: 0.4rem !important; }
-    .cheat-card { padding: 0.6rem 0.8rem !important; }
-    .cheat-key-list, .cheat-cmd-list, .cheat-fix-list { gap: 0.3rem !important; }
-    .cheat-table th, .cheat-table td { padding: 0.35rem 0.5rem !important; }
-    .cheat-foot { margin-top: 0.6rem !important; }
+    .cheat-head { margin-bottom: 0.45rem !important; }
+    .cheat-head h1 { font-size: 1.35rem !important; margin: 0.05rem 0 0.15rem !important; }
+    .cheat-head p { font-size: 0.78rem !important; margin: 0.2rem 0 !important; line-height: 1.4 !important; }
+    .cheat-section { margin-top: 0.65rem !important; }
+    .cheat-section h2 { font-size: 0.98rem !important; margin-bottom: 0.25rem !important; }
+    .cheat-card { padding: 0.4rem 0.55rem !important; }
+    .cheat-card h3 { font-size: 0.84rem !important; margin-bottom: 0.2rem !important; }
+    .cheat-key-list, .cheat-cmd-list, .cheat-fix-list { gap: 0.14rem !important; }
+    .cheat-key-list li, .cheat-cmd-list li, .cheat-fix-list li { padding: 0.12rem 0.2rem !important; }
+    .cheat-key-list kbd { font-size: 0.76rem !important; padding: 0.12rem 0.35rem !important; }
+    .cheat-key-list span, .cheat-cmd-list span, .cheat-fix-list span { font-size: 0.76rem !important; }
+    .cheat-cmd-list li { grid-template-columns: minmax(140px, 0.5fr) 1fr !important; gap: 0.45rem !important; }
+    .cheat-cmd-list code { font-size: 0.74rem !important; padding: 0.1rem 0.3rem !important; }
+    .cheat-fix-list a { font-size: 0.74rem !important; }
+    .cheat-note { margin-top: 0.35rem !important; font-size: 0.72rem !important; }
+    .cheat-table { font-size: 0.76rem !important; }
+    .cheat-table th, .cheat-table td { padding: 0.18rem 0.35rem !important; }
+    .cheat-table thead th { font-size: 0.72rem !important; }
+    .cheat-red ol { font-size: 0.78rem !important; gap: 0.16rem !important; column-count: 2; column-gap: 1.2rem; padding-left: 1.1rem !important; }
+    .cheat-check-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.35rem !important; }
+    .cheat-glossary { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0.35rem !important; }
+    .cheat-check-card, .cheat-glossary-item { padding: 0.35rem 0.45rem !important; }
+    .cheat-check-card h3 { font-size: 0.8rem !important; }
+    .cheat-check-card ol { gap: 0.08rem !important; font-size: 0.7rem !important; line-height: 1.4 !important; }
+    .cheat-glossary-item strong { font-size: 0.76rem !important; }
+    .cheat-glossary-item span { font-size: 0.7rem !important; line-height: 1.4 !important; }
+    .cheat-foot { margin-top: 0.4rem !important; }
   }
 </style>

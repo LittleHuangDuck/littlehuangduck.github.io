@@ -1,0 +1,85 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：驱动别乱更新',
+  meta: '约 10 分钟 · 系统能用就别折腾',
+  steps: [
+    { href: '#what', title: '驱动是什么', desc: '让 Windows 认识硬件（显卡、声卡、网卡、打印机）的翻译官' },
+    { href: '#when', title: '什么时候才需要更新', desc: '硬件不工作/设备管理器有黄色感叹号/品牌明确要求 → 优先 Windows 更新或电脑品牌官网' },
+    { href: '#how', title: '怎样安全更新', desc: '先创建还原点 → 从官方下载 → 装完重启 → 出问题可回退' },
+  ],
+  warn: {
+    label: '⚠️ 拒绝“万能驱动”和假冒官网',
+    html: '第三方一键驱动/优化软件常捆绑广告；搜索引擎里的“XX 驱动下载”可能不是官网。认准电脑品牌、硬件厂商或 Windows 更新。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="drivers" quick={quick}>
+  <p class="tut-lede">
+    驱动是硬件和系统之间的“翻译”：没有它，屏幕分辨率、声音、Wi-Fi 都可能不正常。
+    但驱动并不是越新越好，很多电脑买来能正常用一辈子都不用自己装。这篇告诉你怎么查设备是否缺驱动、
+    什么情况该更新、去哪里下才安全，以及装坏了怎么退回去。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>先理解：驱动不是“越新越好”</h2>
+  <ul>
+    <li>Windows 11 会通过更新自动安装大多数常见驱动（显卡、网卡、芯片组、打印机），多数人的系统已经齐了。</li>
+    <li>驱动版本旧一点但设备工作正常，通常不用主动更新；新驱动主要是为修复问题或支持新游戏/新硬件。</li>
+    <li>「设备管理器」出现黄色感叹号或问号，才说明某个硬件缺驱动或驱动出问题。</li>
+    <li>不要为了“优化性能”去下载所谓“万能驱动包”“驱动精灵/鲁大师一键安装”，来源不明的驱动可能蓝屏或带广告。</li>
+  </ul>
+
+  <h2 id="when"><span class="sec-no">02</span>怎么检查自己要不要装驱动</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>看设备管理器确认有没有异常设备，不靠第三方软件判断。</span></p>
+  <ol class="tutorial-steps">
+    <li>右键开始菜单（或按 <code>Win + X</code>），选 <span class="ui">设备管理器</span>。</li>
+    <li>从上到下看有没有带<strong>黄色小三角感叹号</strong>或问号的设备；常见分类有「显示适配器」「声音、视频和游戏控制器」「网络适配器」「蓝牙」「其他设备」。</li>
+    <li>点开有问题的分类，右键该设备 → <span class="ui">属性</span> → 看「设备状态」里的错误代码或说明。</li>
+    <li>也可以回「设置 → Windows 更新 → 高级选项 → 可选更新」，看有没有对应硬件的驱动更新；如果有，直接勾选安装通常最省事。</li>
+    <li>如果一切正常、没有感叹号，也没有新硬件不能用，什么都不用做。</li>
+  </ol>
+
+  <h2 id="how"><span class="sec-no">03</span>从官方渠道更新驱动</h2>
+  <ol class="tutorial-steps">
+    <li>更新前先创建还原点（见 <a href="/computer/backup/backup-and-restore/">备份与还原</a>），确保能退回。</li>
+    <li>最简单：设置 → Windows 更新 → 检查更新 / 高级选项 → 可选更新；或右键开始菜单 → 设备管理器 → 找到设备 → 右键 <span class="ui">更新驱动程序</span> → <span class="ui">自动搜索驱动程序</span>。</li>
+    <li>需要品牌专用驱动时：用电脑序列号/型号到<strong>电脑品牌官网</strong>（联想/戴尔/惠普/华硕等）的支持页面下载对应驱动；显卡去 NVIDIA/AMD/Intel 官网；主板或笔记本请以整机品牌页面优先。</li>
+    <li>下载后双击安装，过程中屏幕闪烁或黑一下是正常的；安装完成按提示重启。</li>
+    <li>装完确认设备管理器没有感叹号、声音/网络/显示恢复正常。若变差（蓝屏、花屏、没声音），右键该设备 → 属性 → <span class="ui">驱动程序</span> → <span class="ui">回退驱动程序</span>，或使用之前的系统还原点。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 不要动这些</p>
+    <p>不要卸载不认识的系统设备，不要用“驱动卸载工具”批量清除驱动，不要在远程会议/考试前更新显卡驱动。</p>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>设备管理器里“其他设备”下面有未知设备怎么办？</summary>
+      <p>右键未知设备 → 属性 → 详细信息，查看硬件 ID，在电脑品牌官网支持页搜型号下载对应驱动；或点「更新驱动程序」自动搜索，不行再去官网。不确定就拍照问售后/懂电脑的人。</p>
+    </details>
+    <details>
+      <summary>为什么显卡总是提示有新驱动？</summary>
+      <p>NVIDIA/AMD 的 GeForce Experience/Adrenalin 软件会定期推送新版本，主要是游戏优化。不玩大型游戏不必追新；想更新一定从显卡官方软件里点，不要从搜索广告下载。</p>
+    </details>
+    <details>
+      <summary>装完驱动蓝屏或开不了机？</summary>
+      <p>若还能进安全模式：设备管理器回退驱动，或用系统还原点。不能开机则通过 Windows 修复环境尝试“系统还原”；仍不行联系品牌售后。不要随意重装系统或使用来路不明的 PE。</p>
+    </details>
+    <details>
+      <summary>电脑品牌官网找不到驱动？</summary>
+      <p>确认型号（开始菜单右键 → 系统 → 查看“设备型号”，笔记本在底部标签上也有型号）。Windows 11 更新的可选更新若没有可选驱动且设备正常，就不需要额外找。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>驱动让系统识别硬件；设备正常就不必追新，新驱动不一定更好。</li>
+    <li>检查：Win+X → 设备管理器，看黄色感叹号；也可以在 Windows 更新可选更新里找。</li>
+    <li>更新优先 Windows 更新/设备管理器自动搜索，其次电脑品牌官网、显卡官方。</li>
+    <li>更新前建还原点；出问题在设备管理器「回退驱动程序」或用还原点。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

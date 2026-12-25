@@ -1,0 +1,99 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：更新保持开启，按需暂停',
+  meta: '约 10 分钟 · 更新前保存好文件',
+  steps: [
+    { href: '#check', title: '检查并安装更新', desc: '设置 → Windows 更新 → 检查更新，装完按提示重启' },
+    { href: '#pause', title: '考试/演示前临时暂停', desc: '在「暂停更新」里选暂停周数；它不会永久关闭安全更新' },
+    { href: '#fail', title: '更新失败/一直转圈', desc: '先留足 C 盘空间、重启、跑更新疑难解答；别卸系统组件' },
+  ],
+  warn: {
+    label: '⚠️ 不要长期暂停或关闭更新',
+    html: '更新会修复安全和稳定性问题；不要用第三方“关闭更新工具”或修改系统组件。重要活动前最多临时暂停几周，忙完就恢复。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="windows-update" quick={quick}>
+  <p class="tut-lede">
+    Windows 更新常让人纠结：不更新怕有安全问题，更新又怕关键时刻重启。
+    其实系统已经给了「检查更新」「暂停更新」「活动时间」等选项，合理使用就行，不需要用工具彻底关掉它。
+  </p>
+
+  <h2 id="check"><span class="sec-no">01</span>查看状态并安装更新</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>知道自己的更新有没有装好、需要重启还是已经暂停。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + I</code> 打开设置，点左侧或底部的 <span class="ui">Windows 更新</span>。</li>
+    <li>页面上方会显示当前状态：例如「需要重启」「正在检查更新」「更新已暂停」等。</li>
+    <li>如果显示可以检查，点 <span class="ui">检查更新</span>；下载期间保持联网和接电源，别强制关机。</li>
+    <li>下载完成后按提示点 <span class="ui">立即重启</span> 或 <span class="ui">安装并重启</span>。重启前先保存正在编辑的文档、关掉正在导出的视频等。</li>
+    <li>重启后回到此页确认显示「你已是最新版本」，或没有需要安装的更新。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/updates.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/updates.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的 Windows 更新页面：上方显示更新已暂停直到某个日期，下方有在最新更新可用时立即获取、暂停更新、更新历史记录、高级选项和 Windows 预览体验计划。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>Windows 更新页面。演示机当时处于「暂停更新」状态，暂停日期和下面的选项仅作界面位置说明。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="pause"><span class="sec-no">02</span>临时暂停、挑时间更新</h2>
+  <ol class="tutorial-steps">
+    <li>考试周、答辩或重要演示前，如果担心突然重启，可在 Windows 更新页面点 <span class="ui">暂停更新</span>，选暂停 1–5 周（不同版本可选周数略有不同）。</li>
+    <li>暂停到期后系统会继续检查；也可以随时回到此页点 <span class="ui">继续更新</span>。</li>
+    <li>在 <span class="ui">高级选项</span> 里可以设置 <span class="ui">活动时间</span>，告诉 Windows 你一般几点用电脑，避免它在这个时间段自动重启。</li>
+    <li>按流量计费的网络或不方便下载大更新时，可以晚些在连接 Wi-Fi 时再安装；手机热点下别强行更新大版本。</li>
+    <li><strong>不要点“暫停到最大周数”后永远不管</strong>；忙完重要事情就恢复更新，尤其安全更新不建议长期拖延。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 更新历史与可选更新</p>
+    <p>「更新历史记录」可以看最近装了哪些更新以及失败情况；「高级选项 → 可选更新」里通常是驱动和功能更新，除非某个设备出问题或你知道需要，否则不必逐个勾选安装。</p>
+  </div>
+
+  <h2 id="fail"><span class="sec-no">03</span>更新失败、卡住、反复重启怎么办</h2>
+  <ol class="tutorial-steps">
+    <li><strong>先等一会儿</strong>：大更新可能下载/安装很久，但风扇一直转、进度长时间不动超过 1 小时才需要处理；保持电源接通。</li>
+    <li><strong>看 C 盘空间</strong>：更新需要几 GB 临时空间。打开设置 → 系统 → 存储，按 C 盘清理文章清出空间（别勾下载和回收站）。</li>
+    <li><strong>重启一次</strong>：很多更新卡在“等待重启”，正常重启后就能继续。</li>
+    <li><strong>运行更新疑难解答</strong>：设置 → 系统 → 疑难解答 → 其他疑难解答 → 找到 <span class="ui">Windows 更新</span> 并运行，按提示修复。</li>
+    <li><strong>检查网络和时间</strong>：确认 Wi-Fi 正常、系统日期时间自动同步（设置 → 时间和语言），错误的日期会导致更新失败。</li>
+    <li><strong>仍未解决</strong>：记下更新历史里的错误代码，拍照备份，再求助或联系电脑品牌支持；不要随意删除 <code>C:\Windows\SoftwareDistribution</code> 文件夹或使用“永久关闭更新”的工具。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 大版本升级前</p>
+    <p>如果提示功能更新或大版本升级，先备份重要资料到 U 盘或网盘，并准备电源线；如果电脑正在考试/会议使用，也可以先暂停更新几天，忙完再装。</p>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>更新完电脑变卡或没声音，是更新造成的吗？</summary>
+      <p>有可能。先重启一次；检查声音输出设备和驱动。若是刚更新显卡/声卡驱动后出现的，可在设备管理器里回退驱动，或使用系统还原点回到更新前状态（前提是之前创建过还原点）。</p>
+    </details>
+    <details>
+      <summary>为什么更新选项是灰色的？</summary>
+      <p>可能是你的组织/学校统一管理更新、系统处于暂停期内、或当前不是管理员账户。学校的电脑不要绕过管理；个人电脑看看页面提示的暂停到期时间或账户权限。</p>
+    </details>
+    <details>
+      <summary>“在最新更新可用后立即获取”要不要开？</summary>
+      <p>这是抢先获取非安全更新、修复和改进的选项，不是必须。想稳定可以先不开；追求新功能、且知道可能遇到新问题再开。</p>
+    </details>
+    <details>
+      <summary>可以用软件彻底关闭 Windows 更新吗？</summary>
+      <p>不建议。这类工具常修改服务、组策略或系统文件，后续可能导致商店、Defender 或系统组件异常。临时暂停 + 活动时间已经够用。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>设置 → Windows 更新：检查更新、安装并重启，保持系统开启更新。</li>
+    <li>重要活动前可临时「暂停更新 1–5 周」，忙完恢复；设置活动时间减少打扰。</li>
+    <li>失败先等、看 C 盘空间、重启、跑更新疑难解答，记下错误代码再求助。</li>
+    <li>不用第三方“关闭更新工具”，不乱删系统更新文件夹；大版本升级前先备份。</li>
+  </ul>
+</TutorialLayout>

@@ -1,0 +1,88 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：账户类型与权限先搞懂这 3 件事',
+  meta: '约 10 分钟 · 先看懂，再改账户',
+  steps: [
+    { href: '#types', title: '管理员 ≠ 日常账户', desc: '管理员能装软件改系统；日常上网用标准账户更安全，需要时再输入管理员密码' },
+    { href: '#uac', title: 'UAC 弹窗是门禁', desc: '安装软件/改系统设置时出现，确认是自己主动操作再点「是」' },
+    { href: '#manage', title: '添加/删除账户前先备份', desc: '删除账户会连同用户文件夹一起删，先备份桌面/文档并确认已退出该账户' },
+  ],
+  warn: {
+    label: '⚠️ 不要删除不认识的账户',
+    html: '系统自带的 Administrator、defaultuser0、WDAGUtilityAccount 等通常有用途，乱删可能进不了系统；删除/改权限前先备份并确认账户身份。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="accounts-permissions" quick={quick}>
+  <p class="tut-lede">
+    新电脑开机时创建的账户几乎都是管理员，因此平时不需要“额外提权”。真正需要理解的是：
+    管理员和标准账户有什么区别、UAC 弹窗在保护什么、删账户为什么可能丢文件。这篇不教你破解密码，只讲正常使用和安全管理。
+  </p>
+
+  <h2 id="types"><span class="sec-no">01</span>管理员与标准账户</h2>
+  <ul>
+    <li><strong>管理员账户（Administrator）</strong>：可以安装/卸载软件、修改系统设置、管理其他账户。新电脑第一个账户通常属于管理员组，但这不代表你每次操作都要用管理员身份。</li>
+    <li><strong>标准账户</strong>：日常可以上网、写文档、运行已安装的应用；安装新软件或改系统设置时会要求输入管理员密码。给家人/同学共用时建议开标准账户，减少误装软件影响整台电脑。</li>
+    <li><strong>Microsoft 账户 vs 本地账户</strong>：用邮箱登录的是 Microsoft 账户（可跨设备同步设置）；只用用户名密码登录的是本地账户。两者都可以是管理员或标准用户。</li>
+    <li>可以在设置 → <span class="ui">账户</span> → <span class="ui">你的信息</span> 查看当前账户；点账户头像附近可以查看“账户设置”，或在控制面板 → 用户账户 → 管理其他账户里查看类型。</li>
+  </ul>
+
+  <h2 id="uac"><span class="sec-no">02</span>UAC 弹窗出现时怎么做</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>看懂 UAC 提示，安全地允许或拒绝管理员权限请求。</span></p>
+  <ol class="tutorial-steps">
+    <li>UAC（用户账户控制）弹窗会变暗屏幕并询问“是否允许此应用对你的设备进行更改”。先看弹窗上的<strong>应用名称和发布者</strong>。</li>
+    <li>如果是你自己刚打开的安装程序、设置工具或系统更新，核实名称无误后点 <span class="ui">是</span>。</li>
+    <li>如果弹窗来路不明（你在看网页/聊天时自己跳出），点 <span class="ui">否</span>；不要因为“点了才能继续”就同意。</li>
+    <li>以管理员运行程序：右键程序/快捷方式 → <span class="ui">以管理员身份运行</span>，会出现带盾牌的提示；只有确实需要改系统时才这样做。</li>
+    <li>不要关闭 UAC，也不要为了“省事”一直用 Administrator 内置账户登录；UAC 是拦住恶意修改的重要防线。</li>
+  </ol>
+
+  <h2 id="manage"><span class="sec-no">03</span>添加、切换、删除账户</h2>
+  <ol class="tutorial-steps">
+    <li>添加家人账户：设置 → <span class="ui">账户</span> → <span class="ui">家庭和其他用户</span> → <span class="ui">添加其他人</span>，按向导添加 Microsoft 账户或“我没有这个人的登录信息 → 添加一个没有 Microsoft 账户的用户”。</li>
+    <li>需要时给新账户分配“标准用户”权限；只有确实需要安装软件/管理系统的成员才设为管理员。</li>
+    <li>切换账户：开始菜单 → 点击头像 → 选择其他账户；或按 <code>Ctrl + Alt + Delete</code> → <span class="ui">切换用户</span>。切换前保存当前账户里正在编辑的文件。</li>
+    <li>删除账户：设置 → 账户 → 家庭和其他用户 → 选择账户 → 删除。删除前务必先登录该账户，把桌面、文档、图片等需要保留的文件复制到别处或另一个账户。</li>
+    <li>忘记密码：Microsoft 账户用登录页面“忘记密码”在线重置；本地账户需要提前设置安全问题/密码重置盘，或让管理员账户重置。这里不提供绕过密码的方法。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 删除账户前确认 3 件事</p>
+    <ul>
+      <li>该账户里的桌面、文档、下载、图片是否有要保留的文件（删除账户会删除其用户文件夹）。</li>
+      <li>当前登录的是另一个管理员账户，且至少保留一个可用的管理员账户。</li>
+      <li>不是系统内置的特殊账户；不确定的账户先别删，截图询问懂电脑的人。</li>
+    </ul>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>我是管理员，为什么打开某些程序还要弹 UAC？</summary>
+      <p>管理员账户平时也以标准权限运行，只有程序明确请求管理员权限时才弹 UAC 确认。这是 Windows 的正常保护机制，不是电脑坏了。</p>
+    </details>
+    <details>
+      <summary>为什么设置里要求用 PIN 而不是密码？</summary>
+      <p>PIN 只在这台设备上有效，绑定设备安全芯片后即使别人知道 PIN 也无法在其他电脑登录；Windows Hello 面容/指纹类似。PIN 不是银行卡密码，忘记后可以用账户密码验证重置。</p>
+    </details>
+    <details>
+      <summary>想改用户名或用户文件夹名怎么办？</summary>
+      <p>设置 → 账户 → 你的信息 → 更改名称可以改显示名，比较安全。用户文件夹（C:\Users\旧名）重命名涉及注册表与许多软件路径，新手不建议直接改；可在设置中新建本地账户并迁移文件更稳妥。</p>
+    </details>
+    <details>
+      <summary>电脑借给别人用，怎么临时保护隐私？</summary>
+      <p>为对方新建一个标准账户，用完可删除；退出前锁屏（<code>Win + L</code>）。不要在管理员账户里保存密码明文或免登录网银；重要文件可放在自己的账户文件夹中。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>管理员账户能改系统/装软件，日常使用同样受 UAC 保护；家人共用可加标准账户。</li>
+    <li>UAC 弹窗看清应用名称和发布者，不是自己启动的操作一律点“否”；不要关闭 UAC。</li>
+    <li>删账户前备份该账户桌面/文档/图片；至少保留一个可用的管理员账户。</li>
+    <li>Microsoft 账户与本地账户都是正常选择；忘记密码走官方重置，不找第三方“破解”。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

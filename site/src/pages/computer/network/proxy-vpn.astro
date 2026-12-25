@@ -1,0 +1,106 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：网页打不开先查代理和 VPN',
+  meta: '约 10 分钟 · 只检查，不懂的不要乱改',
+  steps: [
+    { href: '#what', title: '分清代理与 VPN', desc: '代理只影响部分程序的网络请求；VPN 像给整台电脑连一条加密通道' },
+    { href: '#proxy', title: '查看代理开关', desc: '设置 → 网络和 Internet → 代理 → 看「手动设置代理」是否开着' },
+    { href: '#vpn', title: '检查 VPN 连接', desc: '设置 → 网络和 Internet → VPN；不用时可断开，别删除学校/公司配置' },
+  ],
+  warn: {
+    label: '⚠️ 地址不认识时先别填新地址',
+    html: '不要随便在代理里填入陌生人给的服务器地址，也不要从不明来源下载“免费 VPN / 加速器”。只做“关闭自己不认识的代理设置”或“断开 VPN”这类可恢复的操作。',
+  },
+};
+---
+
+<TutorialLayout category="network" slug="proxy-vpn" quick={quick}>
+  <p class="tut-lede">
+    「浏览器突然打不开网页，但 QQ/微信还能发消息」——这类情况除了 DNS，还有一个常见原因：
+    电脑或浏览器开了<strong>代理</strong>，或者 <strong>VPN</strong> 没断开。这篇不教你“翻墙”或搭建代理，
+    只帮你看懂这两个设置在哪、什么时候该关，以及怎么不影响其他软件。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>代理和 VPN 分别是什么</h2>
+  <ul>
+    <li><strong>代理服务器</strong>：把某些网络请求先转给另一台服务器，再由它去访问网站。Windows 的「手动设置代理」通常只影响使用系统代理的程序（如大多数浏览器）。</li>
+    <li><strong>VPN</strong>：在电脑和远端的 VPN 服务器之间建立连接，常用于公司/学校的内部资源访问；连接后路由和 DNS 也可能随之改变。</li>
+    <li><strong>浏览器扩展代理</strong>：有的浏览器插件自己管代理，和 Windows 设置是两套东西，关掉系统代理后网页仍打不开时，要检查浏览器扩展。</li>
+    <li><strong>“加速器/梯子”</strong>：它们经常同时改代理和网卡设置，退出不干净就会留下断网或网页打不开的问题。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 怎么快速判断是不是它们的锅</p>
+    <p>如果<strong>所有浏览器</strong>都提示“无法连接到代理服务器”“ERR_PROXY_CONNECTION_FAILED”，而聊天软件能上网，优先查系统代理；如果只有某一个浏览器不行，查浏览器的代理/扩展设置。</p>
+  </div>
+
+  <h2 id="proxy"><span class="sec-no">02</span>查看 Windows 手动代理</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>确认系统代理是不是被打开了不认识的手动代理，并在需要时关闭。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + I</code> 打开设置，点 <span class="ui">网络和 Internet</span> → <span class="ui">代理</span>。</li>
+    <li>先看 <span class="ui">自动检测设置</span>：一般保持「开」即可。</li>
+    <li>看 <span class="ui">使用设置脚本</span>：如果你不知道这是什么、也没用过公司/学校配置，正常应为「关」；不确定就不要改。</li>
+    <li>看 <span class="ui">手动设置代理</span>：点右侧的 <span class="ui">设置</span>，查看「使用代理服务器」是否处于「开」。
+      <ul>
+        <li>如果开着，并且地址/端口是你不认识的（例如一串陌生 IP:7890），把它<strong>关掉</strong>，再点 <span class="ui">保存</span>。</li>
+        <li>如果这是你自己为了上网配置的（例如公司要求），不一定是问题；先记下地址和端口，再问负责的人。</li>
+      </ul>
+    </li>
+    <li>关闭后回到浏览器刷新网页（必要时关掉重开浏览器）。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 别乱填代理地址</p>
+    <p>代理地址不是“随便填一个就能上外网”。陌生人和网页让你填的代理可能是钓鱼或监听节点；如果只是上网异常，先关掉不明代理，而不是加新的。</p>
+  </div>
+
+  <h2 id="vpn"><span class="sec-no">03</span>检查 VPN 连接</h2>
+  <ol class="tutorial-steps">
+    <li>在 <span class="ui">网络和 Internet</span> 左侧/页面上方找到 <span class="ui">VPN</span>。</li>
+    <li>列表里显示你添加过的 VPN 连接。如果写着「已连接」而你现在不需要，点开它 → <span class="ui">断开连接</span>。</li>
+    <li>列表里如果有学校/公司或自己装的 VPN，<strong>不要随手删除配置</strong>，否则下次要重新填服务器和账号；可以先断开观察。</li>
+    <li>不确定某个 VPN 是谁装的：记下名字，问问使用这台电脑的其他人；别通过“删除”来修网。</li>
+    <li>VPN 断开后，回到任务栏网络图标，确认已回到正常 Wi-Fi/有线连接。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">🧩 浏览器扩展也要看</p>
+    <p>如果系统代理是关的、VPN 也没连，网页仍然打不开：打开浏览器设置 → 扩展/插件，暂时停用名称像“VPN、代理、加速”的扩展，再刷新页面看看。不用了就在扩展管理里移除。</p>
+  </div>
+
+  <h2 id="verify"><span class="sec-no">04</span>确认网络恢复正常</h2>
+  <ol class="tutorial-steps">
+    <li>打开两三个不同网站，确认都能正常加载，不再出现代理错误提示。</li>
+    <li>如果需要登录校内网/公司网，访问一个普通网页看看是否跳到认证页，按提示登录。</li>
+    <li>打开「设置 → 网络和 Internet → 代理」，确认手动代理已经关闭且保存成功。</li>
+    <li>若仍打不开网页，按 Wi-Fi 排查文章检查 DNS 和网关，不要反复安装来路不明的“修复工具”。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">05</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>关掉代理后网页还是打不开？</summary>
+      <p>先关掉浏览器所有窗口再重新打开（有些浏览器启动时缓存了代理设置）；再检查浏览器扩展和 VPN 是否仍然连接。最后运行终端命令 <code>ipconfig /flushdns</code> 刷新 DNS。</p>
+    </details>
+    <details>
+      <summary>为什么我退出某个软件后就不能上网了？</summary>
+      <p>这个软件可能修改了系统代理但没有恢复。按本文方法到「代理」页关闭手动代理（或把地址恢复为空），保存后即可。</p>
+    </details>
+    <details>
+      <summary>可以一直开着 VPN 吗？</summary>
+      <p>取决于它是什么：学校/公司 VPN 访问内部资源结束后应断开；来源不明的 VPN 可能记录你的流量并拖慢网络，不建议使用。不要把 VPN 当成杀毒或“加速”手段。</p>
+    </details>
+    <details>
+      <summary>我改了 DNS 或代理后又忘记了原来的设置？</summary>
+      <p>改动前应拍照记录原值。若已忘记，代理可先全部关闭并保存；DNS 可在网络适配器属性里改回“自动获得 DNS 服务器地址”。不会改也可以直接用命令 <code>ipconfig /all</code> 查看当前值。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">06</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>网页打不开先分清：所有浏览器不行 → 看系统代理/VPN；只有一个浏览器不行 → 看它的扩展和代理。</li>
+    <li>路径：设置 → 网络和 Internet → 代理 / VPN。</li>
+    <li>看到不认识的手动代理 → 关闭并保存；VPN 不用时断开，不随意删除配置。</li>
+    <li>不填陌生人给的代理地址，不下载不明免费 VPN/加速器；改不了就求助，别乱装修复工具。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

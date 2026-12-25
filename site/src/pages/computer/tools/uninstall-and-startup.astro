@@ -149,7 +149,16 @@ const quick = {
     <li>需要进一步确认时，按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 打开任务管理器，切到「启动应用」标签，能看到启动影响评级。</li>
   </ol>
 
-  <h2 id="faq"><span class="sec-no">06</span>常见问题</h2>
+  <h2 id="leftover"><span class="sec-no">06</span>卸载后的残留文件怎么处理</h2>
+  <ol class="tutorial-steps">
+    <li>卸载程序通常只删除自己安装时登记的文件；用户配置、缓存、存档可能留在 <code>C:\Users\你的用户名\AppData</code> 或“文档”里，这是正常现象。</li>
+    <li><strong>不要为了“清干净”去删除 Program Files、ProgramData 或注册表里的软件项</strong>：误删共享组件会导致其他软件打不开，注册表清理也没有实际提速效果。</li>
+    <li>确定某个软件已不再使用、且你能认出它的专属文件夹时，可以先把它改名/移动到别处观察几天，确认不影响其他软件后再决定是否删除；拿不准就保留。</li>
+    <li>重新安装同款软件时如果提示残留/修复，优先用该软件的官方卸载工具或官网说明清理，不要下载“卸载神器”。</li>
+    <li>装新软件请从官网或 <a href="/computer/tools/software-sourcing/">安全下载那篇</a> 的渠道获取，安装时注意取消捆绑勾选；压缩包来源见 <a href="/computer/tools/archive-tools/">解压与压缩包</a>，找不到文件用 <a href="/computer/tools/file-search/">文件搜索</a>。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
   <div class="faq">
     <details>
       <summary>卸载按钮是灰色的，怎么办？</summary>
@@ -173,7 +182,7 @@ const quick = {
     </details>
   </div>
 
-  <h2 id="summary"><span class="sec-no">07</span>一页总结</h2>
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
   <ul class="summary-list">
     <li>卸载软件：设置 → 应用 → 安装的应用 → 搜索 → 「…」→ 卸载，跟着向导走完；</li>
     <li>灰色卸载按钮、系统组件、驱动和运行库：别强行卸载；</li>

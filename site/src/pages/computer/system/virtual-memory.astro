@@ -1,0 +1,89 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：虚拟内存的 3 个结论',
+  meta: '约 10 分钟 · 知道就好，别乱改',
+  steps: [
+    { href: '#what', title: '它是什么', desc: '内存不够用时，Windows 把硬盘上的一块空间（页面文件）临时当内存用' },
+    { href: '#default', title: '默认怎么设置', desc: '绝大多数电脑保持「自动管理所有驱动器的分页文件大小」就够了' },
+    { href: '#trouble', title: '内存不足先查什么', desc: '任务管理器看内存占用 → 关掉多余软件 → 考虑加内存，而不是关掉虚拟内存' },
+  ],
+  warn: {
+    label: '⚠️ 新手不要关掉或设为 0',
+    html: '把虚拟内存（页面文件）关掉或设得太小，打开多个网页或大软件时可能<span class="quick-danger">直接崩溃、黑屏或提示内存不足</span>。这篇只讲概念和查看方法，不教改参数。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="virtual-memory" quick={quick}>
+  <p class="tut-lede">
+    「内存 16GB 了，虚拟内存还有用吗？」——有用。虚拟内存不是“假的骗人内存”，也不是把内存变快的魔法，
+    它是 Windows 在物理内存不够用时，把暂时不用的数据放到硬盘页面文件里的机制。
+    这篇用大白话讲清它是什么、什么时候不用管、多开软件变卡该怎么办。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>虚拟内存到底是什么</h2>
+  <ul>
+    <li><strong>物理内存（内存条）</strong>：速度很快，但不能无限大；你电脑的 8GB、16GB、32GB 指的就是它。</li>
+    <li><strong>虚拟内存 / 页面文件</strong>：Windows 在系统盘里维护一个隐藏文件（常见是 <code>pagefile.sys</code>），把暂时不活跃的内存数据先挪到硬盘上，腾出物理内存给当前正在用的程序。</li>
+    <li><strong>它不会让电脑变快</strong>：硬盘比内存慢得多，只是“不够用时别崩溃”的安全垫。</li>
+    <li><strong>它不是 C 盘清理的垃圾</strong>：那个几 GB 的 pagefile.sys 不能手动删除；删也删不掉，还会破坏系统设置。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 为什么 C 盘会看到“虚拟内存占用”？</p>
+    <p>在「设置 → 系统 → 关于」里看到的“已安装内存”是内存条大小；页面文件可能显示在存储分析或磁盘空间里，一般由 Windows 自动管理，大小会随使用动态变化。</p>
+  </div>
+
+  <h2 id="default"><span class="sec-no">02</span>默认设置 usually 就够了</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>确认系统是“自动管理”，而不是听信教程去关闭它。</span></p>
+  <ol class="tutorial-steps">
+    <li>右键开始菜单 → <span class="ui">系统</span>，或按 <code>Win + I</code> 打开设置 → <span class="ui">系统</span> → <span class="ui">系统信息</span>，查看“已安装内存”。</li>
+    <li>想看页面文件设置：右键开始菜单 → <span class="ui">系统</span> → 高级系统设置 →「性能」区域的 <span class="ui">设置</span> → <span class="ui">高级</span> →「虚拟内存」区域的 <span class="ui">更改</span>。</li>
+    <li>正常情况下，顶部 <span class="ui">自动管理所有驱动器的分页文件大小</span> 是勾选的。看到已勾选，<strong>直接关掉窗口就行</strong>，不用改任何数字。</li>
+    <li>如果没勾选，并且你从没手动改过，可以让身边懂电脑的人帮你确认，或重新勾选“自动管理”并确定；不要按网上“自定义 4096MB”的教程照抄。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 什么情况下才需要考虑调整</p>
+    <p>只有极少数情况需要动它：比如 C 盘空间特别小且你有另一块固定硬盘、内存极大且需要保留硬盘空间、或某些专业软件明确要求特定设置。
+    这些都属于进阶操作，<strong>改之前先创建系统还原点、备份重要文件，并记下原来的数字</strong>；不确定就不要改。</p>
+  </div>
+
+  <h2 id="trouble"><span class="sec-no">03</span>“内存不足”了怎么办</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Ctrl + Shift + Esc</code> 打开任务管理器 → <span class="ui">性能</span> → <span class="ui">内存</span>，看内存使用率是否长期接近 90% 以上。</li>
+    <li>回到 <span class="ui">进程</span>，点「内存」列标题排序，看看是谁在占内存：浏览器标签页、聊天软件、游戏、视频剪辑等。</li>
+    <li>先关闭暂时不用的浏览器标签和程序；浏览器装太多扩展也会占内存。</li>
+    <li>减少开机自启软件（设置 → 应用 → 启动），并重启电脑一次，排除长时间运行造成的占用堆积。</li>
+    <li>如果平时只是开几个网页就提示内存不足，先检查是否中了挖矿或恶意软件（用 Windows 安全中心快速扫描）；仍不够，最有效的办法是加装内存条，而不是关闭虚拟内存。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>虚拟内存越大电脑越快吗？</summary>
+      <p>不是。虚拟内存靠硬盘速度，远慢于内存条；设得过大只会多占硬盘空间。系统自动管理会按需调整，够用即可。</p>
+    </details>
+    <details>
+      <summary>关掉虚拟内存真的能提速吗？</summary>
+      <p>不能。关闭后程序可用的内存总量反而变少，多开几个网页或大软件时容易崩溃、游戏闪退。网上“关虚拟内存提速”的说法不适合新手照做。</p>
+    </details>
+    <details>
+      <summary>可以把页面文件放到 D 盘吗？</summary>
+      <p>技术上可以，但收益通常有限，而且移动后 C 盘的小故障转储文件（蓝屏诊断用）可能受影响。除非你明确知道自己在做什么，否则保持默认自动管理。</p>
+    </details>
+    <details>
+      <summary>提示“计算机内存不足，请关闭某些程序”该怎么办？</summary>
+      <p>先保存手头文档，关闭不用的程序或浏览器标签，再重启。反复出现时查看任务管理器内存占用，检查自启软件和恶意程序；物理内存确实太小就加内存。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>虚拟内存 = 内存不够时借用硬盘的页面文件，是安全垫，不是提速工具。</li>
+    <li>默认「自动管理所有驱动器的分页文件大小」就够了，新手不要关闭或乱改数字。</li>
+    <li>内存不足先关程序、清自启、查占用；硬件不足就加内存。</li>
+    <li>真要改设置，先建还原点、备份数据并记录原值；不确定就找人帮忙。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

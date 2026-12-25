@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/tutorial.css';
+
+const pitfalls = [
+  {
+    icon: '🧹',
+    title: '“一键优化 / 注册表清理 / 系统瘦身”神器',
+    talk: '“扫描出 3000 个垃圾和注册表错误，点一下全部修复，电脑快 10 倍！”',
+    risk: '这类工具常夸大问题、误删正常注册表项或系统组件，轻则功能异常，重则开不了机；它们本身还常带广告和捆绑软件。Windows 自带的存储清理和任务管理器已经够用。',
+    fix: '清理只用「设置 → 系统 → 存储」；加速先看任务管理器和开机自启。想清理软件残留，先按正常流程卸载，不确定的文件夹不要删。',
+    link: '/computer/cleanup/c-drive/',
+    linkText: 'C 盘清理新手指南',
+  },
+  {
+    icon: '🔑',
+    title: '“破解版 / 绿色版 / 去广告版”软件',
+    talk: '“正版太贵？这个版本永久免费、不用登录，关掉杀毒软件再运行就行。”',
+    risk: '破解补丁和注册机是最常见的木马载体；要求关闭杀毒、添加信任、给管理员权限的，更要警惕。所谓“绿色版”还可能被植入挖矿、广告或盗号程序。',
+    fix: '优先用正版、免费开源软件或官网提供的学生/个人免费版（如办公用 LibreOffice/WPS 个人版、图片用 GIMP、压缩用 7-Zip 官网版）。不要为了省钱拿个人数据冒险。',
+    link: '/computer/tools/software-sourcing/',
+    linkText: '软件去哪儿下载才安全',
+  },
+  {
+    icon: '⬇️',
+    title: '搜索下载时的“高速下载 / 安全下载”大按钮',
+    talk: '搜“某某软件下载”，页面里最显眼的是绿色大按钮，真正的官网反而排在下面。',
+    risk: '点了大按钮下载到的往往是“下载器”，装完后桌面多出一排软件、浏览器主页被改、弹窗不断。真正官网一般域名与品牌对应、页面简洁、有清晰的版本和更新记录。',
+    fix: '先核对网址和站点名称，再看页脚备案/公司信息；能用 Microsoft Store 或 winget 安装的优先用它们。下载后先看文件大小和数字签名，安装时选自定义并取消附加软件。',
+    link: '/computer/tools/software-sourcing/',
+    linkText: '官网与商店下载指南',
+  },
+  {
+    icon: '📞',
+    title: '假装官方客服：共享屏幕、验证码、远控',
+    talk: '“你的账号异常/快递理赔/电脑中病毒，请打开屏幕共享，我们帮你处理。”',
+    risk: '任何正规客服都不会让你下载不明软件共享屏幕，也不会索要短信验证码、银行卡密码或让你转账到“安全账户”。一旦共享屏幕，对方能看到你的密码和验证码。',
+    fix: '立即挂断或停止聊天；不下载、不共享、不转账。已经共享过：马上断开网络、改重要账号密码、检查银行流水，并告诉家人或报警。',
+    link: '/computer/system/security-basics/',
+    linkText: '安全防骗基础',
+  },
+  {
+    icon: '🛡️',
+    title: '“关闭杀毒 / 关闭 UAC / 关闭更新，电脑更快”',
+    talk: '“觉得卡就把 Defender、UAC、Windows 更新全关了，别让系统拖后腿。”',
+    risk: '这三样是系统安全底线。关闭后木马、勒索软件和浏览器劫持的风险明显上升；UAC 弹窗烦，但它能在程序偷偷改系统时提醒你。',
+    fix: '不要关 UAC、不要长期关闭杀毒、不要永久关闭更新。真觉得卡，按任务管理器→临时文件→开机自启→驱动的顺序排查。',
+    link: '/computer/system/uac/',
+    linkText: '看懂 UAC 弹窗',
+  },
+  {
+    icon: '💾',
+    title: '“分区大师一键扩容 / 合并分区”，自己乱调分区表',
+    talk: '“C 盘满了？下载这个分区工具拖一下就能把 D 盘空间合并过来，不用备份。”',
+    risk: '分区操作一旦断电、选错盘或中途取消，可能导致分区表损坏、整个盘数据丢失。有些工具还会捆绑推广软件。不是所有分区都支持无损相邻合并。',
+    fix: '先确认电脑有哪几块硬盘、备份重要数据；优先用 Windows 自带「磁盘管理」查看，扩容只处理相邻的未分配空间；不确定就先在虚拟机练习或找懂行的人。',
+    link: '/computer/cleanup/disk-partitions/',
+    linkText: '分区与磁盘管理常识',
+  },
+  {
+    icon: '⚙️',
+    title: '跟着“优化教程”乱改虚拟内存、服务、注册表',
+    talk: '“把虚拟内存关掉能提速”“精简系统服务 50 项，开机快一倍”——步骤只给几条命令，不问你的电脑配置。',
+    risk: '关闭虚拟内存后内存不足可能直接崩溃；禁用某些服务或改注册表会让声音、网络、打印或更新失效，事后很难查原因。',
+    fix: '虚拟内存默认自动管理，除非你明确知道内存不足且硬件条件允许，否则别改；优化前先创建系统还原点，只改你理解的具体设置并记下改了什么。',
+    link: '/computer/system/virtual-memory/',
+    linkText: '虚拟内存是什么',
+  },
+  {
+    icon: '📦',
+    title: '来路不明的“万能驱动 / 驱动大师 / 清理工具”',
+    talk: '“检测到你有 6 个驱动过期，点立即安装；顺便再扫描一下垃圾。”',
+    risk: '第三方驱动工具可能装错通用驱动、带推广软件，甚至要求关闭驱动签名。驱动不是越新越好，稳定比追新重要。',
+    fix: '一般系统更新就能装好大部分驱动；只有硬件异常（没声音、Wi-Fi 掉线、显卡报错、外设不识别）时才去电脑品牌官网或芯片/硬件官网下对应型号驱动。',
+    link: '/computer/tools/drivers/',
+    linkText: '驱动更新指南',
+  },
+  {
+    icon: '💸',
+    title: '“系统激活 / 重装工具”与付费“人工服务”',
+    talk: '“一键永久激活 Windows、Office，下载即用”；或“加QQ 50 元远程帮你重装系统”。',
+    risk: '激活脚本和“KMS 工具”常被植入后门，也可能违反许可协议；远程重装可能把重要数据清掉或装上捆绑版系统。电脑没坏到必须重装时，先按故障自查排查。',
+    fix: '尽量使用正版授权（学生可查学校提供的正版化渠道）；重装前一定备份个人文件，系统镜像从微软官网下载。遇到收费服务先弄清对方是谁、要做什么。',
+    link: '/computer/flow/',
+    linkText: '故障自查',
+  },
+];
+---
+
+<BaseLayout
+  title="电脑避坑专区：这些“神器”和“客服”别信"
+  description="Windows 电脑常见套路：一键优化、破解软件、高速下载、假客服、关闭杀毒、乱改分区与虚拟内存、万能驱动工具。看懂风险，用更安全的方法解决。"
+>
+  <div class="tutorial-page pitfalls-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/computer/">电脑</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">避坑专区</span>
+      </nav>
+
+      <header class="pc-hero">
+        <span class="kicker">COMPUTER · 避坑专区</span>
+        <h1>这些“神器”和“客服”，先别信</h1>
+        <p class="tut-lede">
+          电脑出问题时最容易被“一键解决”吸引。下面这些常见套路，不一定都是骗局，但风险往往比你想的大。
+          每条都写清<strong>常见话术、可能的后果、更安全的做法</strong>，以及对应的教程。
+        </p>
+        <div class="pc-hero-chips">
+          <span class="tut-chip">⚠️ 9 个常见坑</span>
+          <span class="tut-chip">✅ 配替代做法</span>
+          <span class="tut-chip">👶 新手友好</span>
+        </div>
+      </header>
+
+      <div class="tut-box tut-box--danger">
+        <p class="tut-box__title">🚨 一条通用底线</p>
+        <p>
+          凡是要求你<strong>关闭杀毒软件、共享屏幕、念短信验证码、转账、下载不明工具、给陌生程序管理员权限</strong>的，
+          先停下来；凡是承诺<strong>“一键优化”“永久免费破解”“无损分区不备份”</strong>的，先查清楚再决定。
+          不确定时，问懂行的朋友比随便下载一个工具更安全。
+        </p>
+      </div>
+
+      <div class="pitfall-grid">
+        {
+          pitfalls.map((item, i) => (
+            <section class="pitfall-card" aria-labelledby={`pitfall-title-${i}`}>
+              <div class="pitfall-head">
+                <span class="pitfall-icon" aria-hidden="true">{item.icon}</span>
+                <h2 id={`pitfall-title-${i}`}>{item.title}</h2>
+              </div>
+              <dl class="pitfall-dl">
+                <dt>常见话术</dt>
+                <dd class="pitfall-talk">“{item.talk}”</dd>
+                <dt>可能的风险</dt>
+                <dd>{item.risk}</dd>
+                <dt>更安全的做法</dt>
+                <dd>{item.fix}</dd>
+              </dl>
+              <a class="pitfall-link" href={item.link}>{item.linkText} →</a>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="pc-back-row">
+        <a class="category-pill" href="/computer/flow/">🧭 故障自查</a>
+        <a class="category-pill" href="/computer/cheatsheet/">📋 新手速查表</a>
+        <a class="category-pill" href="/computer/">← 电脑栏目首页</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .pitfalls-page { padding-bottom: 3rem; }
+  .pitfall-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+  .pitfall-card {
+    display: flex; flex-direction: column; gap: 0.7rem;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 1.1rem 1.2rem; box-shadow: var(--shadow-sm);
+  }
+  .pitfall-head { display: flex; align-items: flex-start; gap: 0.55rem; }
+  .pitfall-head h2 { margin: 0; font-size: 1.08rem; line-height: 1.45; }
+  .pitfall-icon { font-size: 1.35rem; flex: none; }
+  .pitfall-dl { margin: 0; display: grid; gap: 0.25rem; }
+  .pitfall-dl dt { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; }
+  .pitfall-dl dd { margin: 0 0 0.35rem; color: var(--text-soft); font-size: 0.92rem; line-height: 1.7; }
+  .pitfall-talk { padding: 0.5rem 0.7rem; background: var(--surface-2); border-left: 3px solid var(--primary-deep); border-radius: 0 8px 8px 0; color: var(--text) !important; }
+  .pitfall-link { margin-top: auto; align-self: flex-start; color: var(--link); font-size: 0.86rem; font-weight: 600; text-decoration: none; }
+  .pitfall-link:hover { text-decoration: underline; }
+  @media (max-width: 820px) {
+    .pitfall-grid { grid-template-columns: 1fr; }
+  }
+</style>

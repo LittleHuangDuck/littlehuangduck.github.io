@@ -1,0 +1,92 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：批量改名/批量处理先备份',
+  meta: '约 9 分钟 · 先拿测试文件练手',
+  steps: [
+    { href: '#gui', title: '能用图形界面优先用', desc: '资源管理器选中多个文件 → F2 自动批量改名（Win11），按「类型/日期」排序后改更稳' },
+    { href: '#cmd', title: 'CMD 的 for 循环批量改名', desc: '在测试文件夹里用 for %f in (*.txt) do ren "%f" "前缀_%f"；先 dir 确认范围再执行' },
+    { href: '#powershell', title: 'PowerShell 更灵活也更危险', desc: 'Get-ChildItem/Rename-Item 配合先 WhatIf 预览；不要直接复制网上看不懂的脚本，更别带 Remove-Item' },
+  ],
+  warn: {
+    label: '⚠️ 批量改名先备份，命令先预览',
+    html: '<span class="quick-danger">ren</span> 看似温和，但循环写错会改错文件/无限改名；PowerShell 的删除类命令（Remove-Item）不经过回收站。先在测试文件夹执行并看清预览结果。',
+  },
+};
+---
+
+<TutorialLayout category="commands" slug="batch-processing" quick={quick}>
+  <p class="tut-lede">
+    给几十张照片加日期前缀、把一批作业文件名统一格式——一个个重命名太累，用批量重命名效率很高。
+    但批量命令一旦范围写错，可能把整个文件夹的文件名改乱。下面按“图形界面 → CMD 循环 → PowerShell 预览”的顺序讲，
+    所有例子都在专门的测试文件夹里练。
+  </p>
+
+  <h2 id="gui"><span class="sec-no">01</span>先用资源管理器做普通批量改名</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>不写命令也能安全地把一批文件按统一格式重命名。</span></p>
+  <ol class="tutorial-steps">
+    <li>把要改名的文件放进单独文件夹，先<strong>复制一份备份</strong>；在文件资源管理器里按类型或修改日期排好序，避免顺序混乱。</li>
+    <li>选中需要改名的文件（可按 Ctrl 单独选或框选），按 <code>F2</code> 或右键 → <span class="ui">重命名</span>，输入新名字回车。</li>
+    <li>Windows 11 会自动给它们编号，例如 <code>照片 (1).jpg</code>、<code>照片 (2).jpg</code>；扩展名不需要改。</li>
+    <li>如果想只改扩展名/按规则批量替换某段文字：推荐用 Microsoft PowerToys 里的 PowerRename（控制面板/微软商店官方安装），它能预览替换结果再应用。</li>
+    <li>不确定文件名是否被其他程序占用：先关闭正在打开这些文件的软件。</li>
+  </ol>
+
+  <h2 id="cmd"><span class="sec-no">02</span>CMD 的 for 循环批量改名</h2>
+  <ol class="tutorial-steps">
+    <li>在 D 盘建测试目录：<code>mkdir D:\batch-test</code>，进入后放几个测试用 .txt 文件，比如 1.txt、2.txt、3.txt。</li>
+    <li>按 <code>Win + X</code> → <span class="ui">终端</span>，输入 <code>cmd</code> 回车或在地址栏输入 cmd；执行 <code>cd /d D:\batch-test</code>。</li>
+    <li>先查看范围：<code>dir</code>，确认只有你要处理的文件，且文件夹没有别的 txt。</li>
+    <li>给当前目录所有 .txt 加前缀 <code>作业_</code>：<code>for %f in (*.txt) do ren "%f" "作业_%f"</code>。循环变量在命令行里是单百分号，写进 .bat 文件时要用双百分号 <code>%%f</code>。</li>
+    <li>再输入 <code>dir</code> 检查结果：应看到 <code>作业_1.txt</code> 等。若要恢复原名，可以反向处理，但更简单的是删除测试文件夹用备份。</li>
+    <li>只处理某几个开头文件：<code>for %f in (a*.txt) do ...</code>；路径有空格时通配符匹配到带引号的 %f 仍要 <code>"%f"</code>。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 批量改名最常见的翻车原因</p>
+    <ul>
+      <li>在用户主目录/桌面直接跑 <code>for %f in (*) do ren ...</code>，把大量不相关文件一起改名。</li>
+      <li>包含空格/中文的文件名没加双引号，导致目标名截断或报错。</li>
+      <li>命令使用 <code>move</code>/<code>ren</code> 造成同名覆盖：Windows 资源管理器重命名同名一般提示，命令行 ren 可能直接覆盖/报错，所以务必先备份。</li>
+    </ul>
+  </div>
+
+  <h2 id="powershell"><span class="sec-no">03</span>PowerShell：先预览再改名</h2>
+  <ol class="tutorial-steps">
+    <li>PowerShell 循环更灵活。先只列文件、不改：<code>Get-ChildItem -Filter *.txt | Select-Object Name, LastWriteTime</code>。</li>
+    <li>用 <code>-WhatIf</code> 预览改名（不会真正执行）：
+      <code>Get-ChildItem -Filter *.txt | Rename-Item -NewName &#123; "作业_" + $_.Name &#125; -WhatIf</code></li>
+    <li>确认预览只包含测试文件后，去掉 <code>-WhatIf</code> 执行；再 <code>Get-ChildItem</code> 查看结果。</li>
+    <li>按序号改名时注意排序：<code>Get-ChildItem -Filter *.txt | Sort-Object Name | ForEach-Object -Begin &#123;$i=1&#125; -Process &#123; Rename-Item -LiteralPath $_.FullName -NewName ("文件_&#123;0:D2&#125;&#123;1&#125;" -f $i, $_.Extension) -WhatIf; $i++ &#125;</code>（也先只加 -WhatIf 看预览）。</li>
+    <li>不要直接复制网上的“一键整理脚本”“一键去重脚本”，尤其带 <code>Remove-Item</code>、<code>Invoke-WebRequest</code> 下载执行的命令；先理解每一段在干什么。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>批量改名失败了，文件会丢吗？</summary>
+      <p>改名本身通常不会丢内容，只改文件名；但若命令误匹配或覆盖同名文件仍可能找不到原文件。先找备份或查看资源管理器“重命名”是否可撤销；没有备份时不要继续反复运行同一命令，先 <code>dir</code> 看看当前文件名。</p>
+    </details>
+    <details>
+      <summary>为什么同样的 for 命令写进 .bat 就失效？</summary>
+      <p>批处理文件中变量要写成 <code>%%f</code>，直接在命令行窗口才用 <code>%f</code>；另外别在含特殊字符（&amp;、%、!、空格）的路径直接运行，路径用英文/先 cd 到目录更稳妥。</p>
+    </details>
+    <details>
+      <summary>有专门的重命名软件推荐吗？</summary>
+      <p>如果只是统一前缀/编号，资源管理器 F2 或 PowerToys PowerRename（微软官方）就够了。不要下载不知名“批量改名神器”，可能捆绑广告或要求付费解锁；不需要的可以卸载。</p>
+    </details>
+    <details>
+      <summary>批量转换图片格式/压缩视频也能用命令吗？</summary>
+      <p>可以，例如 ffmpeg 或 ImageMagick，但这些工具需要额外安装、参数复杂，新手优先用带预览的图形软件并先备份原文件。本文只讲改名/基本文件操作，不涉及视频压制。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>批量改名首选资源管理器选中 + F2，或用微软 PowerToys 的 PowerRename 预览后应用。</li>
+    <li>CMD 的 for 循环只在专门文件夹里练：先 <code>dir</code> 确认范围，文件名加双引号，批处理里用 <code>%%f</code>。</li>
+    <li>PowerShell 改名前先用 <code>-WhatIf</code> 预览；不要盲跑来源不明的脚本，尤其含删除/下载的命令。</li>
+    <li>操作前备份，出错别重复运行同一命令；频繁改名/整理可借助 Everything 搜索和分文件夹存放。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

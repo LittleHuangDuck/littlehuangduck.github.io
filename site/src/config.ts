@@ -46,6 +46,8 @@ export const NAV: NavItem[] = [
         icon: item.icon,
       })),
       { href: '/computer/cheatsheet/', label: '新手速查表', icon: '📋' },
+      { href: '/computer/flow/', label: '故障自查', icon: '🧭' },
+      { href: '/computer/pitfalls/', label: '避坑专区', icon: '⚠️' },
     ],
   },
   { href: '/projects/', label: '作品集' },

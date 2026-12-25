@@ -1,0 +1,84 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：SSD 不需要“碎片整理”',
+  meta: '约 8 分钟 · 系统自动优化，别手痒',
+  steps: [
+    { href: '#check', title: '先确认 TRIM 是开启的', desc: '终端运行 fsutil behavior query DisableDeleteNotify，看到 0 就是已开启（默认）' },
+    { href: '#optimize', title: '用系统“优化驱动器”走一遍', desc: 'Win+S 搜「优化驱动器」→ 选 C 盘 → 优化；SSD 实际执行的是 TRIM，不是传统整理' },
+    { href: '#habits', title: '让 SSD 长寿的习惯', desc: '留足空闲空间（10%–20%）、别塞满、固件更新走品牌工具，别装第三方“磁盘优化大师”' },
+  ],
+  warn: {
+    label: '⚠️ 不要对 SSD 做“碎片整理”',
+    html: '传统碎片整理会反复搬移数据，增加 SSD 写入磨损且几乎没收益；Windows 对 SSD 已默认执行 TRIM，保持系统默认即可。',
+  },
+};
+---
+
+<TutorialLayout category="cleanup" slug="ssd-trim" quick={quick}>
+  <p class="tut-lede">
+    电脑是固态硬盘（SSD）还是机械硬盘（HDD），维护方式不一样。很多“清理优化教程”还停留在机械硬盘时代，
+    对 SSD 做碎片整理反而白费写入寿命。这篇帮你判断磁盘类型、确认 TRIM，并用 Windows 自带工具完成优化。
+  </p>
+
+  <h2 id="check"><span class="sec-no">01</span>先分清 SSD 和 HDD</h2>
+  <ul>
+    <li><strong>SSD（固态硬盘）</strong>：没有机械马达，开机和打开软件快，怕持续写入和空间塞满；笔记本现在基本都是 SSD。</li>
+    <li><strong>HDD（机械硬盘）</strong>：有旋转盘片，大容量便宜，适合存冷数据/备份；传统“碎片整理”对它有帮助。</li>
+    <li>查看方法一：任务管理器 <code>Ctrl + Shift + Esc</code> → <span class="ui">性能</span> → <span class="ui">磁盘</span>，右上角会写“SSD”或“HDD”。</li>
+    <li>查看方法二：设置 → 系统 → 存储 → 高级存储设置 → 磁盘和卷，或按 <code>Win + X</code> → 磁盘管理，也能看到磁盘信息。</li>
+  </ul>
+
+  <h2 id="optimize"><span class="sec-no">02</span>确认 TRIM，并用优化驱动器</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>确认系统 TRIM 已开启，并能手动运行一次磁盘优化。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + X</code> → <span class="ui">终端</span>，输入 <code>fsutil behavior query DisableDeleteNotify</code> 回车。</li>
+    <li>看到 <code>NTFS DisableDeleteNotify = 0</code> 表示 TRIM 已启用（0=启用，1=禁用）。偶尔还有 ReFS 行，同样看是否为 0；若为 1，不要自己乱改注册表，先问品牌售后或查官方说明。</li>
+    <li>按 <code>Win + S</code> 搜 <span class="ui">优化驱动器</span>（或按 <code>Win + R</code> 输入 <code>dfrgui</code>）打开。</li>
+    <li>在列表选中 C 盘（或你的 SSD），“媒体类型”应显示“固态硬盘”；点 <span class="ui">优化</span>。SSD 实际执行的是发送 TRIM 指令，几秒到一分钟即可，不会像 HDD 那样长时间整理。</li>
+    <li>下面的“已计划的优化”保持“每周”开启即可；Windows 会自动在空闲时维护，通常不需要你手动频繁操作。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 “优化”对 SSD 到底做了什么</p>
+    <p>TRIM 告诉 SSD 哪些数据块已经删除可回收，让硬盘提前清理并维持写入速度。它<strong>不会</strong>移动文件数据，也不是“清空硬盘”。</p>
+  </div>
+
+  <h2 id="habits"><span class="sec-no">03</span>真正影响 SSD 寿命和速度的习惯</h2>
+  <ol class="tutorial-steps">
+    <li>别把 C 盘塞到只剩几百 MB：系统更新、临时文件和 SSD 预留空间都需要余量，建议至少保留 10%–20% 空闲（例如 512GB 盘留 50–100GB）。</li>
+    <li>不要把下载目录、视频缓存、游戏录屏全堆在 C 盘；用 <a href="/computer/cleanup/save-locations/">保存位置那篇</a> 把“新内容”默认位置改到 D 盘（有第二块盘时）。</li>
+    <li>不要天天跑“全盘清理/注册表清理/磁盘优化大师”之类的第三方工具；Windows 自带的存储感知和优化驱动器已经够用。</li>
+    <li>SSD 固件更新只从电脑品牌或 SSD 品牌官网下载对应型号工具；不要用不明来源的“固件升级包”，刷错可能导致硬盘无法识别。</li>
+    <li>电脑卡顿不一定是 SSD 问题，也可能是内存不足或后台程序太多；先按 <a href="/computer/tools/task-manager/">任务管理器</a> 排查。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>为什么优化驱动器里 C 盘媒体类型显示“固态硬盘”，旁边又能点“优化”？</summary>
+      <p>对 SSD 点“优化”就是运行 TRIM，不是碎片整理。Windows 识别到 SSD 后会自动切换为 TRIM 优化方式，可以放心点；对机械硬盘才执行传统整理。</p>
+    </details>
+    <details>
+      <summary>需要手动开启 TRIM 吗？</summary>
+      <p>Windows 10/11 默认已开启，无需操作。只有查询结果为 1 且你确定是系统/驱动问题，才按品牌说明或专业指导排查；新手不要自行修改。</p>
+    </details>
+    <details>
+      <summary>SSD 寿命是不是很短，写多了会坏？</summary>
+      <p>现代 SSD 寿命足够普通用户用很多年，正常每天办公、上网、看视频完全不必焦虑。真正要避免的是长期塞满和持续大量写入（如把机械硬盘式监控录像直接写满）及高温。</p>
+    </details>
+    <details>
+      <summary>固态硬盘也需要重启吗？</summary>
+      <p>系统更新、驱动安装、软件异常时重启是必要的；日常休眠/睡眠不重启也没问题。长期不关机可能让更新挂起或内存占用积累，建议隔几天重启一次。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>先确认硬盘类型：任务管理器性能页可看 SSD/HDD。</li>
+    <li>终端 `fsutil behavior query DisableDeleteNotify` 为 0 即默认启用 TRIM；无需修改。</li>
+    <li>系统“优化驱动器”每周自动运行；手动点一下只是发 TRIM，不是整理碎片。</li>
+    <li>保持 C 盘 10%–20% 空闲、别装第三方“优化大师”、固件更新走官方、卡顿先查任务管理器。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

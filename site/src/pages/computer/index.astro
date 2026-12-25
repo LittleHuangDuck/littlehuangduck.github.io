@@ -8,7 +8,7 @@ const categoryName = (slug: string) => getCategory(slug)?.name ?? slug;
 
 <BaseLayout
   title="电脑 · 新手也能看懂的 Windows 实用指南"
-  description="Windows 11 新手电脑使用指南：系统设置、清理优化、常用工具、命令、网络、备份。每一步都配真实截图，照着做就行。"
+  description="小煌鸭的 Windows 11 电脑学习笔记：系统设置、清理优化、常用工具、命令、网络、备份。面向新手和同学朋友，写着排查思路、操作步骤和避坑提醒，持续更新。"
 >
   <div class="tutorial-page">
     <div class="container">
@@ -22,24 +22,53 @@ const categoryName = (slug: string) => getCategory(slug)?.name ?? slug;
         <span class="kicker">COMPUTER · 电脑使用指南</span>
         <h1>电脑问题，照着做就行</h1>
         <p class="tut-lede">
-          这里把 Windows 11 日常最容易遇到的六类问题——系统设置、清理优化、常用工具、命令、网络、备份——写成新手能看懂、能照做的步骤教程。
-          每个关键步骤都配真实截图，并标出哪些地方不能乱动。
+          这里是小煌鸭写给同学、朋友和电脑新手的 Windows 电脑学习笔记。不堆砌术语，也不假装懂很多：
+          把 Windows 11 日常最容易遇到的六类问题——系统设置、清理优化、常用工具、命令、网络、备份——写成看得懂、能照做的步骤，
+          标出哪些地方不能乱动。
+        </p>
+        <p class="tut-lede">
+          内容来自日常踩坑、同学的高频问题和后续问卷调研，会持续更新；每篇都标注适用系统和最后更新时间，界面文字因系统版本略有差异时以你的电脑为准。
         </p>
         <div class="pc-hero-chips">
           <span class="tut-chip">📂 {PC_CATEGORIES.length} 个分类</span>
           <span class="tut-chip">📝 {PC_ARTICLES.length} 篇详解</span>
           <span class="tut-chip">🖼️ 真实截图</span>
           <span class="tut-chip">👶 新手友好</span>
+          <span class="tut-chip">🌱 持续更新</span>
         </div>
       </header>
+
+      <div class="tut-box tut-box--warn">
+        <p class="tut-box__title">⚠️ 操作前先看这句</p>
+        <p>
+          教程面向新手，但不能替你判断你的电脑里有什么重要数据。涉及<strong>分区、驱动、账户权限、磁盘清理、虚拟内存</strong>等设置时，
+          先看懂说明再动手；不确定时不要随意修改系统核心参数，重要资料先做好备份。遇到报错先拍照或记下原文，再按文章里的排查顺序处理。
+        </p>
+      </div>
 
       <section class="pc-resource-grid" aria-label="学习资源">
         <a class="pc-resource-card" href="/computer/cheatsheet/">
           <span class="pc-resource-icon" aria-hidden="true">📋</span>
           <span>
             <strong>新手速查表</strong>
-            <p>快捷键、常用命令、设置路径、常见问题和安全红线，一页看完，可打印贴桌边。</p>
+            <p>快捷键、常用命令、设置路径、排查清单和安全红线，一页看完，可打印贴桌边。</p>
             <em>打开速查表 →</em>
+          </span>
+        </a>
+        <a class="pc-resource-card" href="/computer/flow/">
+          <span class="pc-resource-icon" aria-hidden="true">🧭</span>
+          <span>
+            <strong>故障自查</strong>
+            <p>电脑卡顿、网页打不开、没声音、C 盘红了……先按文字流程图判断该往哪查。</p>
+            <em>开始自查 →</em>
+          </span>
+        </a>
+        <a class="pc-resource-card" href="/computer/pitfalls/">
+          <span class="pc-resource-icon" aria-hidden="true">⚠️</span>
+          <span>
+            <strong>避坑专区</strong>
+            <p>“一键优化”、破解软件、捆绑安装、虚假客服……认清常见套路和更安全的做法。</p>
+            <em>查看避坑指南 →</em>
           </span>
         </a>
       </section>
@@ -72,7 +101,7 @@ const categoryName = (slug: string) => getCategory(slug)?.name ?? slug;
         <div class="pc-section-head">
           <div>
             <h2 id="pc-articles-title">全部教程</h2>
-            <p>每篇都包含：一眼看懂的速览卡、分步操作、真实截图、验证方法、常见问题和一页总结。</p>
+            <p>每篇都包含：一眼看懂的速览卡、分步操作、验证方法、常见问题和一页总结；已有配图来自真实界面，新补充的专题先以文字步骤和检查清单为主，后续在虚拟机补拍截图。</p>
           </div>
         </div>
         <div class="pc-article-grid">
@@ -99,7 +128,8 @@ const categoryName = (slug: string) => getCategory(slug)?.name ?? slug;
         <p class="tut-box__title">📖 怎么看这些教程</p>
         <p>
           每篇开头都有一张「一眼看懂」速览卡，先把要做的 2～3 步看一遍；再跟着编号章节一步步做，遇到红色警告框就停下来多看一眼。
-          所有截图都来自真实的 Windows 11 设置界面，账户信息已打码；截图里的容量、数字来自演示电脑，你的电脑显示不同数字是完全正常的。
+          文中截图来自真实的 Windows 11 设置界面，账户等个人信息已打码；截图里的容量、数字来自演示电脑，你的电脑显示不同数字是完全正常的。
+          没有配图的新主题以文字步骤和检查清单为主，后续会在虚拟机里补拍，不拿网图或合成图冒充真实界面。
         </p>
       </div>
 

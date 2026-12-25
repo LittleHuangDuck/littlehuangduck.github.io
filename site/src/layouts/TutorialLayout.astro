@@ -39,6 +39,9 @@ if (!article || !cat) {
 
 const [y, m, d] = article.date.split('-').map(Number);
 const dateText = `${y} 年 ${m} 月 ${d} 日`;
+const updatedSource = article.updated ?? article.date;
+const [uy, um, ud] = updatedSource.split('-').map(Number);
+const updatedText = `${uy} 年 ${um} 月 ${ud} 日`;
 const index = PC_ARTICLES.indexOf(article);
 const prev = index > 0 ? PC_ARTICLES[index - 1] : undefined;
 const next = index < PC_ARTICLES.length - 1 ? PC_ARTICLES[index + 1] : undefined;
@@ -67,6 +70,10 @@ const next = index < PC_ARTICLES.length - 1 ? PC_ARTICLES[index + 1] : undefined
           <a class="category-pill" href={`/computer/${cat.slug}/`}>{cat.name}</a>
           <span class="meta-dot" aria-hidden="true"></span>
           <span>阅读约 {article.minutes} 分钟</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>适用系统：{article.os ?? 'Windows 11'}</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>最后更新：<time datetime={updatedSource}>{updatedText}</time></span>
         </div>
         <div class="tut-meta-chips">
           <span class="tut-chip">👶 {article.level}</span>
@@ -170,6 +177,8 @@ const next = index < PC_ARTICLES.length - 1 ? PC_ARTICLES[index + 1] : undefined
             </div>
             <div class="plan-links">
               <a href="/computer/cheatsheet/"><span>📋 新手速查表</span><span>→</span></a>
+              <a href="/computer/flow/"><span>🧭 故障自查</span><span>→</span></a>
+              <a href="/computer/pitfalls/"><span>⚠️ 避坑专区</span><span>→</span></a>
             </div>
             <p class="plan-note">从系统设置到备份还原，六类电脑问题一步步讲清楚。</p>
           </div>
@@ -178,3 +187,22 @@ const next = index < PC_ARTICLES.length - 1 ? PC_ARTICLES[index + 1] : undefined
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // 目录自动生成：以正文里的 h2[id] 为准，避免手写 TOC 漏项或写错锚点
+  const tocBox = document.querySelector('.tutorial-page .post-aside .toc');
+  const list = tocBox?.querySelector('ul');
+  const headings = document.querySelectorAll<HTMLElement>('.tutorial-page .post-main .prose h2[id]');
+  if (list && headings.length > 0) {
+    list.innerHTML = '';
+    headings.forEach((heading) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${heading.id}`;
+      const label = (heading.textContent ?? '').replace(/^\s*\d{2}\s*/, '').trim();
+      a.textContent = label || heading.id;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  }
+</script>

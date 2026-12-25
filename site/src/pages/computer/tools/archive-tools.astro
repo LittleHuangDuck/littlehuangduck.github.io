@@ -1,0 +1,84 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：压缩包处理的 3 步',
+  meta: '约 8 分钟 · 先解压，再看里面的文件',
+  steps: [
+    { href: '#what', title: '先分清压缩包和安装包', desc: '后缀为 .zip/.rar/.7z 是压缩包，双击看到文件夹列表；.exe/.msi 才是安装程序' },
+    { href: '#extract', title: '右键 → 全部解压缩', desc: 'Windows 11 自带 zip 解压；rar/7z 提示打不开时，再从 7-Zip 官网装免费工具' },
+    { href: '#safety', title: '解压后先别狂点', desc: '里面有 .exe/.bat 的，先确认来源；陌生文件用安全中心扫描' },
+  ],
+  warn: {
+    label: '⚠️ 压缩包里的文件更要多留个心眼',
+    html: '不解压看不了内容，但解压后不要直接双击奇怪程序。勒索软件/木马常伪装成“资料.zip → 作业.exe”。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="archive-tools" quick={quick}>
+  <p class="tut-lede">
+    老师发来一个 <code>.zip</code> 压缩包、同学传了 <code>.rar</code> 文件、软件安装包也是压缩的——到底怎么打开？
+    这篇讲清 Windows 11 自带解压怎么用、什么时候需要 7-Zip，以及打开压缩包时怎样避免中招。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>压缩包到底是什么</h2>
+  <ul>
+    <li>压缩包把一个或多个文件“打包”并变小，方便传输；常见后缀：<code>.zip</code>、<code>.rar</code>、<code>.7z</code>、<code>.tar.gz</code>。</li>
+    <li><strong>压缩包不是软件</strong>：要先解压，里面可能装着文档、图片，也可能装着程序（<code>.exe</code>）。</li>
+    <li>带密码的压缩包：输入发件人给的密码才能解压；网上下载的“解密工具”很多是广告或病毒。</li>
+    <li>Windows 11 自带 zip 支持：可直接打开、右键解压；新版 Windows 11 对 rar、7z 也能直接打开，但旧版本可能不行，这时才需要装 7-Zip。</li>
+  </ul>
+
+  <h2 id="extract"><span class="sec-no">02</span>用 Windows 自带功能解压</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把收到的压缩包安全解压到独立文件夹，避免文件散落一地。</span></p>
+  <ol class="tutorial-steps">
+    <li>在下载文件夹找到压缩包，右键它 → 选 <span class="ui">全部解压缩…</span> Windows 会弹出目标位置窗口。</li>
+    <li>目标文件夹建议单独建一个，例如 <span class="ui">D:\接收\项目资料</span>，避免直接解压到桌面/下载目录弄乱。</li>
+    <li>点 <span class="ui">提取</span> 等待完成；完成后自动打开新文件夹，检查文件数量是否完整。</li>
+    <li>如果是 <code>.rar</code>/<code>.7z</code> 且 Windows 提示“无法打开此文件”或让你去应用商店，先别乱点商店里的收费软件：到 <a href="https://www.7-zip.org/" target="_blank" rel="noopener">7-zip.org</a> 下载官方 7-Zip 安装后再右键解压。</li>
+    <li>手机发来的压缩包：先保存到手机或电脑的下载文件夹，再用电脑解压；不要在聊天软件里直接点陌生链接“在线解压”。</li>
+  </ol>
+
+  <h2 id="safety"><span class="sec-no">03</span>解压后的第一件事</h2>
+  <ol class="tutorial-steps">
+    <li>不要马上双击里面的 <code>.exe</code>、<code>.bat</code>、<code>.cmd</code>、<code>.scr</code> 文件，先看清名称和后缀。</li>
+    <li>如果是老师/同学发的作业材料，正常应该主要是文档（<code>.docx</code>、<code>.pdf</code>、<code>.pptx</code>）、图片或代码；若出现“答案.exe”或“打开前请关闭杀毒软件”，不要运行。</li>
+    <li>不确定安全时，右键解压出的文件 → <span class="ui">使用 Microsoft Defender 扫描</span>（或在 Windows 安全中心里扫描），等结果。</li>
+    <li>确认无用后，把压缩包本身删掉，只保留解压后的文件夹；下载的安装包安装完后也可删除。</li>
+    <li>解压失败/提示“文件损坏”：重新下载一次；仍失败说明源文件本身不完整，联系发送者重传。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 不装来路不明的解压软件</p>
+    <p>“快压”“2345 好压”“XX 解压缩”等常带广告弹窗或捆绑安装。Windows 自带 zip + 官方 7-Zip 足够了；不要从下载站随便装“压缩大师”。</p>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>zip 和 rar 有什么区别？我要不要都装？</summary>
+      <p>日常打包多数是 zip，Windows 11 自带即可；rar/7z 在部分旧系统上需要 7-Zip。装一个官方 7-Zip 就够，不需要同时装多个压缩管家。</p>
+    </details>
+    <details>
+      <summary>密码在哪？压缩包打不开怎么办？</summary>
+      <p>压缩包密码只能问发件人。不要下载“万能密码破解器”，也无法保证破解；网盘资源标明的密码要在解压前输入。若是自己加密后忘记密码，普通方法无法恢复。</p>
+    </details>
+    <details>
+      <summary>可以直接双击压缩包里的软件吗？</summary>
+      <p>不建议。可以打开查看，但运行程序前先解压出来并确认来源。部分恶意程序正是利用“压缩包看起来像文档”来骗点击。</p>
+    </details>
+    <details>
+      <summary>解压后出现很多乱码文件名？</summary>
+      <p>通常是压缩包创建时的编码不同。尝试用 7-Zip 或 Bandizip 打开（注意下载官方版本），或请发送者改用 zip 重新打包。乱码只是文件名显示问题，不影响内容。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>压缩包后缀是 .zip/.rar/.7z，需要先解压；Windows 11 自带 zip 解压。</li>
+    <li>rar/7z 打不开再装官方 7-Zip；拒绝山寨“压缩大师”。</li>
+    <li>解压到单独文件夹，不用管理员权限解压陌生压缩包。</li>
+    <li>解压后的 .exe/.bat 先确认来源和扫描，不关杀毒、不点“作业.exe”这类文件。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

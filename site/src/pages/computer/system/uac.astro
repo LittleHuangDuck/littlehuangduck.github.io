@@ -1,0 +1,95 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：UAC 弹窗 3 步判断',
+  meta: '约 8 分钟 · 看懂再点，别嫌烦',
+  steps: [
+    { href: '#what', title: '它是什么', desc: 'UAC 是安装软件、改系统设置时的管理员确认弹窗，不是病毒提示' },
+    { href: '#judge', title: '先看程序名和发布者', desc: '点「显示更多详细信息」；程序名陌生、发布者「未知」、不是你主动打开的 → 点「否」' },
+    { href: '#safety', title: '平常怎么用', desc: '不要关闭 UAC；只给官网下载、你确认要装的程序点「是」' },
+  ],
+  warn: {
+    label: '⚠️ 没打开任何程序却弹 UAC',
+    html: '如果你正躺着没操作，突然弹出应用要修改设备：先点 <span class="quick-danger">否</span>，再用 Windows 安全中心做一次快速扫描；别点「是」看它要干嘛。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="uac" quick={quick}>
+  <p class="tut-lede">
+    打开安装包或改某些设置时，屏幕会暗下来，弹出一个“你要允许此应用对你的设备进行更改吗”的窗口。
+    这不是病毒，而是 Windows 的<strong>用户账户控制（UAC）</strong>在问你“确定让这个程序动系统设置吗”。
+    学会看它的程序名和发布者，比直接点“是”安全得多。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>UAC 在保护什么</h2>
+  <ul>
+    <li>平时运行程序时，它们只有普通权限，不能随便改系统文件、驱动、启动项和账户设置。</li>
+    <li>当程序需要管理员权限时，Windows 会暂停屏幕、显示 UAC 弹窗，只有你点「是」才会授予权限。</li>
+    <li>它的主要作用是防<strong>程序偷偷改系统</strong>；如果你自己点「是」，它就会放行，所以判断要由你来做。</li>
+    <li>UAC 不是杀毒软件，不能用它代替 Windows 安全中心；但把 UAC 关掉会让恶意程序更容易得手。</li>
+  </ul>
+
+  <h2 id="judge"><span class="sec-no">02</span>弹窗出来了，怎么判断</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>能分清“自己主动装的可信软件”和“突然冒出来索要权限的程序”。</span></p>
+  <ol class="tutorial-steps">
+    <li>先看第一行：程序名字是不是你正在用的？例如你双击了官网下载的安装包，名字应该和软件对应。</li>
+    <li>点弹窗里的 <span class="ui">显示更多详细信息</span>，看「发布者」和「文件来源」。
+      <ul>
+        <li>发布者是可信公司（如 Microsoft Corporation）或你确认的软件作者，可以继续；</li>
+        <li>发布者显示 <strong>未知</strong>、程序名是一串乱码或“setup”“update”之类，先点「否」。</li>
+      </ul>
+    </li>
+    <li>再想你刚才做了什么：是你自己打开了安装包/设置工具，还是什么都没操作就弹出来了？不是你触发的，一律点 <span class="ui">否</span>。</li>
+    <li>判断可信后，如果只是你明确要安装或修改的设置，点 <span class="ui">是</span>；电脑没有管理员密码时可能需要输入密码，别把密码告诉别人。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 这些时候不要点「是」</p>
+    <p>QQ/微信里陌生人发来的 <code>.exe</code>、“作业答案.exe”、网页弹窗让你下载的“修复工具”、要求你关掉杀毒软件再允许的程序、名字像系统更新却让你等在原地的程序——先关掉，问来源或者删掉。</p>
+  </div>
+
+  <h2 id="repeated"><span class="sec-no">03</span>为什么老是弹同一个程序</h2>
+  <ul>
+    <li>有些软件每次启动都要写开机启动或系统服务，所以每次运行都请求管理员权限；这通常说明它设计如此，不代表中毒。</li>
+    <li>如果某个程序每几分钟就自己弹 UAC，且你没在用它，先点「否」，在任务管理器里看看是谁在后台运行，再决定是否卸载或查杀。</li>
+    <li>不要为了“清静”搜索“关闭 UAC”——关闭后所有程序默认都能改系统，风险更大。</li>
+    <li>确实想减少弹窗，可以让日常操作使用标准用户账户（而不是管理员账户），但这是正式的安全习惯，需要配合使用习惯调整；新手保持当前默认即可。</li>
+  </ul>
+
+  <h2 id="safety"><span class="sec-no">04</span>UAC 设置该动吗？</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + I</code> 打开设置 → <span class="ui">隐私和安全性</span> → <span class="ui">Windows 安全中心</span> → <span class="ui">账户保护</span>（不同版本名称可能略有差异）。</li>
+    <li>里面能看到「用户账户控制」相关设置；<strong>本教程建议保持默认级别</strong>，不要拖到最底端的“从不通知”。</li>
+    <li>如果你只是嫌弹窗多，回头看看最近装了什么软件；卸载不需要的软件，或安装时取消“让程序常驻/自启”选项，比关 UAC 安全。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">05</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>UAC 弹窗是不是电脑中病毒了？</summary>
+      <p>不一定。安装官方软件、改系统设置、更新驱动都可能弹。关键看程序名是不是你正在操作的那个、发布者是否可信；不认识且不是你打开的，点否。</p>
+    </details>
+    <details>
+      <summary>点了 UAC 的“是”会怎样？</summary>
+      <p>相当于允许这个程序以管理员权限运行，它可以修改系统设置、安装驱动或软件。所以只在确认来源可信时点「是」。</p>
+    </details>
+    <details>
+      <summary>能不能让 UAC 每次都直接同意？</summary>
+      <p>那是关闭 UAC，等于把安全门拆掉。除非这是你完全掌控的测试环境并且你知道后果，否则不要改。</p>
+    </details>
+    <details>
+      <summary>为什么安装软件时还提示“为了对电脑进行保护，已经阻止此应用”？</summary>
+      <p>可能是 SmartScreen 拦截了未签名的安装包。先确认下载来源是否官网；如果是官网仍被拦，可以点「更多信息」查看来源后决定，但绝不从来源不明的网盘/群文件里下载破解工具。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">06</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>UAC = 系统在问“是否允许这个程序使用管理员权限”，不是病毒。</li>
+    <li>点前看：程序名、发布者、是不是你主动打开的；不确定就点「否」。</li>
+    <li>不要关闭 UAC，也不要给陌生程序管理员权限。</li>
+    <li>没操作却反复弹窗：点否 → 查任务管理器 → Windows 安全中心快速扫描。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

@@ -193,7 +193,31 @@ const quick = {
     <li><strong>定期更新</strong>：重要作业/照片至少在完成后和每月固定日期各备份一次；给备份文件夹写上日期，避免旧备份覆盖新版本。</li>
   </ol>
 
-  <h2 id="faq"><span class="sec-no">08</span>常见问题</h2>
+  <h2 id="rule321"><span class="sec-no">08</span>3-2-1 原则：把“备份”真正落实</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>分清同步、还原点和文件备份，用最简单的 3-2-1 习惯保护重要资料。</span></p>
+  <ul>
+    <li><strong>3 份副本</strong>：重要文件除了电脑上的原件，至少再有 2 份副本。</li>
+    <li><strong>2 种介质</strong>：例如电脑内置硬盘 + U 盘/移动硬盘，或电脑 + 网盘；不要只放在同一块硬盘的不同文件夹。</li>
+    <li><strong>1 份异地</strong>：至少一份放在电脑之外，如家里另一处的移动硬盘或云盘，防止电脑丢失/损坏时全没了。</li>
+  </ul>
+  <table class="tut-table">
+    <thead>
+      <tr><th>工具</th><th>它保护什么</th><th>不能替代什么</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>手动复制到 U 盘/移动硬盘/网盘</td><td>你的个人文件原件副本</td><td>不能自动备份，需要自己记得更新</td></tr>
+      <tr><td>OneDrive / Windows 备份</td><td>方便地在多设备同步文件、记住部分偏好与应用列表</td><td>不是第二份独立备份；同步删除也可能同步到云端</td></tr>
+      <tr><td>系统还原点</td><td>系统文件、驱动、注册表设置</td><td>不保护个人文档、照片；不替代文件备份</td></tr>
+      <tr><td>重置此电脑 / 恢复出厂</td><td>把系统恢复到较干净的状态</td><td>不是备份，反而可能删除文件</td></tr>
+    </tbody>
+  </table>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 学生/办公重要资料清单</p>
+    <p>作业、论文、课件、证件扫描件、照片视频、项目源码、密码本（用密码管理器保存）至少每月手动复制一份到 U 盘或云盘；每学期开始和结束各做一次完整备份。云盘只放一份不算异地备份，U 盘长期不通电也可能损坏，至少保留两种不同介质。</p>
+  </div>
+  <p>误删文件后的具体找回顺序见 <a href="/computer/backup/recover-deleted-files/">文件误删了怎么办</a>；清理 C 盘或重装前，先参照本篇确认副本能打开。</p>
+
+  <h2 id="faq"><span class="sec-no">09</span>常见问题</h2>
   <div class="faq">
     <details>
       <summary>系统还原会删除我的文件吗？</summary>
@@ -217,7 +241,7 @@ const quick = {
     </details>
   </div>
 
-  <h2 id="summary"><span class="sec-no">09</span>一页总结</h2>
+  <h2 id="summary"><span class="sec-no">10</span>一页总结</h2>
   <ul class="summary-list">
     <li>文件备份、系统还原点、重置此电脑是三种不同的东西：文件靠外部副本，系统靠还原点，最后手段才是重置；</li>
     <li>Windows 备份依赖 OneDrive 同步，只记录应用列表/偏好；不能替代手动把重要文件存到 U 盘/移动硬盘；</li>

@@ -1,0 +1,110 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：把文件交给对的程序打开',
+  meta: '约 8 分钟 · 随时可以改回来',
+  steps: [
+    { href: '#what', title: '默认应用是什么', desc: 'Windows 用「文件关联」决定 .pdf、.jpg 等文件双击时由哪个程序打开' },
+    { href: '#bytype', title: '按文件类型设置', desc: '设置 → 应用 → 默认应用 → 搜索文件类型（如 PDF）→ 选程序' },
+    { href: '#openwith', title: '最快捷的方法：右键「打开方式」', desc: '右键文件 → 打开方式 → 选择其他应用 → 勾选「始终使用」' },
+  ],
+  warn: {
+    label: '⚠️ 别让“默认设置修改器”替你改',
+    html: '有些软件会偷偷改掉浏览器主页和文件关联。装完软件后发现双击文件变了程序，到 <span class="quick-danger">设置 → 应用 → 默认应用</span> 改回来即可，不用下载第三方修复工具。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="default-apps" quick={quick}>
+  <p class="tut-lede">
+    双击一张图片，却被拿去用浏览器打开；双击 PDF，跳出了不认识的软件——这不是文件坏了，
+    而是 Windows 的<strong>默认应用</strong>被改成了别的程序。这篇教你看懂它、按需要改回来，以及装完新软件后怎么保持自己的习惯。
+  </p>
+
+  <h2 id="what"><span class="sec-no">01</span>默认应用是什么</h2>
+  <ul>
+    <li><strong>默认应用</strong>就是 Windows 在双击某类文件时自动调用的程序，比如用“照片”打开图片、用“媒体播放器”打开视频。</li>
+    <li>它按文件类型（扩展名）或协议来分配：<code>.pdf</code>、<code>.jpg</code>、<code>.txt</code>、<code>http</code> 链接都能分别设置。</li>
+    <li>安装新软件时，如果一路点“下一步”，它可能把自己设成默认浏览器、默认看图或默认压缩软件。</li>
+    <li>改错完全没关系，随时可以重新选，不会删除你的文件。</li>
+  </ul>
+
+  <h2 id="bytype"><span class="sec-no">02</span>按文件类型修改默认程序</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>让某一种文件（例如 PDF 或 JPG）默认用你想要的软件打开。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + I</code> 打开设置，点左侧 <span class="ui">应用</span> → <span class="ui">默认应用</span>。</li>
+    <li>页面上方有搜索框「输入文件类型或链接类型」，输入例如 <code>.pdf</code> 或 <code>pdf</code>。</li>
+    <li>在搜索结果里点它，弹出可选应用列表，选择你安装的程序（例如 Microsoft Edge 或 WPS），点 <span class="ui">设为默认值</span>。</li>
+    <li>或者往下滚动，在「设置应用程序的默认值」里找到某个具体软件（例如「照片」），点开后查看它能处理的文件类型和链接类型，按需逐个勾选或切换。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/default-apps.png" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/default-apps.png" width="1400" height="851" loading="lazy" decoding="async" alt="Windows 11 设置中的「应用 > 默认应用」页面：上方是按文件类型或链接类型设置默认值的搜索框，下方是设置应用程序默认值的应用列表。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>「应用 &gt; 默认应用」页面。上方搜索框可以输入 .pdf、.jpg 等文件类型；下方应用列表部分已打码。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 浏览器有时需要在软件里单独设</p>
+    <p>改了系统默认浏览器后，个别浏览器仍会检查“是否设为默认浏览器”。打开该浏览器设置页，把默认浏览器、PDF 打开方式等一起确认一下即可。</p>
+  </div>
+
+  <h2 id="openwith"><span class="sec-no">03</span>最快捷的方法：右键「打开方式」</h2>
+  <ol class="tutorial-steps">
+    <li>在文件上单击右键，移到 <span class="ui">打开方式</span>。</li>
+    <li>如果想只用这一次，直接点 <span class="ui">选择其他应用</span> 或列表里的程序，不要勾选“始终”。</li>
+    <li>如果想以后都用这个程序，勾选 <span class="ui">始终使用此应用打开 .xxx 文件</span>，再点确定。</li>
+    <li>看不到想用的程序时，点 <span class="ui">在这台电脑上查找其他应用</span>，去它的安装文件夹选择主程序；不建议直接找 <code>.exe</code> 乱选。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 注意勾选项</p>
+    <p>只是临时换一次看图软件时，不要勾「始终使用」。另外，右键菜单里如果出现「打开方式 → 某优化大师/看图王」而你从没装过，先取消，去设置里检查默认应用、卸载可疑软件。</p>
+  </div>
+
+  <h2 id="reset"><span class="sec-no">04</span>装完软件后：检查被改掉的默认项</h2>
+  <ul>
+    <li>安装软件时选择 <span class="ui">自定义安装</span>，取消「设为主页」「设为默认浏览器」「关联所有图片/文档」等勾选项。</li>
+    <li>装完打开一看：浏览器主页、默认搜索引擎、默认 PDF/压缩软件有没有被改。</li>
+    <li>被改了就在设置 → 应用 → 默认应用 改回来；浏览器扩展里的可疑插件也一并移除。</li>
+    <li>在「默认应用」页面最下方有 <span class="ui">重置所有默认应用</span>，可以把全部关联恢复为 Windows 推荐值，但之后要重新按自己喜好设置一次。</li>
+  </ul>
+
+  <h2 id="verify"><span class="sec-no">05</span>怎么确认改好了</h2>
+  <ol class="tutorial-steps">
+    <li>回到桌面或文件资源管理器，找到一个对应类型的文件（例如一个 PDF）。</li>
+    <li>双击它，看看是否用你刚选的应用打开，文件图标也应该随之改变。</li>
+    <li>如果仍用旧程序打开，重启一次该文件夹，或右键 → 属性，确认「打开方式」是否变成了目标程序。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">06</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>改了默认应用，为什么双击文件还是旧程序？</summary>
+      <p>先确认你改的是对应扩展名（例如 .pdf 还是 .pdf 的其他关联），而不是链接类型；再检查该软件自己的设置里有没有“设为默认”。如果安装的是“绿色版/破解版”，也可能不断写回关联，建议卸载并从官方渠道安装。</p>
+    </details>
+    <details>
+      <summary>能不能同时用两个软件打开同一种文件？</summary>
+      <p>默认应用只能有一个。想临时用另一个，右键 →「打开方式」选一次即可，不必改默认。</p>
+    </details>
+    <details>
+      <summary>为什么列表里找不到需要的程序？</summary>
+      <p>先确认它已安装且能正常打开；部分软件需要先运行一次才会注册到列表。仍找不到时点「在这台电脑上查找其他应用」，到该软件的安装目录选择主程序。</p>
+    </details>
+    <details>
+      <summary>“重置所有默认应用”会删除我的文件吗？</summary>
+      <p>不会，它只恢复默认的打开程序；但自定义的关联会被清掉，需要的话重新设置。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">07</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>默认应用 = 双击文件时用哪个程序打开，随时能改。</li>
+    <li>按类型改：设置 → 应用 → 默认应用 → 搜索 <code>.pdf</code> 等 → 选程序。</li>
+    <li>临时换一次用右键「打开方式」，不勾「始终使用」；长期更换才勾选。</li>
+    <li>装软件时取消勾选“设为默认/关联文件”，发现被改就回来改回。</li>
+  </ul>
+</TutorialLayout>

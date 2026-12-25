@@ -1,0 +1,85 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：找文件的 3 个入口',
+  meta: '约 8 分钟 · 记得关键词就能找回',
+  steps: [
+    { href: '#start', title: '找不到就按 Win + S', desc: '开始菜单搜索软件、设置、文件和最近打开的文档' },
+    { href: '#explorer', title: '文件夹里的搜索框更精准', desc: '打开「此电脑」→ 进入大概位置 → 右上角搜关键词或 *.pdf 这样的通配符' },
+    { href: '#tips', title: '搜不到换个关键词', desc: '用部分文件名、修改日期、文件类型组合；文件太多了再用 Everything 免费工具' },
+  ],
+  warn: {
+    label: '⚠️ 搜索本身不会删文件',
+    html: '搜索框下面如果出现“找不到”，不代表文件没了；可能换了位置或名字。先别急着重装，用按日期排序再找找。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="file-search" quick={quick}>
+  <p class="tut-lede">
+    “刚才下载的表格去哪了？”“截图保存到哪了？”找文件不需要把每个文件夹点一遍。
+    Windows 11 自带三种搜索：开始菜单、文件资源管理器搜索框、以及设置里的搜索。
+    这篇带你用最快的方式找到电脑里的文件，并认识一个轻量小工具 Everything。
+  </p>
+
+  <h2 id="start"><span class="sec-no">01</span>最常用的：按 Win + S 开始搜索</h2>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + S</code>（或点任务栏搜索图标），输入文件名里记得的几个字，例如「实验报告」「ppt」。搜索结果会分“最佳匹配”“文档”“应用”等类别。</li>
+    <li>输入“设置”，可以快速打开系统设置项；输入“控制面板”等也可以。</li>
+    <li>如果只记得最近打开的文档，可以点「开始 → 最近使用的文件」，或在文件资源管理器里看 <span class="ui">快速访问</span> / 主页的最近文件。</li>
+    <li>点击结果就会打开文件所在程序；如果只需要看位置，可以右键结果看“打开文件位置”或“查看更多”。</li>
+  </ol>
+
+  <h2 id="explorer"><span class="sec-no">02</span>文件资源管理器里的搜索更精准</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>在某个盘或文件夹范围内，用关键词/类型/日期找到文件。</span></p>
+  <ol class="tutorial-steps">
+    <li>按 <code>Win + E</code> 打开文件资源管理器，先点左侧的 <span class="ui">此电脑</span>，再进入你猜测的文件所在的用户文件夹：桌面、文档、下载、图片或 D 盘。</li>
+    <li>点右上角搜索框，输入文件名中的一部分，例如「作业」「2024」；按 <code>Enter</code> 开始搜索。</li>
+    <li>结果出来后，可以在 <span class="ui">搜索选项</span> 里筛选类型、修改日期、大小；支持通配符，比如在文档里搜 <code>*.pdf</code> 只看 PDF，搜 <code>报告*</code> 只看以“报告”开头的文件。</li>
+    <li>如果知道大概在哪个文件夹，先双击进入该文件夹再搜索，范围更小、结果更快。</li>
+    <li>找到后右键 → <span class="ui">打开文件所在位置</span>；建议把常用文件夹固定到「快速访问」，下次直接点。</li>
+  </ol>
+
+  <h2 id="tips"><span class="sec-no">03</span>搜不到怎么办</h2>
+  <ol class="tutorial-steps">
+    <li>换关键词：用文件名的一部分，而不是完整句子；想不起名字就搜扩展名或试试近义词。</li>
+    <li>如果记得大概时间，进入 <span class="ui">此电脑</span> → 打开对应文件夹 → 点「修改日期」列标题排序，看最近文件。</li>
+    <li>打开文件所在软件：例如 Word 里最近文档列表、浏览器按 <code>Ctrl + J</code> 看下载记录和保存路径、微信打开「文件传输助手」或聊天文件。</li>
+    <li>检查回收站：可能误删到回收站了。</li>
+    <li>文件特别多（几万甚至几十万个）时，Windows 自带搜索会慢。可以装免费的 <strong>Everything</strong>（官网 voidtools.com/zh-cn），安装时只勾选必要组件、不装捆绑；输入几个字符就能秒搜文件名（只搜名称，不搜文档内容）。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 小习惯：让以后更好找</p>
+    <p>下载文件后立刻改成“日期+内容”的名字，例如 <code>2026-12-25 高数笔记.pdf</code>；按课程/项目建文件夹，比事后到处搜省心得多。</p>
+  </div>
+
+  <h2 id="faq"><span class="sec-no">04</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>Windows 搜索变慢或搜不到内容，要重建索引吗？</summary>
+      <p>可以检查「设置 → 隐私和安全性 → 搜索权限 → 高级索引选项」，确认文档、下载等位置已包含；重建索引需要一些时间。日常按文件名找文件，Everything 往往更快。</p>
+    </details>
+    <details>
+      <summary>What is the difference between searching and WeChat/QQ files?</summary>
+      <p>聊天软件接收的文件常保存在它们自己的文件夹里，Windows 搜索不一定覆盖到。可在微信/QQ的“设置 → 文件管理”看默认保存位置，再在该文件夹里搜，或者直接在聊天记录里查找。</p>
+    </details>
+    <details>
+      <summary>Everything 安全吗？要不要装？</summary>
+      <p>它是知名免费小工具，只读取 NTFS 文件索引，速度很快；务必从官网下载，不装第三方下载站的“Everything 中文增强版”。如果只是偶尔找文件，用 Windows 自带搜索就够。</p>
+    </details>
+    <details>
+      <summary>搜到的文件没有扩展名，怎么知道是什么类型？</summary>
+      <p>选中文件按 <code>Alt + Enter</code> 打开属性看文件类型；文件资源管理器顶部「查看 → 显示 → 文件扩展名」可以显示后缀，见 <a href="/computer/system/file-explorer/">文件资源管理器那篇</a>。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">05</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>Win + S 搜应用、设置和常见文档；文件资源管理器右上角搜索框更适合找具体文件。</li>
+    <li>记得大概位置先进入该文件夹再搜，关键词用部分文件名；支持 *.pdf 等通配符和日期筛选。</li>
+    <li>搜不到就换关键词、按日期排序、看软件最近文件/浏览器下载记录/回收站。</li>
+    <li>文件特别多可装官网 Everything；下载文件时改个好名字更省事。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

@@ -1,0 +1,121 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：文件资源管理器先会这 3 件事',
+  meta: '约 10 分钟 · 只看不改系统文件',
+  steps: [
+    { href: '#open', title: '打开文件资源管理器', desc: '按 Win + E；任务栏那个黄色文件夹图标也是它' },
+    { href: '#read', title: '看懂地址栏和左侧栏', desc: '地址栏显示当前位置；左侧是常用位置和磁盘，点一下就能跳过去' },
+    { href: '#ext', title: '打开文件扩展名显示', desc: '任意文件夹 → 查看 → 显示 → 勾选「文件扩展名」' },
+  ],
+  warn: {
+    label: '⚠️ 别乱动系统文件夹',
+    html: '不要重命名或移动 <span class="quick-danger">C:\\Windows、C:\\Program Files、C:\\ProgramData</span> 里的文件；清理和整理只在自己的文档、下载、桌面等文件夹里进行。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="file-explorer" quick={quick}>
+  <p class="tut-lede">
+    「我的文件到底存哪了？」这是很多新手第一次用电脑时最困惑的问题。Windows 里所有文件夹和磁盘，
+    几乎都通过同一个入口管理——<strong>文件资源管理器</strong>。学会打开它、看懂位置、显示扩展名，后面装软件、找作业、整理照片都会轻松很多。
+  </p>
+  <p>这篇只讲看懂和整理自己的文件，不会让你碰系统文件夹；所有操作都可以原路返回。</p>
+
+  <h2 id="what"><span class="sec-no">01</span>文件资源管理器是什么</h2>
+  <ul>
+    <li><strong>它就是一个看文件的窗口</strong>：左边是「地点」（文件夹/磁盘），右边是该位置里的文件和文件夹。</li>
+    <li><strong>文件夹可以套文件夹</strong>：像抽屉里放小盒子。位置会写成 <code>此电脑 → D:(D:) → 学习资料 → 作业</code> 这样的路径。</li>
+    <li><strong>文件有名字和扩展名</strong>：例如 <code>作业.docx</code>，最后一个点后面的 <code>docx</code> 是扩展名，告诉 Windows 该用什么程序打开。</li>
+    <li><strong>路径 = 文件的完整地址</strong>：以后别人让你找某个文件，或者设置默认保存位置，都会用到路径。</li>
+  </ul>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 记住一个入口</p>
+    <p>按 <code>Win + E</code> 随时打开文件资源管理器；<code>Win + R</code> 也可以输入 <code>explorer</code> 回车。</p>
+  </div>
+
+  <h2 id="open"><span class="sec-no">02</span>打开并认识窗口布局</h2>
+  <ol class="tutorial-steps">
+    <li>按键盘 <code>Win</code> + <code>E</code>，或者在任务栏点那个「黄色文件夹」图标。</li>
+    <li>窗口最上面是工具区：<span class="ui">新建</span>、<span class="ui">排序</span>、<span class="ui">查看</span>、搜索框等。</li>
+    <li>中间偏左是 <strong>地址栏</strong>：点空白处可看到当前位置；点某一段可以跳回上一级。</li>
+    <li>左侧是导航栏：<span class="ui">主文件夹</span>、<span class="ui">桌面</span>、<span class="ui">下载</span>、<span class="ui">文档</span>、<span class="ui">图片</span>、<span class="ui">此电脑</span> 等，点一下就能快速跳转。</li>
+    <li>右边大块区域显示当前文件夹里的内容；双击文件夹进入，双击文件用关联的程序打开。</li>
+  </ol>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">💡 下载的东西默认在哪？</p>
+    <p>浏览器下载的文件、微信/QQ 保存的文件，如果没有改过默认位置，通常都在「此电脑 → 下载」或「文档」里。可以在左侧栏直接点开找。</p>
+  </div>
+
+  <h2 id="read"><span class="sec-no">03</span>看懂地址栏和常用磁盘</h2>
+  <ul>
+    <li><strong>（C:）通常是系统盘</strong>：Windows 本身装在这里，容量容易被系统和临时文件占满，不要往 C 盘根目录乱放自己的大文件。</li>
+    <li><strong>（D:）或其他分区</strong>：部分电脑有独立的 D 盘，适合放自己的文档、照片和软件安装包；没有 D 盘时可以在 C 盘里新建个人文件夹。</li>
+    <li><strong>桌面 / 下载 / 文档</strong>：也是磁盘上的真实文件夹，只是被固定到了左侧栏方便点开。</li>
+    <li><strong>网络</strong>：显示局域网里的其他电脑或共享设备，新手不用管。</li>
+  </ul>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 看到这些文件夹别乱删</p>
+    <p><code>C:\Windows</code>、<code>C:\Program Files</code>、<code>C:\Program Files (x86)</code>、<code>C:\ProgramData</code> 和用户文件夹里名字以点开头的隐藏文件夹，属于系统或程序使用，不要手动改、移动或删除。</p>
+  </div>
+
+  <h2 id="ext"><span class="sec-no">04</span>打开「文件扩展名」显示</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>能一眼分辨 \.exe、\.docx、\.jpg、\.zip 等文件类型，避免改错后缀。</span></p>
+  <ol class="tutorial-steps">
+    <li>在任意文件夹窗口顶部点 <span class="ui">查看</span>。</li>
+    <li>在下拉菜单里找到 <span class="ui">显示</span>，把鼠标移过去。</li>
+    <li>勾选 <span class="ui">文件扩展名</span>。勾选后「作业.docx」会完整显示而不是只剩「作业」。</li>
+    <li>同一菜单里的 <span class="ui">隐藏的项目</span> 新手不建议勾选；不确定的文件别乱改名。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 改扩展名 ≠ 转换格式</p>
+    <p>把 <code>照片.jpg</code> 改成 <code>照片.png</code> 并不会真的变成 PNG 图片，反而可能打不开。想改格式请用软件的「另存为」或导出功能。</p>
+  </div>
+
+  <h2 id="manage"><span class="sec-no">05</span>复制、移动、重命名和新建文件夹</h2>
+  <ol class="tutorial-steps">
+    <li><strong>新建文件夹</strong>：在空白处右键 → <span class="ui">新建</span> → <span class="ui">文件夹</span>，输入名字按回车。建议按「课程 / 照片 / 作业」等分类起名。</li>
+    <li><strong>复制</strong>：选中文件右键 → <span class="ui">复制</span>，到目标文件夹空白处右键 → <span class="ui">粘贴</span>。快捷键是 <code>Ctrl + C</code> / <code>Ctrl + V</code>。</li>
+    <li><strong>移动</strong>：<code>Ctrl + X</code> 剪切后到目的地 <code>Ctrl + V</code>。复制会留两份，剪切只留一份，新手整理文件建议先「复制」确认没问题再删原文件。</li>
+    <li><strong>拖动文件</strong>：同一块磁盘内拖动通常是移动；拖到另一块磁盘通常是复制。拿不准就用右键复制粘贴。</li>
+    <li><strong>重命名</strong>：选中文件按 <code>F2</code> 或右键 → 重命名，改完按回车。</li>
+    <li><strong>删除</strong>：选中后按 <code>Delete</code> 会进回收站，误删还能还原；<code>Shift + Delete</code> 会永久删除，新手别用。</li>
+  </ol>
+
+  <h2 id="verify"><span class="sec-no">06</span>不确定时怎么恢复</h2>
+  <ul>
+    <li>刚改错名字或移错位置：马上按 <code>Ctrl + Z</code> 撤销上一步操作。</li>
+    <li>误删文件：打开桌面「回收站」，找到文件右键 → <span class="ui">还原</span>，或参考我们的误删找回文章。</li>
+    <li>不确定某个文件有没有用：先复制到别处或先打包备份，不要直接删除。</li>
+  </ul>
+
+  <h2 id="faq"><span class="sec-no">07</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>为什么我的文件资源管理器左边没有 D 盘？</summary>
+      <p>先点左侧的「此电脑」展开看看。如果里面只有 C 盘，说明这块硬盘可能只有一个分区，或者电脑只有一块硬盘；没有 D 盘也不用强行创建，可以在 C 盘里建自己的文件夹。</p>
+    </details>
+    <details>
+      <summary>删除文件后回收站里找不到？</summary>
+      <p>可能是文件太大被直接跳过回收站，或使用了 Shift + Delete，也可能被清理软件清空了。如果那个盘还在使用，先停止往该盘写入，再看看是否有 OneDrive/备份可恢复。</p>
+    </details>
+    <details>
+      <summary>文件夹显示成奇怪的名字或图标？</summary>
+      <p>先检查是否误改了扩展名，或文件关联被别的软件抢走。可以右键文件 →「打开方式」重新选择程序；不要安装所谓「图标修复大师」。</p>
+    </details>
+    <details>
+      <summary>可以删除 C 盘里不认识的大文件夹吗？</summary>
+      <p>不要直接删。先用「设置 → 系统 → 存储」清理临时文件和无用应用；C 盘根目录下不认识的大文件夹通常是系统或软件数据，删除可能导致软件打不开。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">08</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>打开资源管理器：<code>Win + E</code>；位置在地址栏，左边是快捷入口。</li>
+    <li>自己的文件按「文件夹套文件夹」归类，别往 C 盘根目录堆。</li>
+    <li>查看 → 显示 → 文件扩展名，避免改错后缀。</li>
+    <li>整理用复制/移动，重命名按 <code>F2</code>，删除先进回收站；不碰 Windows、Program Files 等系统文件夹。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>

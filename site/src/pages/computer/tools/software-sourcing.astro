@@ -1,0 +1,93 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const quick = {
+  title: '⚡ 一眼看懂：找对下载入口的 3 步',
+  meta: '约 10 分钟 · 不装全家桶',
+  steps: [
+    { href: '#official', title: '先找官网或微软商店', desc: '搜「软件名 + 官网」，认准官方页面；不确定就优先 Microsoft Store' },
+    { href: '#fake', title: '避开“高速下载”和绿色版', desc: '下载站的大按钮常是广告下载器；破解/绿色版可能带木马或被改过' },
+    { href: '#install', title: '安装时逐步看选项', desc: '选「自定义安装」，取消“推荐软件”“设为主页”“开机自启”等勾选' },
+  ],
+  warn: {
+    label: '⚠️ 认准一个原则',
+    html: '凡是要求你<span class="quick-danger">先关闭杀毒软件、先加微信/QQ、先付费解密</span>才能安装的软件，先停下来；大概率不是正常软件。',
+  },
+};
+---
+
+<TutorialLayout category="tools" slug="software-sourcing" quick={quick}>
+  <p class="tut-lede">
+    很多“电脑中毒”“桌面多了一堆图标”“浏览器主页被改”，源头都不是黑客，而是下载了假的安装包。
+    这篇讲清楚去哪里找软件、安装时要看哪几个选项，以及不想装任何来源不明的东西时该怎么办。
+  </p>
+
+  <h2 id="official"><span class="sec-no">01</span>优先选择：官网和微软商店</h2>
+  <ol class="tutorial-steps">
+    <li>打开浏览器，搜索 <span class="ui">软件名 + 官网</span>，例如“7-Zip 官网”“VLC 官网”。仔细看搜索结果地址，优先带官方域名或可信官方标识的条目。</li>
+    <li>进入官网后找 <span class="ui">下载</span> 或 <span class="ui">Download</span> 按钮。下载的是安装包（<code>.exe</code>/<code>.msi</code>）或压缩包（<code>.zip</code>）。</li>
+    <li>在 Windows 11 上，也可以先打开开始菜单里的 <span class="ui">Microsoft Store</span>，搜索软件名。商店应用由微软审核和自动更新，来源相对清晰；但有些软件商店里没有。</li>
+    <li>安装前看文件名和大小是否合理，发布者是不是该软件公司；带“高速下载器”“安全浏览器”字样的不是你要的原版。</li>
+  </ol>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">💡 学校/公司要求装的软件</p>
+    <p>通过学校或公司的官方渠道（校园网认证页面、信息中心通知、内部下载页）获取，不要从同学转发的网盘链接或 QQ 群文件安装不明“破解版”。</p>
+  </div>
+
+  <h2 id="fake"><span class="sec-no">02</span>常见下载陷阱</h2>
+  <ul>
+    <li><strong>下载站大按钮</strong>：页面上最大最显眼的“高速下载”“安全下载”“一键安装”经常是广告下载器；真正的下载链接通常在页面底部，标着“普通下载”“本地下载”“官方下载”。</li>
+    <li><strong>钓鱼搜索结果</strong>：搜索到的“XX官方下载”可能是山寨网站，域名里多出奇怪单词或字母；不确定就对比官网名称或从维基百科/知名软件目录查找官网链接。</li>
+    <li><strong>破解版/绿色版/修改版</strong>：可能被植入木马、挖矿程序或弹窗广告，也常常破坏系统组件；正版免费软件很多，付费软件按需购买或用官方试用。</li>
+    <li><strong>假更新弹窗</strong>：浏览器或桌面弹出“Flash 需要更新”“Chrome 更新”但按钮是“立即安装”的网页——关掉网页，不要点；更新只从浏览器设置→关于或官网做。</li>
+    <li><strong>“驱动/清理/加速”工具</strong>：新手不需要装一堆“电脑管家”“一键优化”；Windows 自带安全和清理工具已够日常使用。</li>
+  </ul>
+
+  <h2 id="install"><span class="sec-no">03</span>安装时注意这几处勾选</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>把软件装上去，但不额外装进“全家桶”。</span></p>
+  <ol class="tutorial-steps">
+    <li>双击安装包前，确认 UAC 弹窗里的程序名和发布者；不确定见 <a href="/computer/system/uac/">UAC 那篇</a>。</li>
+    <li>安装界面出现 <span class="ui">自定义安装</span> / <span class="ui">自定义选项</span> 时优先点它；没有就选“详细安装”，不选“极速安装/一键安装”。</li>
+    <li>逐页看复选框：取消「推荐安装其他软件」「设置 XX 为首页」「安装浏览器插件」「加入用户体验改进计划」等勾；只保留你需要的选项。</li>
+    <li>如果安装界面要求扫描二维码、关注公众号、登录陌生网站才能继续，直接关掉安装程序，回到官网重新找正确的下载链接。</li>
+    <li>装完后检查开始菜单和桌面，是否多出了不认识的应用，比如“XX 浏览器”“XX 壁纸”“XX 看图”。有的话到「设置 → 应用 → 安装的应用」卸载。</li>
+  </ol>
+
+  <h2 id="check"><span class="sec-no">04</span>怀疑下载了假软件怎么办</h2>
+  <ol class="tutorial-steps">
+    <li>先别打开或登录任何账号；如果已经打开并出现广告，按 <code>Alt + F4</code> 关掉，不要点弹窗里的“修复”“确定”。</li>
+    <li>打开「设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护」，点 <span class="ui">快速扫描</span>；必要时运行 <span class="ui">扫描选项 → Microsoft Defender 脱机扫描</span>。</li>
+    <li>回到「设置 → 应用 → 安装的应用」，按最近安装日期排序，卸载刚才装的陌生程序。</li>
+    <li>浏览器主页/搜索引擎被改：在浏览器设置里恢复正常，并移除不认识的扩展程序；如有困难可重新安装官方浏览器。</li>
+    <li>已输入账号密码或支付信息：立即改密码并开启两步验证，联系家人/官方客服处理。</li>
+  </ol>
+
+  <h2 id="faq"><span class="sec-no">05</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>免费软件还要不要下载站？</summary>
+      <p>如果能在官网/微软商店找到，就优先官网或商店；有些开源软件在 GitHub Releases 发布，认准项目官方页面。下载站只在不得已时用，并坚持点“普通下载”、走自定义安装。</p>
+    </details>
+    <details>
+      <summary>怎么判断一个下载站是不是正规？</summary>
+      <p>看网址是否为官网（如 7-zip.org、videolan.org），页面是否有广告大按钮；第三方下载站（如华军、太平洋等）常是历史资源站，但不要点高速下载器。最稳妥是官网。</p>
+    </details>
+    <details>
+      <summary>为什么装完某个软件，浏览器多了个主页和工具栏？</summary>
+      <p>安装时默认勾选了推广选项，或下载到了捆绑安装包。在安装的应用里卸载多余的“XX 浏览器/工具栏”，再到浏览器设置里改回主页和搜索引擎。</p>
+    </details>
+    <details>
+      <summary>Windows 安全中心提示“未知发布者”的安装包还能装吗？</summary>
+      <p>先确认来源是否可信。如果是官网下载的免费小工具，可能是作者没买代码签名证书；如果来源是网盘、群文件或破解站，建议不要装。装前可用安全中心扫描安装包，但仍不能保证安全。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">06</span>一页总结</h2>
+  <ul class="summary-list">
+    <li>下载软件先找官网或 Microsoft Store，避开“高速下载器”、破解版和绿色版。</li>
+    <li>安装选自定义，取消捆绑软件、改主页、装插件、自启等默认勾选。</li>
+    <li>手机扫码/加微信/关杀毒才能安装的软件，先停下来；装完检查有没有多出不认识的应用。</li>
+    <li>怀疑装到假软件：关弹窗、断网、用 Windows 安全中心扫描、卸载最近安装的陌生程序。</li>
+  </ul>
+  <p class="no-shot-note">📷 本篇以文字步骤和界面路径为主，后续会在虚拟机环境中补拍真实截图并更新。</p>
+</TutorialLayout>
