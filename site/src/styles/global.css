@@ -1637,15 +1637,39 @@ a.post-card:hover {
 }
 
 .giscus {
+  position: relative;
+  min-height: 170px;
   margin-top: 0.2rem;
+}
+
+.giscus::before {
+  content: '正在加载评论组件…（由 giscus 提供，网络较慢时可能需要几秒）';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .giscus iframe,
 .giscus-frame {
+  position: relative;
+  z-index: 1;
   width: 100% !important;
   max-width: 100%;
   border: 0;
   color-scheme: normal;
+}
+
+.giscus iframe.giscus-frame--loading {
+  opacity: 0;
 }
 
 .guestbook-tip {
