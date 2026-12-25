@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../config';
 
-const updated = '2026 年 12 月 24 日';
+const updated = '2026 年 12 月 25 日';
 const sections = [
   { id: 'scope', no: '01', title: '适用范围' },
   { id: 'collect', no: '02', title: '本站主动收集哪些信息' },
@@ -22,7 +22,7 @@ const sections = [
 
 <BaseLayout
   title="隐私政策"
-  description="小煌鸭的小站隐私政策：本站不设置账号、不使用 Cookie 与流量统计；主题和特效偏好只保存在你的浏览器；网站托管在 GitHub Pages；giscus 评论与留言功能当前尚未启用。"
+  description="小煌鸭的小站隐私政策：本站不设置账号、不使用 Cookie 与流量统计；主题和特效偏好只保存在你的浏览器；网站托管在 GitHub Pages；留言和文章评论使用基于 GitHub Discussions 的 giscus。"
 >
   <div class="container privacy-page">
     <PageHead
@@ -34,7 +34,7 @@ const sections = [
     <div class="privacy-meta">
       <span>最后更新：{updated}</span>
       <span>生效日期：{updated}</span>
-      <span>版本：v1.0</span>
+      <span>版本：v1.1</span>
     </div>
 
     <section class="card privacy-summary" aria-labelledby="privacy-summary-title">
@@ -44,7 +44,7 @@ const sections = [
         <li><strong>没有账号、没有表单、没有第三方统计或广告脚本。</strong>浏览本站不需要注册，也不需要填写姓名、邮箱或手机号。</li>
         <li><strong>本站自己不使用 Cookie。</strong>深浅色主题、鼠标粒子特效开关和“看过首次隐私提示”的记录只保存在你的浏览器本地（localStorage），不会上传到服务器。</li>
         <li><strong>搜索完全在本地完成。</strong>搜索词不会发给本站或任何第三方，匹配用的是页面加载下来的静态索引。</li>
-        <li><strong>本站托管在 GitHub Pages。</strong>访问请求由 GitHub 处理，可能产生访问日志；评论和留言功能目前尚未启用，启用后会使用 GitHub 与 giscus。</li>
+        <li><strong>本站托管在 GitHub Pages。</strong>访问请求由 GitHub 处理，可能产生访问日志；留言和文章评论使用 giscus（基于 GitHub Discussions），不登录也能正常阅读本站，登录 GitHub 后才能发言。</li>
       </ul>
     </section>
 
@@ -125,11 +125,11 @@ const sections = [
       <section id="comments">
         <h2><span class="sec-no">05</span>评论与留言（giscus）</h2>
         <p>
-          <strong>截至本政策更新之日，本站的评论区和留言板尚未启用</strong>，页面上只显示“评论区还在装修中”的提示，不会加载评论脚本，也不会要求你登录任何账号。
+          <strong>本站的留言板和文章评论区已启用基于 giscus 的评论功能</strong>。打开留言板或带评论区的文章时，页面会从 <code>giscus.app</code> 加载评论组件，并读取本站 GitHub 仓库的 Discussions 内容来显示评论。
         </p>
-        <p>如果以后启用基于 giscus 的评论和留言功能，请注意：</p>
+        <p>使用评论和留言功能时，请注意：</p>
         <ul>
-          <li>giscus 会从 <code>giscus.app</code> 加载评论组件，并使用 GitHub 账号登录授权。</li>
+          <li>浏览评论内容不需要登录（本站也没有账号系统）；发表评论需要登录 GitHub 账号，并授权 giscus 应用。</li>
           <li>你的评论内容、GitHub 用户名和头像会保存在本站 GitHub 仓库的 Discussions 中，默认是公开可见的。</li>
           <li>giscus 和 GitHub 可能会使用它们自己的 Cookie、本地存储或日志，具体规则由它们各自的隐私政策说明，本站无法控制。</li>
           <li>评论和留言是自愿参与的功能。不登录、不留言不会影响你浏览本站；你可以在 GitHub 上删除自己发布的内容，或联系我协助处理。</li>
@@ -148,7 +148,7 @@ const sections = [
         <ul>
           <li>本站<strong>不会出售、出租或交易</strong>任何与你有关的信息。</li>
           <li>本站<strong>不会将</strong>你的信息用于广告画像、精准营销或与本站无关的商业推广。</li>
-          <li>除实现第 03–05 节所述的必要功能（托管、未来的评论服务）或法律法规要求外，本站不会主动向第三方提供你的个人信息。</li>
+          <li>除实现第 03–05 节所述的必要功能（托管、评论服务）或法律法规要求外，本站不会主动向第三方提供你的个人信息。</li>
         </ul>
       </section>
 
@@ -156,8 +156,8 @@ const sections = [
         <h2><span class="sec-no">08</span>你的选择与权利</h2>
         <ul>
           <li><strong>清除本地偏好：</strong>在浏览器中清除本站网站数据，即可删除 <code>theme</code>、<code>effects</code> 与 <code>privacy-ack</code> 这几项本地记录。</li>
-          <li><strong>拒绝或限制 Cookie / 脚本：</strong>本站自身不使用 Cookie；你也可以在浏览器里禁用第三方脚本，这不会影响正文阅读，但可能影响未来的评论区显示。</li>
-          <li><strong>评论与留言：</strong>（启用后）你可以在 GitHub Discussions 中查看、修改或删除自己的评论，也可以选择不参与。</li>
+          <li><strong>拒绝或限制 Cookie / 脚本：</strong>本站自身不使用 Cookie；你也可以在浏览器里禁用第三方脚本，这不会影响正文阅读，但可能影响评论区显示。</li>
+          <li><strong>评论与留言：</strong>你可以在 GitHub Discussions 中查看、修改或删除自己的评论，也可以选择不参与。</li>
           <li><strong>查询、更正或删除：</strong>如果你认为本站或我持有你的个人信息，或想行使查询、复制、更正、删除等权利，可以通过第 12 节的方式联系我。由于本站自身几乎不保存个人信息，多数情况下你只需要清除浏览器数据即可；如果涉及 GitHub 平台日志，需要向 GitHub 提出请求。</li>
         </ul>
       </section>
@@ -172,7 +172,7 @@ const sections = [
       <section id="cross-border">
         <h2><span class="sec-no">10</span>信息存储与跨境传输</h2>
         <p>
-          本站的页面、图片由 GitHub Pages 提供，服务器可能位于中国大陆以外的地区，因此访问本站时，请求信息可能被传输到境外由 GitHub 处理。你在浏览器本地保存的主题和特效偏好只停留在你的设备上，不会被本站读取或上传。若你未来使用基于 GitHub 的评论功能，评论数据将由 GitHub 存储和处理，可能涉及跨境传输；请在你同意的前提下使用该功能。
+          本站的页面、图片由 GitHub Pages 提供，服务器可能位于中国大陆以外的地区，因此访问本站时，请求信息可能被传输到境外由 GitHub 处理。你在浏览器本地保存的主题和特效偏好只停留在你的设备上，不会被本站读取或上传。你使用基于 GitHub Discussions 的评论和留言功能时，评论数据将由 GitHub 存储和处理，可能涉及跨境传输；请在你同意的前提下使用该功能。
         </p>
       </section>
 

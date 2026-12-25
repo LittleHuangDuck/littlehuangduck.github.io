@@ -58,14 +58,14 @@ export const NAV: NavItem[] = [
 
 /**
  * giscus 评论配置（GitHub 账号登录）。
- * 仓库已填好；还需要你在 GitHub 仓库开启 Discussions，并授权 giscus app。
- * 开启后把 Discussions 的分类 ID 填到 categoryId，评论区就会生效。
+ * 仓库已开启 Discussions（General 分类）；还需确认 giscus GitHub App
+ * 已安装到该仓库，否则评论区无法加载或发表评论。
  */
 export const GISCUS = {
   repo: 'LittleHuangDuck/littlehuangduck.github.io',
   repoId: 'R_kgDOWUYdNQ',
   category: 'General',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWUYdNc4DOV4g',
   mapping: 'pathname',
   strict: '0',
   reactionsEnabled: '1',

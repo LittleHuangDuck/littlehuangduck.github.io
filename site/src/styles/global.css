@@ -1640,6 +1640,14 @@ a.post-card:hover {
   margin-top: 0.2rem;
 }
 
+.giscus iframe,
+.giscus-frame {
+  width: 100% !important;
+  max-width: 100%;
+  border: 0;
+  color-scheme: normal;
+}
+
 .guestbook-tip {
   display: flex;
   flex-wrap: wrap;
