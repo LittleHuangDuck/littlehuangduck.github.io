@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">蓝屏排查顺序示意</title>
+  <desc id="desc">手绘示意图：左侧是一台抽象化的蓝屏显示器，右侧是四步排查顺序：拍照记停止代码、回想最近改动、检查内存与系统文件、反复出现时备份并联系售后。</desc>
+  <defs>
+    <style>
+      .txt { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; fill: #3a2a12; }
+      .h { font-size: 30px; font-weight: 800; fill: #fffdf7; }
+      .s { font-size: 17px; fill: #ffe8b5; }
+      .step-t { font-size: 21px; font-weight: 800; }
+      .step-d { font-size: 16px; fill: #6b5433; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c1b0c"/>
+      <stop offset="1" stop-color="#1e1206"/>
+    </linearGradient>
+    <linearGradient id="bsod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a74e6"/>
+      <stop offset="1" stop-color="#0b47a8"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity=".28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="520" rx="30" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="180" fill="#ffd166" opacity=".07"/>
+  <circle cx="120" cy="500" r="200" fill="#ffd166" opacity=".05"/>
+
+  <!-- left: abstract BSOD monitor -->
+  <g filter="url(#shadow)">
+    <rect x="58" y="82" width="430" height="286" rx="20" fill="url(#bsod)" stroke="#8fb6ff" stroke-width="3"/>
+    <text x="88" y="162" font-family="Arial, sans-serif" font-size="74" font-weight="800" fill="#ffffff">:(</text>
+    <text x="88" y="214" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#ffffff">你的设备遇到问题，需要重新启动。</text>
+    <text x="88" y="252" font-family="Microsoft YaHei, sans-serif" font-size="17" fill="#d7e5ff">停止代码（示例）：</text>
+    <rect x="88" y="266" width="330" height="34" rx="8" fill="#ffffff" opacity=".14"/>
+    <text x="102" y="290" font-family="Consolas, 'Courier New', monospace" font-size="18" fill="#ffffff">IRQL_NOT_LESS_OR_EQUAL</text>
+    <text x="88" y="334" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#c9dcff">把这一串拍下来，比“蓝屏了”有用得多</text>
+  </g>
+  <rect x="238" y="380" width="70" height="32" fill="#5678a8"/>
+  <rect x="170" y="412" width="206" height="14" rx="7" fill="#8fa3bd"/>
+
+  <!-- right: four steps -->
+  <g filter="url(#shadow)">
+    <rect x="540" y="58" width="612" height="86" rx="18" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <circle cx="590" cy="101" r="22" fill="#ffd166"/>
+  <text x="590" y="109" text-anchor="middle" font-size="22" font-weight="800" fill="#3a2a12" font-family="Arial, sans-serif">1</text>
+  <text class="txt step-t" x="630" y="96">拍照记下停止代码 + 发生前的操作</text>
+  <text class="txt step-d" x="630" y="122">蓝屏时的画面；最近是否装了驱动、软件、更新或新硬件</text>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="160" width="612" height="86" rx="18" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <circle cx="590" cy="203" r="22" fill="#ffd166"/>
+  <text x="590" y="211" text-anchor="middle" font-size="22" font-weight="800" fill="#3a2a12" font-family="Arial, sans-serif">2</text>
+  <text class="txt step-t" x="630" y="198">偶发一次先观察；反复出现撤掉最近改动</text>
+  <text class="txt step-d" x="630" y="224">卸载最近驱动/软件/更新，只从官网更新显卡驱动</text>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="262" width="612" height="86" rx="18" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <circle cx="590" cy="305" r="22" fill="#ffd166"/>
+  <text x="590" y="313" text-anchor="middle" font-size="22" font-weight="800" fill="#3a2a12" font-family="Arial, sans-serif">3</text>
+  <text class="txt step-t" x="630" y="300">用系统自带工具做基础检查</text>
+  <text class="txt step-d" x="630" y="326">Windows 内存诊断；管理员终端 sfc /scannow 与 DISM</text>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="364" width="612" height="86" rx="18" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <circle cx="590" cy="407" r="22" fill="#ffb4a2"/>
+  <text x="590" y="415" text-anchor="middle" font-size="22" font-weight="800" fill="#3a2a12" font-family="Arial, sans-serif">4</text>
+  <text class="txt step-t" x="630" y="402">一天多次 / 进不去桌面 → 先备份再送修</text>
+  <text class="txt step-d" x="630" y="428">别反复强行开机，别装“蓝屏修复神器”；在保找官方售后</text>
+
+  <text x="58" y="486" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="600" fill="#ffe8b5">提示：停止代码只是方向，不能只凭代码就断定某个硬件损坏。</text>
+</svg>

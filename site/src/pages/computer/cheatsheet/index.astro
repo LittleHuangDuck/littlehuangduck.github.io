@@ -64,6 +64,9 @@ const quickFixes = [
   ['误删文件', '先停手不写入，回收站还原 → 云盘回收站 → 备份', '/computer/backup/recover-deleted-files/'],
   ['网页打不开 / 提示代理错误', '先关掉「手动代理」或临时断开 VPN，再刷新页面', '/computer/network/proxy-vpn/'],
   ['双击文件用错程序', '右键 → 打开方式 → 选择其他应用，并勾选「始终使用」', '/computer/system/default-apps/'],
+  ['蓝屏 / 黑屏 / 死机', '先对照画面分类型：蓝屏记停止代码，黑屏查线和输入源，真死机先等再长按电源', '/computer/system/crash-symptoms/'],
+  ['花屏 / 画面异常', '截图法初判：截图也花查显卡驱动/温度；截图正常查视频线和屏幕', '/computer/system/crash-symptoms/#artifacts'],
+  ['电脑突然自动重启 / 关机', '事件查看器看是否蓝屏后自动重启，再查电源、电池、散热和最近改动', '/computer/system/crash-symptoms/#restart'],
 ];
 
 const redLines = [
@@ -76,6 +79,8 @@ const redLines = [
   '不随便关闭 UAC（用户账户控制），也不要给陌生程序管理员权限',
   '不手动清理注册表、不直接改分区、不运行看不懂的 .bat / 脚本',
   '驱动只从电脑品牌或硬件官网下载，不用来路不明的“驱动大师”',
+  '电脑有焦味、冒烟、电池鼓包或反复断电：立即停用，先备份再找售后，别反复开机',
+  '强制关机只长按电源键 5–10 秒；不要直接拔插座代替关机，更不要自行拆机拆电池',
 ];
 
 const checklists = [

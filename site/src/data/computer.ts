@@ -552,6 +552,20 @@ export const PC_ARTICLES: PcArticleMeta[] = [
     risk: '中风险',
     tags: ['批处理', 'bat', '自动化'],
   },
+  {
+    slug: 'crash-symptoms',
+    category: 'system',
+    title: '蓝屏、黑屏、死机、花屏怎么分？看画面再处理',
+    description: '蓝屏、黑屏、硬死机、假死、花屏、自动重启有什么不同？用一张画面现象对照表判断类型，再按蓝屏、黑屏、死机和花屏各自的顺序安全排查。',
+    href: '/computer/system/crash-symptoms/',
+    date: '2026-12-26',
+    updated: '2026-12-26',
+    os: 'Windows 11',
+    minutes: 12,
+    level: '新手友好',
+    risk: '中风险',
+    tags: ['蓝屏', '黑屏', '死机', '花屏', '自动重启'],
+  },
 ];
 
 export function getCategory(slug: string): PcCategory | undefined {

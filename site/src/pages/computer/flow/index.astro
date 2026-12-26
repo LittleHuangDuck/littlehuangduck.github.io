@@ -83,12 +83,23 @@ const flows = [
       ['涉及转账、验证码、共享屏幕：立即停止', '这是典型诈骗套路。不共享屏幕、不念验证码、不远程安装陌生软件；已经操作过请立即改密码并联系银行/家人。', '/computer/system/security-basics/'],
     ],
   },
+  {
+    icon: '💥',
+    title: '蓝屏、黑屏、死机、花屏、自动重启',
+    steps: [
+      ['先看画面，判断是哪一类', '蓝屏：蓝底白字 + 停止代码；黑屏：分有鼠标光标和无信号；硬死机：画面定格、键盘灯也不变；假死：鼠标还能动；花屏：条纹雪花；自动重启：突然重启/关机。', '/computer/system/crash-symptoms/'],
+      ['蓝屏：先拍照记停止代码', '只出现一次先观察；反复出现先卸载最近的驱动/软件/更新，再查内存和系统文件。', '/computer/system/crash-symptoms/#bsod'],
+      ['黑屏：先查底座和线材', '确认主机在运行，再查显示器电源、输入源和视频线；有鼠标光标的话试 Ctrl + Alt + Del，或重新运行 explorer.exe。', '/computer/system/crash-symptoms/#black'],
+      ['死机 / 花屏 / 自动重启', '真死机先等 1–2 分钟再长按电源 5–10 秒；花屏用截图法 + 换线 + 查驱动温度；自动重启看事件查看器是否蓝屏后自动重启，并查电源和散热。', '/computer/system/crash-symptoms/'],
+      ['焦味、冒烟、电池鼓包、反复断电', '立即停用断电，备份数据，联系品牌售后或维修店；不要反复开机，不要自行拆电池/电源。', '/computer/system/crash-symptoms/#red-flags'],
+    ],
+  },
 ];
 ---
 
 <BaseLayout
   title="电脑故障自查流程图（文字版）"
-  description="Windows 11 电脑常见问题文字版自查流程图：卡顿、无法上网、没声音、C 盘红了、误删文件、打印机不打印、弹窗广告，按步骤判断下一步。"
+  description="Windows 11 电脑常见问题文字版自查流程图：卡顿、无法上网、没声音、C 盘红了、误删文件、打印机不打印、弹窗广告、蓝屏黑屏死机花屏自动重启，按步骤判断下一步。"
 >
   <div class="tutorial-page flow-page">
     <div class="container">
@@ -108,7 +119,7 @@ const flows = [
           从最安全、最容易检查的一步开始，每一步都告诉你<strong>看到什么结果说明什么</strong>，以及接下来该走哪条路。
         </p>
         <div class="pc-hero-chips">
-          <span class="tut-chip">🧭 7 张自查卡片</span>
+          <span class="tut-chip">🧭 8 张自查卡片</span>
           <span class="tut-chip">🪜 每一步带详解链接</span>
           <span class="tut-chip">👶 新手友好</span>
         </div>

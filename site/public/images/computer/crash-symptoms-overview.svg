@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">电脑异常画面一眼对照</title>
+  <desc id="desc">六种常见异常画面的示意图：蓝屏、黑屏、硬死机、假死、花屏、自动重启，以及各自优先排查方向。</desc>
+  <defs>
+    <style>
+      .txt { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; fill: #3a2a12; }
+      .title { font-size: 38px; font-weight: 800; }
+      .sub { font-size: 19px; fill: #7a6240; }
+      .card-title { font-size: 27px; font-weight: 800; }
+      .card-desc { font-size: 18px; fill: #5f4a2c; }
+      .card-hint { font-size: 16px; fill: #9a7a45; }
+      .mini { font-size: 14px; fill: #ffffff; font-weight: 700; }
+      .dark-mini { font-size: 14px; fill: #c9d2e0; font-weight: 700; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#fff3d8"/>
+    </linearGradient>
+    <linearGradient id="bsod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f66d1"/>
+      <stop offset="1" stop-color="#0b47a8"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c2430"/>
+      <stop offset="1" stop-color="#0e131b"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#e8cf9d" opacity=".55"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#b38a3c" flood-opacity=".16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" rx="34" fill="url(#bg)"/>
+  <rect width="1200" height="800" rx="34" fill="url(#dots)" opacity=".5"/>
+
+  <text class="txt title" x="48" y="64">电脑异常画面 · 一眼对照</text>
+  <text class="txt sub" x="48" y="96">先看画面属于哪一类，再决定下一步；别一上来就重装系统。</text>
+
+  <!-- Card 1: BSOD -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="124" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="148" y="154" width="152" height="102" rx="12" fill="url(#bsod)"/>
+  <rect x="220" y="256" width="10" height="18" fill="#8fa3bd"/>
+  <rect x="190" y="274" width="70" height="8" rx="4" fill="#b9c6d8"/>
+  <text x="224" y="205" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff" font-family="Arial, sans-serif">:(</text>
+  <rect x="176" y="222" width="96" height="9" rx="4" fill="#cfe0ff" opacity=".75"/>
+  <text class="txt card-title" x="72" y="332">蓝屏 BSOD</text>
+  <text class="txt card-desc" x="72" y="362">蓝底白字 + 一串停止代码</text>
+  <text class="txt card-hint" x="72" y="390">先拍照记代码，再查最近改动</text>
+
+  <!-- Card 2: Black screen -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="124" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="524" y="154" width="152" height="102" rx="12" fill="url(#screen)"/>
+  <rect x="596" y="256" width="10" height="18" fill="#8fa3bd"/>
+  <rect x="566" y="274" width="70" height="8" rx="4" fill="#b9c6d8"/>
+  <path d="M586 196l13 28 7-10 12 6z" fill="#ffffff" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="640" y="178" width="24" height="46" rx="12" fill="#ffd166" opacity=".9"/>
+  <circle cx="652" cy="196" r="5" fill="#3a2a12"/>
+  <text class="txt card-title" x="448" y="332">黑屏</text>
+  <text class="txt card-desc" x="448" y="362">有鼠标光标 / 或显示“无信号”</text>
+  <text class="txt card-hint" x="448" y="390">先确认主机在运行，再查线材与输入源</text>
+
+  <!-- Card 3: Hard freeze -->
+  <g filter="url(#shadow)">
+    <rect x="800" y="124" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="900" y="154" width="152" height="102" rx="12" fill="url(#screen)"/>
+  <rect x="972" y="256" width="10" height="18" fill="#8fa3bd"/>
+  <rect x="942" y="274" width="70" height="8" rx="4" fill="#b9c6d8"/>
+  <g stroke="#8fc7ff" stroke-width="5" stroke-linecap="round">
+    <path d="M976 180v50M954 205h44M960 188l32 34M992 188l-32 34"/>
+  </g>
+  <rect x="918" y="188" width="22" height="34" rx="4" fill="#ffffff" opacity=".16" stroke="#8fa3bd" stroke-width="2"/>
+  <text class="txt card-title" x="824" y="332">硬死机（真死机）</text>
+  <text class="txt card-desc" x="824" y="362">画面定住，键盘灯也完全不变</text>
+  <text class="txt card-hint" x="824" y="390">先等 1–2 分钟，再长按电源 5–10 秒</text>
+
+  <!-- Card 4: Soft freeze -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="438" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="148" y="468" width="152" height="102" rx="12" fill="#edf1f6" stroke="#c9d3e0" stroke-width="2"/>
+  <rect x="148" y="468" width="152" height="24" rx="12" fill="#d6dfeb"/>
+  <text x="170" y="486" font-size="12" fill="#556379" font-family="Microsoft YaHei, sans-serif">文档</text>
+  <rect x="172" y="510" width="82" height="28" rx="8" fill="#ffffff" stroke="#c5d0dd" stroke-width="2"/>
+  <text x="213" y="530" text-anchor="middle" font-size="13" fill="#40506a" font-family="Microsoft YaHei, sans-serif">未响应</text>
+  <circle cx="274" cy="524" r="12" fill="none" stroke="#8fa3bd" stroke-width="3" stroke-dasharray="14 9"/>
+  <path d="M238 554l12 25 6-8 10 5z" fill="#3a2a12"/>
+  <text class="txt card-title" x="72" y="646">假死 / 未响应</text>
+  <text class="txt card-desc" x="72" y="676">鼠标还能动，但某个窗口或界面卡住</text>
+  <text class="txt card-hint" x="72" y="704">任务管理器看占用，只结束认识的卡住程序</text>
+
+  <!-- Card 5: Artifacts -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="438" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="524" y="468" width="152" height="102" rx="12" fill="url(#screen)"/>
+  <rect x="596" y="570" width="10" height="18" fill="#8fa3bd"/>
+  <rect x="566" y="588" width="70" height="8" rx="4" fill="#b9c6d8"/>
+  <g opacity=".92">
+    <rect x="534" y="478" width="132" height="10" fill="#ff5a5f"/>
+    <rect x="560" y="488" width="18" height="70" fill="#ffd166"/>
+    <rect x="596" y="488" width="34" height="70" fill="#4ecdc4"/>
+    <rect x="630" y="488" width="14" height="70" fill="#ff70a6"/>
+    <rect x="534" y="520" width="132" height="14" fill="#7c5cff" opacity=".8"/>
+    <rect x="534" y="548" width="132" height="8" fill="#ff9f1c"/>
+  </g>
+  <text class="txt card-title" x="448" y="646">花屏 / 画面异常</text>
+  <text class="txt card-desc" x="448" y="676">条纹、雪花、颜色异常，可能随后定格</text>
+  <text class="txt card-hint" x="448" y="704">截图法初判，再换线、外接显示器、查驱动温度</text>
+
+  <!-- Card 6: Auto restart -->
+  <g filter="url(#shadow)">
+    <rect x="800" y="438" width="352" height="290" rx="22" fill="#fffdf7" stroke="#f0dcb5" stroke-width="2"/>
+  </g>
+  <rect x="900" y="468" width="152" height="102" rx="12" fill="url(#screen)"/>
+  <rect x="972" y="570" width="10" height="18" fill="#8fa3bd"/>
+  <rect x="942" y="588" width="70" height="8" rx="4" fill="#b9c6d8"/>
+  <path d="M952 506a26 26 0 1 1 8 19" fill="none" stroke="#8fc7ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M948 504l8-10 9 10z" fill="#8fc7ff"/>
+  <path d="M986 512v18" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <path d="M976 521a10 10 0 1 1 20 0" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+  <text class="txt card-title" x="824" y="646">自动重启 / 突然关机</text>
+  <text class="txt card-desc" x="824" y="676">没有预警就重启，或直接黑屏断电</text>
+  <text class="txt card-hint" x="824" y="704">事件查看器 + 电源、电池、散热与最近改动</text>
+
+  <text class="txt" x="48" y="774" font-size="17" fill="#8a6b3f">⚠️ 有焦味、冒烟、电池鼓包或反复断电：立即停用、先备份、找售后，不要反复开机。</text>
+</svg>

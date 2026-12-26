@@ -1,0 +1,370 @@
+---
+import TutorialLayout from '../../../layouts/TutorialLayout.astro';
+
+const toc = [
+  { id: 'table', label: '先看画面：6 种情况对照' },
+  { id: 'bsod', label: '蓝屏（BSOD）怎么办' },
+  { id: 'black', label: '黑屏 / 无显示怎么办' },
+  { id: 'hard-freeze', label: '硬死机（真死）怎么办' },
+  { id: 'soft-freeze', label: '假死 / 未响应怎么办' },
+  { id: 'artifacts', label: '花屏 / 画面异常怎么办' },
+  { id: 'restart', label: '自动重启 / 突然关机' },
+  { id: 'red-flags', label: '什么情况别自己折腾' },
+  { id: 'faq', label: '常见问题' },
+  { id: 'summary', label: '一页总结' },
+];
+
+const quick = {
+  title: '⚡ 一眼看懂：先看画面，别急着重装',
+  meta: '约 12 分钟 · 文字对照 + 排查顺序',
+  steps: [
+    {
+      href: '#table',
+      title: '对照画面判类型',
+      desc: '蓝屏、黑屏、真死、假死、花屏、自动重启，处理顺序完全不同',
+    },
+    {
+      href: '#bsod',
+      title: '蓝屏：先拍照记停止代码',
+      desc: '只出现一次先观察；反复出现再按“最近改动 → 内存 → 系统文件”查',
+    },
+    {
+      href: '#black',
+      title: '黑屏：先查电源、线和输入源',
+      desc: '有鼠标光标多半是桌面或驱动卡住；完全无显示先确认主机在运行',
+    },
+  ],
+  warn: {
+    label: '⚠️ 三条底线',
+    html: '强制关机前先等 <strong>1–2 分钟</strong>；有焦味、异响或冒烟立即断电送修；频繁蓝屏、死机、花屏先<strong>备份重要数据</strong>，不要装“一键修复”“驱动大师”。',
+  },
+};
+---
+
+<TutorialLayout category="system" slug="crash-symptoms" toc={toc} quick={quick}>
+  <p class="tut-lede">
+    电脑突然蓝屏、黑屏、画面定住……很多新手的第一反应是重装系统，或者下载各种“修复大师”。
+    其实不同的画面表现对应着不同的问题，先看画面判断类型，再按顺序做最安全、不花钱的检查，往往就能少走很多弯路。
+  </p>
+  <p class="no-shot-note">
+    这是一篇<strong>文字 + 手绘示意图指南</strong>：文中插图都是本站绘制的示意图，<span class="hl">没有使用真实电脑截图</span>。绝大多数步骤只用系统自带功能，不用拆机或改注册表。适用 Windows 11；不同品牌电脑的按钮文字可能略有差异，以你的屏幕为准。
+  </p>
+  <figure class="tut-figure">
+    <a href="/images/computer/crash-symptoms-overview.svg" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/crash-symptoms-overview.svg" width="1200" height="800" loading="eager" decoding="async" alt="手绘示意图：电脑异常画面一眼对照，包含蓝屏、黑屏、硬死机、假死、花屏、自动重启六种情况和各自的优先排查方向。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 1</span>
+      <span>六种常见异常画面一眼对照（手绘示意图，非真实截图）：蓝屏、黑屏、硬死机、假死、花屏、自动重启，各自先查什么。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+
+  <h2 id="table"><span class="sec-no">01</span>先看画面：6 种常见情况对照</h2>
+  <p>先找到和你最像的一行，记住“它叫什么、大概什么意思、先查什么”，后面的章节再逐一展开：</p>
+  <div class="tut-table-wrap">
+    <table class="tut-table">
+      <thead>
+        <tr>
+          <th>画面表现</th>
+          <th>常见叫法</th>
+          <th>典型含义</th>
+          <th>优先排查方向</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>蓝底白字、悲伤脸、一串停止代码</td>
+          <td><strong>蓝屏（BSOD）</strong></td>
+          <td>Windows 内核检测到无法恢复的严重错误，主动停机保护数据</td>
+          <td>停止代码、最近安装的驱动/软件/更新；再查内存、磁盘、系统文件</td>
+        </tr>
+        <tr>
+          <td>整块黑屏：分“有鼠标光标”和“完全无显示/无信号”</td>
+          <td><strong>黑屏 / 无显示</strong></td>
+          <td>可能是显卡驱动、显示输出、系统更新或桌面卡死，也可能是线材、显示器、背光问题</td>
+          <td>先查电源、视频线、输入源；听主机是否运行、看键盘灯；再查显卡驱动和最近更新</td>
+        </tr>
+        <tr>
+          <td>画面定格，鼠标键盘全无反应，键盘指示灯也不变</td>
+          <td><strong>硬死机（真死机）</strong></td>
+          <td>多与硬件、内存、显卡、硬盘、散热、供电或驱动/内核异常有关</td>
+          <td>是否只在特定场景出现；近期硬件/驱动变动；温度、内存、硬盘检测</td>
+        </tr>
+        <tr>
+          <td>界面卡住但鼠标能动，过会儿恢复</td>
+          <td><strong>假死 / 未响应</strong></td>
+          <td>资源耗尽（CPU、内存、磁盘）、磁盘老化或故障、驱动延迟、后台进程太多</td>
+          <td>任务管理器看哪项占用 100%；关异常进程、清启动项；查磁盘健康</td>
+        </tr>
+        <tr>
+          <td>花屏、竖条纹、雪花点，可能随后定格</td>
+          <td><strong>花屏 / 画面异常</strong></td>
+          <td>显卡、显存/驱动、过热，或视频线、排线、屏幕本身的问题</td>
+          <td>先截图判断；换线/外接显示器；更新显卡驱动；查温度；最后查硬件保修</td>
+        </tr>
+        <tr>
+          <td>无预警黑屏后重启或直接关机</td>
+          <td><strong>意外重启 / 突然关机</strong></td>
+          <td>供电、散热保护、蓝屏后自动重启、内存不稳定、驱动崩溃、电池/适配器问题</td>
+          <td>事件查看器看 Kernel-Power 41 / BugCheck 1001；关“自动重新启动”看是否蓝屏；查温度与供电</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">🎯 先记住三句话</p>
+    <ul>
+      <li><strong>蓝屏</strong>是系统主动“刹车”，不一定代表硬件坏了；</li>
+      <li><strong>黑屏</strong>不一定是显卡坏，先查线材、输入源和显示器；</li>
+      <li><strong>画面卡住</strong>不等于死机，能区分“真死”和“假死”再动手。</li>
+    </ul>
+  </div>
+
+  <h2 id="bsod"><span class="sec-no">02</span>蓝屏（BSOD）怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>留下停止代码和现场信息，分清偶发与频繁蓝屏，按顺序排查而不是盲目重装。</span></p>
+  <ol class="tutorial-steps">
+    <li><strong>先拍照记录停止代码</strong>：蓝屏画面下半部分通常有一串英文，比如 <code>MEMORY_MANAGEMENT</code>、<code>IRQL_NOT_LESS_OR_EQUAL</code>、<code>VIDEO_TDR_FAILURE</code>、<code>PAGE_FAULT_IN_NONPAGED_AREA</code>。顺手回想蓝屏前你在做什么、最近装了什么。</li>
+    <li><strong>只出现一次</strong>：重启后能正常使用，就先观察，不必马上重装系统或换硬件；偶尔一次可能是更新、驱动或某个程序临时出错。</li>
+    <li><strong>反复出现</strong>：先卸载最近安装的软件、驱动或外设工具；如果是更新后才开始，可在「设置 → Windows 更新 → 更新历史记录」里卸载最近的更新试试。</li>
+    <li><strong>检查更新和显卡驱动</strong>：打开 Windows 更新装完补丁；显卡/网卡驱动只从电脑品牌或硬件官网下载，<span class="hl">别用来路不明的“驱动大师”</span>。</li>
+    <li><strong>检查内存</strong>：开始菜单搜索 <span class="ui">Windows 内存诊断</span> → 选择「立即重新启动并检查」。如果提示发现硬件问题，可能需要重新插拔或更换内存条。</li>
+    <li><strong>检查系统文件</strong>：按 <code>Win</code> + <code>X</code> → <span class="ui">终端（管理员）</span>，依次输入 <code>sfc /scannow</code>，完成后输入 <code>DISM /Online /Cleanup-Image /RestoreHealth</code>。看不懂的命令不要运行，复制照抄即可。</li>
+    <li><strong>进不了桌面、反复蓝屏</strong>：尝试进入安全模式，卸载最近更新或驱动；如果你不熟悉恢复环境，先备份（能拆出的硬盘/能进入的其他系统）或直接联系懂行的朋友/品牌售后。</li>
+  </ol>
+  <figure class="tut-figure">
+    <a href="/images/computer/crash-bsod.svg" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/crash-bsod.svg" width="1200" height="520" loading="lazy" decoding="async" alt="手绘示意图：蓝屏排查顺序，左侧是一台抽象化的蓝屏显示器，右侧是四步排查：拍照记停止代码、偶发先观察反复撤掉最近改动、用内存诊断与系统文件扫描检查、频繁或进不去桌面时先备份再送修。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 2</span>
+      <span>蓝屏排查顺序（手绘示意图）：先拍照记停止代码，再按“最近改动 → 内存/系统文件 → 备份送修”逐步处理。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">🔎 几个常见停止代码的方向</p>
+    <ul>
+      <li><code>MEMORY_MANAGEMENT</code>、<code>PAGE_FAULT_IN_NONPAGED_AREA</code>：先查内存和存储，也看最近改动；</li>
+      <li><code>IRQL_NOT_LESS_OR_EQUAL</code>：常与驱动或内存有关，回想最近装的驱动/软件；</li>
+      <li><code>VIDEO_TDR_FAILURE</code>：偏向显卡或显卡驱动；</li>
+      <li><code>WHEA_UNCORRECTABLE_ERROR</code>：偏向硬件、供电或超频稳定性。</li>
+    </ul>
+    <p>停止代码只能指个方向，<strong>不能只凭代码就断定某个硬件坏了</strong>；送修时把照片给维修人员看很有帮助。</p>
+  </div>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 这些情况别硬撑</p>
+    <p>电脑有焦味、冒烟、频繁自动断电，或者同一蓝屏一天出现多次、连桌面都进不去：先断电停用，备份重要资料，联系品牌售后或维修店。不要反复强行开机，也不要下载“蓝屏修复神器”。</p>
+  </div>
+
+  <h2 id="black"><span class="sec-no">03</span>黑屏 / 无显示怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>先分清“系统还在运行”还是“真的没显示”，从最便宜的线材和输入源开始查。</span></p>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">👀 先分两种情况</p>
+    <ul>
+      <li><strong>黑屏但能看到鼠标光标</strong>：系统和显示基本还在运行，更像桌面进程、显卡驱动或显示模式卡住；</li>
+      <li><strong>完全黑、显示器提示“无信号”</strong>：可能是显示器/线材/输入源问题，也可能是主机没正常输出画面。</li>
+    </ul>
+  </div>
+  <p><strong>如果黑屏但有鼠标光标：</strong></p>
+  <ol class="tutorial-steps">
+    <li>先等 30 秒，有时候只是桌面加载慢；再按 <code>Ctrl</code> + <code>Alt</code> + <code>Del</code>，看能不能出现蓝底选项界面。</li>
+    <li>能出现的话，按 <code>Esc</code> 返回；如果还是黑屏，按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code> 打开任务管理器（打不开就按 <code>Ctrl</code> + <code>Alt</code> + <code>Del</code> 选「任务管理器」）。</li>
+    <li>在任务管理器里点「文件」→「运行新任务」，输入 <code>explorer.exe</code> 回车，看桌面是否恢复。</li>
+    <li>也可以按 <code>Win</code> + <code>Ctrl</code> + <code>Shift</code> + <code>B</code> 重置显卡驱动（屏幕会黑一下、可能听到提示音）；还不行就重启电脑。</li>
+  </ol>
+  <p><strong>如果完全黑屏、没有任何显示：</strong></p>
+  <ol class="tutorial-steps">
+    <li><strong>确认主机还在运行</strong>：听风扇声，看键盘 CapsLock 灯能不能切换，笔记本看电源灯；确认不是没开机或没电。</li>
+    <li><strong>查显示器</strong>：电源灯亮不亮、是否处于待机/睡眠、亮度是否被调到最低；按显示器按键，确认输入源选对了（HDMI 1 / HDMI 2 / DP）。</li>
+    <li><strong>查线材</strong>：把视频线两端拔下来重新插紧，换一根线或换一个接口试；有条件接另一台显示器或电视，判断是主机还是显示器的问题。</li>
+    <li><strong>笔记本</strong>：试试亮度快捷键、投影/切换显示键（常见 <code>Fn</code> + <code>F4/F5/F8</code> 等，看键上的屏幕图标）；合盖再打开、拔掉所有外接设备后再试。</li>
+    <li><strong>重启</strong>：长按电源键 5–10 秒关机，等 10 秒再开机；如果是更新后黑屏，先等 15–30 分钟让它完成更新。</li>
+    <li><strong>还是黑屏</strong>：尝试进入恢复环境，用「系统还原」或卸载最近更新；不会操作就联系品牌售后，别自己拆屏幕或排线。</li>
+  </ol>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">💡 一个小提醒</p>
+    <p>显示器显示“无信号”时，<span class="hl">显卡坏不是第一嫌疑</span>。先换线、换接口、换输入源、换显示器验证，能省下不少冤枉钱。</p>
+  </div>
+
+  <h2 id="hard-freeze"><span class="sec-no">04</span>硬死机（真死机）怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>确认是真的完全死机，用正确方式强制重启，并知道之后该记录什么。</span></p>
+  <p><strong>怎么判断是“真死”：</strong></p>
+  <ul>
+    <li>画面定格、鼠标完全不动、键盘按了没反应；</li>
+    <li>按键盘上的 <code>CapsLock</code> 或 <code>NumLock</code>，键盘指示灯也<span class="hl">完全不变</span>；</li>
+    <li>声音可能卡成一段重复的“嗡嗡”声，或者蓝牙耳机突然断开。</li>
+  </ul>
+  <p>如果鼠标还能动，或者键盘指示灯还能切换，那大概率不是真死机，回到上一节或下一节按对应情况排查。</p>
+  <ol class="tutorial-steps">
+    <li><strong>先等 1–2 分钟</strong>：有时候硬盘正在大量读写，等一会儿可能自己恢复，也能避免误判。</li>
+    <li><strong>强制关机</strong>：长按电源键 5–10 秒直到指示灯熄灭/风扇停转，等 10 秒后再按一下正常开机。</li>
+    <li><strong>记下发生场景</strong>：是在玩游戏、看视频、导出文件、开机多久之后、是否刚更新驱动或加装硬件后出现的？这些信息对排查很关键。</li>
+    <li><strong>检查散热与供电</strong>：出风口有没有被书本、被子挡住；风扇是否狂转或全是灰尘；台式机电源线、插座是否松动；笔记本是否一直插着不稳定的适配器。</li>
+    <li><strong>回想最近改动</strong>：有没有加内存条、超频、换显卡驱动、装大体积软件。先把改动撤回去观察。</li>
+    <li><strong>用 Windows 自带工具检查</strong>：搜「Windows 内存诊断」检查内存；在管理员终端输入 <code>chkdsk C: /scan</code> 在线检查系统盘（只读扫描，不会删除文件）。</li>
+    <li><strong>看事件记录</strong>：右键开始菜单 →「事件查看器」→ Windows 日志 → 系统，看看死机时间点附近有没有红色“关键”错误（例如 <code>Kernel-Power 41</code>）。这能帮助维修人员判断方向，但不要仅凭一条日志下结论。</li>
+  </ol>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 强制关机前先知道</p>
+    <ul>
+      <li>强制关机会丢失<strong>没保存的文档</strong>，重启后先检查最近文件有没有自动保存版本；</li>
+      <li>偶尔一次强制关机问题不大，但<strong>不要养成一卡就拔电源</strong>的习惯；</li>
+      <li>如果死机越来越频繁、风扇声音异常、机身烫手或有焦味，停止反复开机，备份数据后送修；</li>
+      <li>还在保修期内的笔记本/品牌机不要自行拆机、拆电源，联系官方售后。</li>
+    </ul>
+  </div>
+  <p>如果你已经能分清“只是某个程序卡住”，直接看下一节，不用走到强制关机这一步。相关的后台进程检查可以配合阅读：<a href="/computer/tools/task-manager/">任务管理器新手使用指南</a>。</p>
+
+  <h2 id="soft-freeze"><span class="sec-no">05</span>假死 / 未响应怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>分清“单个软件卡住”和“系统整体卡顿”，用任务管理器找到占用资源最多的程序。</span></p>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">🧭 先看范围</p>
+    <ul>
+      <li><strong>只有某个软件窗口变灰、标题栏显示“未响应”</strong>，其他窗口和任务栏都正常：是单个程序卡住，先等它恢复或结束这个程序；</li>
+      <li><strong>桌面、任务栏、多个程序一起卡</strong>，鼠标能动但点什么都很慢：更像系统级假死，重点查资源占用和后台程序。</li>
+    </ul>
+  </div>
+  <ol class="tutorial-steps">
+    <li><strong>先等 1–2 分钟</strong>：保存过的东西通常不会因为短暂卡顿丢失，别连续点击让情况更糟。</li>
+    <li><strong>打开任务管理器</strong>：按 <code>Ctrl</code> + <code>Shift</code> + <code>Esc</code>，看顶部的 <span class="ui">CPU</span>、<span class="ui">内存</span>、<span class="ui">磁盘</span>、<span class="ui">网络</span> 哪个百分比最高、颜色最深。</li>
+    <li><strong>只看你认识的程序</strong>：如果某个浏览器、视频软件或游戏占了 90% 以上，且它正卡住，可以选中它后点右上角「结束任务」；<span class="hl">不要结束不认识的系统进程</span>，也不要随便结束“Windows 资源管理器”和“Windows Defender”。</li>
+    <li><strong>单个程序未响应</strong>：在任务管理器里找到它并结束任务，重新打开；如果它支持自动保存/恢复，重启后先找自动保存版本。</li>
+    <li><strong>磁盘经常 100%</strong>：看是不是后台在下载更新、同步网盘或杀毒扫描；等它忙完。如果经常无理由 100%，可能是机械硬盘老化或硬盘故障，先备份数据并检查磁盘健康。</li>
+    <li><strong>开机就卡</strong>：设置 → 应用 → 启动，把不需要开机自动启动的软件关掉；别装“内存清理大师”“一键加速”。</li>
+    <li><strong>长时间内存占用很高</strong>：关掉不用的浏览器标签页和后台软件；如果 8GB 内存日常长期接近用满，可以考虑加内存，而不是靠清理工具。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 容易误判的地方</p>
+    <p>打开一个很大的文档、复制大量文件、系统更新或扫描硬盘时，电脑也可能暂时很卡。看任务管理器里是谁在忙再决定等一等还是结束它，比直接重启更安全。</p>
+  </div>
+
+  <h2 id="artifacts"><span class="sec-no">06</span>花屏 / 画面异常怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>用“截图法”初步区分显卡问题和屏幕/线材问题，再做对应的低成本检查。</span></p>
+  <div class="tut-box tut-box--tip">
+    <p class="tut-box__title">📸 先试试“截图法”</p>
+    <p>花屏出现时，按 <code>Win</code> + <code>Shift</code> + <code>S</code> 或 <code>Win</code> + <code>PrtScn</code> 截一张图，然后打开这张图片看：</p>
+    <ul>
+      <li><strong>截图里也有花屏/条纹</strong>：问题更可能在显卡、显卡驱动、显存或过热；</li>
+      <li><strong>截图里画面正常，但屏幕上还是花</strong>：问题更可能在视频线、接口、屏幕或屏幕排线。</li>
+    </ul>
+    <p>小提醒：全屏视频、部分游戏使用硬件叠加画面，截图可能拍不到实际显示效果，所以截图法只是参考，不是最终诊断。</p>
+  </div>
+  <figure class="tut-figure">
+    <a href="/images/computer/crash-black-check.svg" target="_blank" rel="noopener" title="点击查看大图">
+      <img src="/images/computer/crash-black-check.svg" width="1200" height="560" loading="lazy" decoding="async" alt="手绘示意图：左侧对比黑屏的两种情况——有鼠标光标更像桌面或驱动卡住，完全无信号先查显示器电源、输入源和视频线；右侧用截图法判断花屏——截图也花偏向显卡或驱动，截图正常偏向视频线或屏幕。" />
+    </a>
+    <figcaption>
+      <span class="fig-no">图 3</span>
+      <span>黑屏的两种情况与花屏“截图法”初判（手绘示意图）：先分类型，再决定查线材、查驱动还是查散热。</span>
+      <span class="fig-zoom">点击查看大图</span>
+    </figcaption>
+  </figure>
+  <ol class="tutorial-steps">
+    <li><strong>换线、换接口</strong>：把 HDMI/DP 线两端重新插紧或换一根线，换到另一个视频接口；台式机有独立显卡和主板集显接口时，确认线插在正确的接口上。</li>
+    <li><strong>外接显示器测试</strong>：笔记本接到另一台显示器/电视上，如果外接画面也花，更偏向显卡/驱动；外接正常、自带屏幕花，更偏向屏幕或排线。</li>
+    <li><strong>临时降低刷新率/分辨率</strong>：设置 → 系统 → 屏幕 → 高级显示器设置，把刷新率临时调到较低值，看花屏是否消失；如果消失，再逐步排查线材或驱动。</li>
+    <li><strong>更新或回退显卡驱动</strong>：只从电脑品牌/显卡品牌官网下载对应型号的驱动；刚更新后出现花屏的，可以到设备管理器 → 显示适配器 → 属性 → 驱动程序里尝试回退。</li>
+    <li><strong>检查温度</strong>：风扇是否正常转、出风口是否被挡住、玩大型游戏时是否过热；清理表面灰尘，别在床上或沙发上堵住散热口。</li>
+    <li><strong>笔记本屏幕问题</strong>：轻轻开合屏幕看花屏是否变化，如果有变化可能和排线有关；不要自己掰屏幕或拆排线，在保直接联系售后。</li>
+  </ol>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚨 别硬用的情况</p>
+    <p>花屏同时伴随频繁死机、自动重启、屏幕出现彩色竖线烧在画面上，或者有焦味、异响：停止使用并断电，先备份数据，联系维修/售后。不要再反复开机，也不要用力按压屏幕。</p>
+  </div>
+
+  <h2 id="restart"><span class="sec-no">07</span>自动重启 / 突然关机怎么办</h2>
+  <p class="goal-line"><span>🎯 本章目标</span><span>分清重启和关机，找到“是不是蓝屏后自动重启”，从电源、温度和系统日志入手。</span></p>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">🔁 先分清两种现象</p>
+    <ul>
+      <li><strong>自动重启</strong>：屏幕一黑，电脑又自己开机了；</li>
+      <li><strong>突然关机/断电</strong>：屏幕黑了，电源灯灭，不会自己开机，需要再按电源键。</li>
+    </ul>
+  </div>
+  <ol class="tutorial-steps">
+    <li><strong>想想是不是“蓝屏后自动重启”</strong>：Windows 默认可能在系统失败后自动重启，导致你没看到蓝屏。先打开事件查看器：右键开始菜单 →「事件查看器」→ Windows 日志 → 系统，看对应时间有没有 <code>Kernel-Power 41</code>、<code>BugCheck 1001</code> 等关键错误，或者 Windows 更新记录。</li>
+    <li><strong>想抓蓝屏画面</strong>（可选，做完记得改回）：右键开始菜单 →「系统」→「高级系统设置」→「高级」→「启动和故障恢复」→「设置」，临时取消勾选「系统失败时自动重新启动」→ 确定。下次如果蓝屏就能看到停止代码，拍照后再勾回去。</li>
+    <li><strong>检查电源和线材</strong>：台式机电源线是否插紧，插座是否松动、是否和空调/电水壶等大功率电器共用插排；笔记本检查适配器、电源线、接口是否松动或发热。</li>
+    <li><strong>检查电池和充电器</strong>（笔记本）：设置 → 系统 → 电源和电池看电池状态；如果电池鼓包、变形、漏液，立刻停止充电和开机，远离并联系售后。</li>
+    <li><strong>检查散热</strong>：电脑是否放在床/被子上、出风口是否被挡、灰尘是否很多；高负载玩游戏或导出文件时是否尤其容易重启。不要用被子盖住笔记本。</li>
+    <li><strong>排查最近改动</strong>：最近有没有加内存条、换电源、装新驱动、接新外设？先把新增硬件/软件撤掉观察；更新 Windows 和显卡驱动到稳定版本。</li>
+    <li><strong>检查内存稳定性</strong>：搜「Windows 内存诊断」运行一次；如果频繁无故断电重启，不要再反复开机，记录发生时间，带着事件日志联系售后检查电源、主板和散热。</li>
+  </ol>
+  <div class="tut-box tut-box--warn">
+    <p class="tut-box__title">⚠️ 安全提醒</p>
+    <ul>
+      <li>运行中突然断电对硬盘和正在保存的文件不友好，重要资料要平时就备份；</li>
+      <li>不要自己拆电源、拆电池或更换电源内部零件；台式机电源异响、跳闸、焦味要立即停用；</li>
+      <li>如果是房间跳闸/停电导致，先恢复供电再开机，并检查其他电器是否也断电。</li>
+    </ul>
+  </div>
+
+  <h2 id="red-flags"><span class="sec-no">08</span>什么情况别自己折腾</h2>
+  <p>下面这些情况，继续按教程“试一试”可能让问题变大，原则是<span class="hl">先停用、先备份、找专业</span>：</p>
+  <div class="tut-box tut-box--danger">
+    <p class="tut-box__title">🚫 立即停止使用并送修</p>
+    <ul>
+      <li>闻到<strong>焦味、塑料味、看到冒烟或有火花</strong>：立刻断电，不触摸发热部件；</li>
+      <li>笔记本<strong>电池鼓包、变形、漏液</strong>：不要再充电、不要挤压，远离可燃物并送修；</li>
+      <li>机箱内有<strong>金属摩擦声、风扇异响、反复断电</strong>：不要反复开机；</li>
+      <li>台式机一开机就跳闸、插座发热、电源线发烫；</li>
+      <li>还在保修期：不要自行拆机/撕封条，以免失去保修；</li>
+      <li>重要数据没有备份：先别重装系统、别格式化、别随意“修复分区”，先找能备份的方式或请人帮忙备份；</li>
+      <li>不懂的命令、注册表、BIOS、分区操作：不要照着陌生网页乱点，更不要下载“一键修复工具”“压缩大师”“激活工具”。</li>
+    </ul>
+  </div>
+  <p>平时最重要的保险是备份。备份怎么做、系统还原点和误删找回，请看：<a href="/computer/backup/backup-and-restore/">Windows 11 备份与还原</a>。如果只是想知道常见问题第一步做什么，也可以看 <a href="/computer/flow/">故障自查</a> 和 <a href="/computer/cheatsheet/">新手速查表</a>。</p>
+
+  <h2 id="faq"><span class="sec-no">09</span>常见问题</h2>
+  <div class="faq">
+    <details>
+      <summary>蓝屏后重启一切正常，需要马上重装系统吗？</summary>
+      <p>不需要。偶尔一次蓝屏可能是偶发的驱动或程序错误，先观察并拍照记下停止代码。如果一两周内反复出现、每次代码相同或越来越频繁，再按第 02 节依次查最近改动、内存、磁盘和系统文件，或联系售后。</p>
+    </details>
+    <details>
+      <summary>黑屏了但风扇在转、键盘灯能切换，电脑坏了吗？</summary>
+      <p>不一定坏。主机还在运行说明更像显示输出或桌面卡住：先试试 <code>Ctrl</code> + <code>Alt</code> + <code>Del</code>、重新运行 <code>explorer.exe</code>，再拿外接显示器或换线验证。笔记本可以试亮度键和投影切换键。</p>
+    </details>
+    <details>
+      <summary>每个蓝屏代码都不一样，我该逐个查吗？</summary>
+      <p>不用被代码吓到。第一步永远是记录代码和发生前的操作；第二步看“最近是否装过驱动/软件/硬件”；第三步用 Windows 自带的内存诊断和系统文件扫描做基础检查。代码只是给方向，不能单凭一个代码判断硬件坏了。</p>
+    </details>
+    <details>
+      <summary>“自动重启”也可能其实是蓝屏？怎么看？</summary>
+      <p>有可能。Windows 默认开启了“系统失败时自动重新启动”，蓝屏一闪就重启了。可以按第 07 节在事件查看器里找 <code>Kernel-Power 41</code>、<code>BugCheck 1001</code>，或者临时取消自动重新启动，等下次看到蓝屏代码拍照记录后再勾选回去。</p>
+    </details>
+    <details>
+      <summary>花屏时截图里正常，是不是说明显卡没坏？</summary>
+      <p>大概率更偏向屏幕、排线或视频线的问题，但不是绝对。可以外接显示器测试：外接也花更偏向显卡，外接正常则更偏向笔记本自带屏幕或排线。在保修期内建议联系售后检测，不要自己拆屏。</p>
+    </details>
+    <details>
+      <summary>强制关机对电脑伤害大吗？</summary>
+      <p>偶尔一次为解卡顿问题，一般问题不大；但它会丢失未保存的数据，频繁强制断电也会增加硬盘/文件系统出问题的风险。所以先等 1–2 分钟，只有确认彻底死机才长按电源。如果频繁死机，要查原因而不是靠强制关机解决。</p>
+    </details>
+    <details>
+      <summary>电脑有焦味、电池鼓包，还能继续开机吗？</summary>
+      <p>不能。立刻关机、拔掉电源适配器（能安全断电就断电），不要再充电或反复开机，远离纸张、被褥等可燃物，联系品牌售后或专业维修。不要自己拆电池，尤其是鼓包的锂电池。</p>
+    </details>
+    <details>
+      <summary>这些排查能代替硬件维修吗？</summary>
+      <p>不能。教程帮你分清类型、做安全的软件检查和基础排查，避免一上来就重装或被坑；如果出现硬件报警、内存/硬盘检测出错、反复蓝屏死机、焦味或电池鼓包，需要专业人员检测维修，在保优先联系官方售后。</p>
+    </details>
+  </div>
+
+  <h2 id="summary"><span class="sec-no">10</span>一页总结</h2>
+  <ul class="summary-list">
+    <li><strong>蓝屏 BSOD</strong>：先拍照记停止代码，回想最近装的驱动/软件/更新；偶发先观察，频繁再查内存、磁盘、系统文件；</li>
+    <li><strong>黑屏</strong>：有鼠标光标先查桌面/驱动（<code>Ctrl</code> + <code>Alt</code> + <code>Del</code>、重新运行 <code>explorer.exe</code>）；完全黑屏先确认主机在运行，再查显示器输入源、电源线和视频线；</li>
+    <li><strong>硬死机</strong>：画面定格且键盘灯也不变；先等 1–2 分钟，再长按电源 5–10 秒；记下发生场景，查散热、供电和近期改动；</li>
+    <li><strong>假死</strong>：鼠标能动就先用任务管理器看 CPU、内存、磁盘，只结束你认识的卡住程序，别乱结束系统进程；</li>
+    <li><strong>花屏</strong>：截图法初步判断 + 换线/外接显示器/更新显卡驱动/查温度；频繁死机或异味立即停用送修；</li>
+    <li><strong>自动重启/突然关机</strong>：先看事件查看器是否蓝屏后自动重启，再查电源、适配器、电池、散热和最近改动；</li>
+    <li><strong>红牌情况</strong>：焦味冒烟、电池鼓包、反复断电、在保机、重要数据没备份——先停用、先备份、找售后；</li>
+    <li>先备份再折腾，不装“一键修复/驱动大师”，不照着陌生教程改注册表、BIOS 或分区。</li>
+  </ul>
+  <div class="tut-box tut-box--info">
+    <p class="tut-box__title">📝 关于本篇</p>
+    <p>本篇是文字、表格与手绘示意图形式的判断指南，配图均为本站绘制的示意图，没有使用真实电脑截图；界面路径以 Windows 11 为准，不同品牌电脑或系统版本的按钮文字可能略有差异。想快速查找日常操作，可以看看 <a href="/computer/cheatsheet/">Windows 11 新手速查表</a>；遇到具体问题不知道从哪开始，可以按 <a href="/computer/flow/">故障自查流程图</a> 一步步走。</p>
+  </div>
+</TutorialLayout>
